@@ -1,0 +1,51 @@
+[10:08:39] fold 0: loaded pconv_k3_fold_0_fp16.pt (sha256 63ac12456a8e8f51), test sequences never seen in its training
+[10:08:48] fold 0: 100/715 cases (9s)
+[10:08:56] fold 0: 200/715 cases (17s)
+[10:09:04] fold 0: 300/715 cases (25s)
+[10:09:15] fold 0: 400/715 cases (36s)
+[10:09:26] fold 0: 500/715 cases (47s)
+[10:09:36] fold 0: 600/715 cases (57s)
+[10:09:47] fold 0: 700/715 cases (68s)
+[10:09:50] fold 0: 715 cases in 71s; Stage-1 parity max |dPSNR| so far 7.11e-15 dB; NaN test 10/10 identical
+[10:09:50] fold 1: loaded pconv_k3_fold_1_fp16.pt (sha256 e9d654f779e30169), test sequences never seen in its training
+[10:10:01] fold 1: 100/1515 cases (11s)
+[10:10:11] fold 1: 200/1515 cases (21s)
+[10:10:21] fold 1: 300/1515 cases (31s)
+[10:10:31] fold 1: 400/1515 cases (41s)
+[10:10:41] fold 1: 500/1515 cases (51s)
+[10:10:51] fold 1: 600/1515 cases (61s)
+[10:11:00] fold 1: 700/1515 cases (70s)
+[10:11:10] fold 1: 800/1515 cases (80s)
+[10:11:19] fold 1: 900/1515 cases (89s)
+[10:11:29] fold 1: 1000/1515 cases (99s)
+[10:11:38] fold 1: 1100/1515 cases (108s)
+[10:11:48] fold 1: 1200/1515 cases (118s)
+[10:11:59] fold 1: 1300/1515 cases (129s)
+[10:12:10] fold 1: 1400/1515 cases (140s)
+[10:12:22] fold 1: 1500/1515 cases (152s)
+[10:12:25] fold 1: 1515 cases in 155s; Stage-1 parity max |dPSNR| so far 7.11e-15 dB; NaN test 10/10 identical
+[10:12:25] fold 2: loaded pconv_k3_fold_2_fp16.pt (sha256 18eb7cd6878a3ec1), test sequences never seen in its training
+[10:12:35] fold 2: 100/720 cases (10s)
+[10:12:44] fold 2: 200/720 cases (19s)
+[10:12:54] fold 2: 300/720 cases (29s)
+[10:13:04] fold 2: 400/720 cases (39s)
+[10:13:14] fold 2: 500/720 cases (49s)
+[10:13:24] fold 2: 600/720 cases (59s)
+[10:13:34] fold 2: 700/720 cases (69s)
+[10:13:38] fold 2: 720 cases in 73s; Stage-1 parity max |dPSNR| so far 1.42e-14 dB; NaN test 10/10 identical
+[10:13:52] pass 2: recipe undersampled_2x calibrated (314s)
+[10:14:13] pass 2: recipe undersampled_4x calibrated (335s)
+[10:14:28] pass 2: recipe random_rows_50 calibrated (350s)
+[10:14:48] pass 2: recipe random_rows_75 calibrated (370s)
+[10:14:52] pass 2: recipe line_gaps calibrated (374s)
+[10:14:55] pconv_k3   PSNR mean 37.914 median 38.430 pooled 34.915 SSIM 0.9802 spec 0.1610
+[10:14:55] drunet_ft  PSNR mean 37.652 median 37.994 pooled 34.622 SSIM 0.9807 spec 0.1043
+[10:14:55] stage1     PSNR mean 37.290 median 37.549 pooled 34.471 SSIM 0.9777 spec 0.1592
+[10:14:55] pc_sig   cov90 0.901 calerr 0.0692 crps 0.3421% width 1.801% u_r 0.581
+[10:14:55] pc_het   cov90 0.902 calerr 0.0666 crps 0.3522% width 1.880% u_r 0.501
+[10:14:55] dru_mix  cov90 0.899 calerr 0.0785 crps 0.3387% width 1.667% u_r 0.485
+[10:14:55] dru_het  cov90 0.902 calerr 0.0669 crps 0.3419% width 1.887% u_r 0.468
+[10:14:55] kalman   cov90 0.899 calerr 0.0979 crps 0.3965% width 1.666% u_r 0.561
+[10:14:55] bih_het  cov90 0.903 calerr 0.0637 crps 0.3869% width 1.860% u_r 0.615
+[10:14:55] done in 377s
+ALL_DONE

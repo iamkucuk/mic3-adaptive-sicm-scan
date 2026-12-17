@@ -1,0 +1,38 @@
+[fit_val_wave4] Loaded Val split strictly: 84 Val images, 0 Test images | device=mps
+
+=== [Part 1/3] Val-Only Outlier-Line Gate Threshold Sweep (420 Val cases, 0 Test) ===
+  Official scar.py used: True | n_val_cases=420
+  Gate Setting                         | All-5 Val PSNR | Val 4x PSNR | Gain vs NoGate
+  no_gate                              |         41.431 |      41.505 |        +0.000 dB
+  k_bound=2.5, k_int=6.0               |         42.121 |      43.786 |        +0.690 dB
+  k_bound=3.0, k_int=6.0               |         42.121 |      43.773 |        +0.690 dB
+  k_bound=3.5, k_int=6.0 [COMMITTED]   |         42.117 |      43.758 |        +0.686 dB
+  k_bound=4.0, k_int=6.0               |         42.114 |      43.749 |        +0.683 dB
+  k_bound=5.0, k_int=6.0               |         42.104 |      43.723 |        +0.674 dB
+  k_bound=8.0, k_int=6.0               |         41.932 |      43.096 |        +0.501 dB
+  k_bound=3.5, k_int=4.0               |         42.117 |      43.758 |        +0.687 dB
+  k_bound=3.5, k_int=10.0              |         42.117 |      43.758 |        +0.686 dB
+
+=== [Part 2/3] Idea 4 Val Kill-Test + Puglisi Static Mask Fit + Single-Sweep Val Check ===
+  [2a] Gap-error Spearman rank correlation on Val sequences (pass: >=0.50 and >=prev_true on both):
+    seq_2020_06_16_17: inframe_phys=0.8217 (gx=0.8027, d1y=0.7118, d2y=0.6010) vs prev_true=0.7002 -> PASS
+    seq_2020_06_05  : inframe_phys=0.8993 (gx=0.9095, d1y=0.8448, d2y=0.8308) vs prev_true=0.8034 -> PASS
+  [2b] Fitting Puglisi et al. (2026) Val-learned shared static row mask on Val (0 Test):
+    puglisi_allval_p0.85_f0.25  : Val50=46.858 dB | Val75=43.968 dB | Mean=45.413 dB
+    puglisi_allval_p1.20_f0.15  : Val50=46.961 dB | Val75=43.834 dB | Mean=45.397 dB
+    puglisi_tlval_p0.85_f0.25   : Val50=47.243 dB | Val75=44.212 dB | Mean=45.728 dB
+    puglisi_tlval_p1.00_f0.20   : Val50=47.268 dB | Val75=44.050 dB | Mean=45.659 dB
+    -> Selected Val Puglisi static mask: puglisi_tlval_p0.85_f0.25 (Val mean=45.728 dB)
+  [2c] Single-Sweep Val Verification (Clean Val + Drift/Noise Stress Val; 30 frames each, revisits=0):
+    clean_val              skip=50% | fix=46.73 | stg=47.25 | pug=47.24 | prev=48.74 | inframe=47.13 | hybrid=48.77 dB
+    clean_val              skip=75% | fix=44.08 | stg=44.30 | pug=44.21 | prev=44.50 | inframe=44.00 | hybrid=44.64 dB
+    stress_val_drift_noise skip=50% | fix=44.78 | stg=44.82 | pug=44.11 | prev=44.97 | inframe=46.05 | hybrid=47.18 dB
+    stress_val_drift_noise skip=75% | fix=42.01 | stg=42.10 | pug=41.54 | prev=41.62 | inframe=42.56 | hybrid=42.51 dB
+
+=== [Part 3/3] Idea 3 Val Kill-Test: Self-Certifying Audit Lines (n_audit=10, 500 redraws, 0 Test) ===
+  clean_val         | seq_2020_06_16_17: line_cov=0.9102 (>=0.90) | pix_cov=0.9485 (ValCal=0.9099) | width_ratio=1.254x (<=1.30x: PASS)
+  clean_val         | seq_2020_06_05  : line_cov=0.9083 (>=0.90) | pix_cov=0.9589 (ValCal=0.9632) | width_ratio=1.102x (<=1.30x: PASS)
+  doubled_noise_val | seq_2020_06_16_17: line_cov=0.9097 (>=0.90) | pix_cov=0.9377 (ValCal=0.8709) | width_ratio=1.295x (<=1.30x: PASS)
+  doubled_noise_val | seq_2020_06_05  : line_cov=0.9082 (>=0.90) | pix_cov=0.9550 (ValCal=0.9514) | width_ratio=1.245x (<=1.30x: PASS)
+
+[fit_val_wave4] Saved frozen Val-only parameters -> single_sweep_params.json in 672.39s (0 Test images touched).

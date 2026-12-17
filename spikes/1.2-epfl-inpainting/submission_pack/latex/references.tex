@@ -1,0 +1,35 @@
+% Short author-year reference database for SUMMARY_2PAGE.md.
+% Driven automatically by summary_filter.lua so the list matches cited works.
+\makeatletter
+\newcommand{\DefineRef}[2]{\@namedef{sumref@#1}{#2}}
+\newcommand{\PrintOneRef}[1]{%
+  \@ifundefined{sumref@#1}{%
+    \PackageError{summary-refs}{Unknown citation key '#1'}{Add '#1' to references.tex.}%
+  }{%
+    \par\noindent\hangindent=1.1em\hangafter=1 \@nameuse{sumref@#1}\par
+  }%
+}
+\newcommand{\PrintSelectedReferences}[1]{%
+  \par\vspace{2.5pt}%
+  \noindent\begin{minipage}{\textwidth}%
+  {\color{RuleGray}\hrule height 0.5pt}%
+  \vspace{2.0pt}%
+  {\noindent\fontsize{8.2}{9.2}\selectfont\bfseries\color{InkDark}References\par}%
+  \vspace{0.8pt}%
+  {\fontsize{7.2}{8.1}\selectfont\color{InkDark}%
+  \setlength{\parskip}{0.4pt}%
+  \raggedright
+  \@for\@refkey:=#1\do{%
+    \PrintOneRef{\@refkey}%
+  }}%
+  \end{minipage}\par
+}
+\makeatother
+
+\DefineRef{ayar}{\textbf{Ayar et al.\ (2025).} Deep-Learning-Assisted SICM for Enhanced Real-Time Imaging. \textit{Small Methods}, doi:10.1002/smtd.202501080.}
+\DefineRef{godaliyadda}{\textbf{Godaliyadda et al.\ (2018).} A Framework for Dynamic Image Sampling Based on Supervised Learning (SLADS). \textit{IEEE Trans.\ Comput.\ Imaging} 4(1):1--16.}
+\DefineRef{gu}{\textbf{Gu et al.\ (2024).} The target region focused imaging method for scanning ion conductance microscopy. \textit{Ultramicroscopy} 257:113910.}
+\DefineRef{novak}{\textbf{Novak et al.\ (2009).} Nanoscale live-cell imaging using hopping probe ion conductance microscopy. \textit{Nature Methods} 6:279--281.}
+\DefineRef{wang}{\textbf{Wang et al.\ (2018).} A fast scanning ion conductance microscopy imaging method using compressive sensing and low-discrepancy sequences. \textit{Rev.\ Sci.\ Instrum.} 89(11):113709.}
+\DefineRef{ye}{\textbf{Ye et al.\ (2025).} Learned, uncertainty-driven adaptive acquisition for photon-efficient scanning microscopy. \textit{Optics Express} 33(6):12269.}
+\DefineRef{zheng}{\textbf{Zheng et al.\ (2026).} Adaptive approach scanning ion conductance microscopy. \textit{Anal.\ Chem.} (PMID 42916373).}

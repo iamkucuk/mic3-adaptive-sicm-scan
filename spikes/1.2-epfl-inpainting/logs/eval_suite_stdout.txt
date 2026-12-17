@@ -1,0 +1,57 @@
+[eval_suite] Loaded empirical conformal-style calibration -> spikes/1.2-epfl-inpainting/artifacts/conformal_cal.json
+[eval_static] Loaded pconv_unet_unc_best.pt on mps | tta=True | val_sigma_cal=0.8516 | conformal_cal=True
+  [bragg_router] SICM false-route check: 0/160 (0.00%, max Bragg=3.37 < 8.0)
+  [linear           ] 160 imgs in  4.94s (0.031s/img) | PSNR= 34.72 (-r0..3= 36.60, full= 38.02) | SSIM=0.9723 | spec=0.1962 | u_r=0.0591 | cov90=0.999 (>=0.90: 160/160, p05=0.995)
+  [biharmonic       ] 160 imgs in 11.08s (0.069s/img) | PSNR= 34.98 (-r0..3= 36.86, full= 38.28) | SSIM=0.9733 | spec=0.2357 | u_r=0.0593 | cov90=0.999 (>=0.90: 160/160, p05=0.995)
+  [kalman_rts       ] 160 imgs in  7.44s (0.047s/img) | PSNR= 35.35 (-r0..3= 36.97, full= 38.65) | SSIM=0.9741 | spec=0.1804 | u_r=0.5703 | cov90=0.950 (>=0.90: 141/160, p05=0.868)
+  [pconv_unet_unc   ] 160 imgs in 15.46s (0.097s/img) | PSNR= 36.25 (-r0..3= 38.02, full= 39.55) | SSIM=0.9787 | spec=0.1836 | u_r=0.6204 | cov90=0.935 (>=0.90: 132/160, p05=0.880)
+  [biharmonic_cal   ] 160 imgs in 20.53s (0.128s/img) | PSNR= 34.98 (-r0..3= 36.86, full= 38.28) | SSIM=0.9733 | spec=0.2357 | u_r=0.6459 | cov90=0.897 (>=0.90: 80/160, p05=0.855)
+  [pconv_v2_marginal] 160 imgs in 14.98s (0.094s/img) | PSNR= 36.25 (-r0..3= 38.02, full= 39.55) | SSIM=0.9787 | spec=0.1836 | u_r=0.6204 | cov90=0.909 (>=0.90: 91/160, p05=0.834)
+  [pconv_ss_cal     ] 160 imgs in 26.33s (0.165s/img) | PSNR= 36.25 (-r0..3= 38.02, full= 39.55) | SSIM=0.9787 | spec=0.1836 | u_r=0.6077 | cov90=0.904 (>=0.90: 96/160, p05=0.840)
+  [pconv_mc_drop    ] 160 imgs in 28.34s (0.177s/img) | PSNR= 36.12 (-r0..3= 37.97, full= 39.42) | SSIM=0.9784 | spec=0.1807 | u_r=0.5345 | cov90=0.039 (>=0.90: 0/160, p05=0.020)
+  [pconv_v1         ] 160 imgs in 13.34s (0.083s/img) | PSNR= 36.06 (-r0..3= 37.93, full= 39.36) | SSIM=0.9782 | spec=0.2126 | u_r=0.6135 | cov90=0.912 (>=0.90: 117/160, p05=0.808)
+[eval_suite] Adaptive params source: committed Val-tuned artifact spikes/1.2-epfl-inpainting/artifacts/adaptive_params.json
+
+[eval_adaptive] Held-out Test Sequences — Skip 50% (tta=False):
+  Adaptive vs fixed_uniform     (45 frames, 3 seqs): dPSNR=+1.82 dB (frame CI [+1.11, +2.46], range across 3 seqs [+0.91, +2.82], wins 38/45) | MSE red=+12.2%
+  Adaptive vs staggered_uniform (45 frames, 3 seqs): dPSNR=+1.68 dB (frame CI [+0.97, +2.37], range across 3 seqs [-0.00, +2.95], wins 36/45) | MSE red=+5.3%
+  Adaptive vs random_rows       (45 frames, 3 seqs): dPSNR=+3.27 dB (frame CI [+2.48, +4.06], range across 3 seqs [+2.29, +3.81], wins 41/45) | MSE red=+39.0%
+
+[eval_adaptive] Held-out Test Sequences — Skip 75% (tta=False):
+  Adaptive vs fixed_uniform     (45 frames, 3 seqs): dPSNR=+0.84 dB (frame CI [+0.44, +1.23], range across 3 seqs [+0.22, +1.25], wins 37/45) | MSE red=+2.6%
+  Adaptive vs staggered_uniform (45 frames, 3 seqs): dPSNR=+0.69 dB (frame CI [+0.04, +1.25], range across 3 seqs [+0.11, +1.52], wins 35/45) | MSE red=-6.3%
+  Adaptive vs random_rows       (45 frames, 3 seqs): dPSNR=+3.20 dB (frame CI [+2.55, +3.85], range across 3 seqs [+2.95, +3.66], wins 41/45) | MSE red=+46.1%
+
+[eval_cute_mri] Held-out Test Sequences — CUTE-MRI Precision Stopping (Val-calibrated tau=0.00245, lambda_cute=1.9123):
+  CUTE-MRI vs fixed_uniform     (matched budget, mean skip=50.9%): dPSNR=+3.10 dB (frame CI [+2.35, +3.78], range across 3 seqs [+2.35, +3.56], wins 43/45) | MSE red=+33.0%
+  CUTE-MRI vs staggered_uniform (matched budget, mean skip=50.9%): dPSNR=+3.06 dB (frame CI [+2.34, +3.72], range across 3 seqs [+2.13, +3.60], wins 43/45) | MSE red=+33.4%
+  CUTE-MRI vs random_rows       (matched budget, mean skip=50.9%): dPSNR=+4.92 dB (frame CI [+4.29, +5.58], range across 3 seqs [+3.64, +6.13], wins 44/45) | MSE red=+60.9%
+    seq seq_2020_06_04  : skip=64.0% (cap70=0/15) | CUTE-MRI=45.68 dB vs fixed=43.33 dB (+2.35) | cov90=0.968
+    seq seq_gwy_0xx_2   : skip=32.7% (cap70=9/15) | CUTE-MRI=45.14 dB vs fixed=41.57 dB (+3.56) | cov90=0.930
+    seq seq_gwy_xx_256  : skip=56.0% (cap70=0/15) | CUTE-MRI=45.45 dB vs fixed=42.04 dB (+3.40) | cov90=0.980
+    Total frames hitting max_keep=0.70 cap: 9/45
+
+[eval_stem] Synthetic Periodic Hexagonal STEM Sanity Check + Bragg Router (0 STEM in Zenodo 24306933):
+  undersampled_2x  (Bragg=27.8, route=stem_bragg_pocs):
+    linear              : PSNR= 35.95 | SSIM=0.9968 | grad_r=0.9847 | spec=0.0595 | u_r=+0.000 | cov90=1.000
+    biharmonic          : PSNR= 39.52 | SSIM=0.9984 | grad_r=0.9888 | spec=0.0403 | u_r=+0.000 | cov90=1.000
+    kalman_rts          : PSNR= 36.95 | SSIM=0.9971 | grad_r=0.9853 | spec=0.0476 | u_r=-0.022 | cov90=0.999
+    pconv_sicm_zero_shot: PSNR= 37.50 | SSIM=0.9974 | grad_r=0.9855 | spec=0.0515 | u_r=-0.047 | cov90=0.963
+    stem_bragg_pocs     : PSNR= 39.49 | SSIM=0.9984 | grad_r=0.9886 | spec=0.0473 | u_r=+0.086 | cov90=0.641
+    routed_unified      : PSNR= 39.49 | SSIM=0.9984 | grad_r=0.9886 | spec=0.0473 | u_r=+0.086 | cov90=0.641
+  undersampled_4x  (Bragg=27.7, route=stem_bragg_pocs):
+    linear              : PSNR= 27.83 | SSIM=0.9752 | grad_r=0.9188 | spec=0.1768 | u_r=+0.262 | cov90=1.000
+    biharmonic          : PSNR= 34.87 | SSIM=0.9934 | grad_r=0.9746 | spec=0.1256 | u_r=+0.197 | cov90=1.000
+    kalman_rts          : PSNR= 29.43 | SSIM=0.9807 | grad_r=0.9463 | spec=0.1394 | u_r=+0.151 | cov90=0.991
+    pconv_sicm_zero_shot: PSNR= 30.39 | SSIM=0.9833 | grad_r=0.9478 | spec=0.1453 | u_r=-0.247 | cov90=0.881
+    stem_bragg_pocs     : PSNR= 34.70 | SSIM=0.9932 | grad_r=0.9735 | spec=0.1568 | u_r=+0.201 | cov90=0.972
+    routed_unified      : PSNR= 34.70 | SSIM=0.9932 | grad_r=0.9735 | spec=0.1568 | u_r=+0.201 | cov90=0.972
+  random_rows_50   (Bragg=27.7, route=stem_bragg_pocs):
+    linear              : PSNR= 25.78 | SSIM=0.9667 | grad_r=0.9091 | spec=0.0892 | u_r=+0.555 | cov90=1.000
+    biharmonic          : PSNR= 34.84 | SSIM=0.9954 | grad_r=0.9776 | spec=0.0472 | u_r=+0.471 | cov90=1.000
+    kalman_rts          : PSNR= 26.94 | SSIM=0.9730 | grad_r=0.9348 | spec=0.0773 | u_r=+0.425 | cov90=0.952
+    pconv_sicm_zero_shot: PSNR= 27.70 | SSIM=0.9764 | grad_r=0.9351 | spec=0.0661 | u_r=+0.217 | cov90=0.854
+    stem_bragg_pocs     : PSNR= 34.82 | SSIM=0.9954 | grad_r=0.9776 | spec=0.0523 | u_r=+0.551 | cov90=0.933
+    routed_unified      : PSNR= 34.82 | SSIM=0.9954 | grad_r=0.9776 | spec=0.0523 | u_r=+0.551 | cov90=0.933
+
+[eval_suite] Saved complete summary -> spikes/1.2-epfl-inpainting/artifacts/eval_summary.json

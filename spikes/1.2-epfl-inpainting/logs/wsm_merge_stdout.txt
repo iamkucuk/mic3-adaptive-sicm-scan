@@ -1,0 +1,65 @@
+[wsm] Loaded theta_0 + 4 specialists (7 layer groups)
+[wsm_bn] Verified 0 BatchNorm layers (22 GroupNorm layers) -> no running-stat refresh needed.
+[wsm] Prepared Val-only eval: full=420 cases (84 imgs x 5 masks), fast-search=110 balanced cases across 4 Val seqs (0 test images) in 21.3s
+[wsm] Fast Val (110 balanced) theta_0: PSNR=37.895 | SpecErr=0.2021 | u_r=0.6465 | Pareto=0.000
+[wsm] Fast Val ckpt_psnr   : PSNR=38.028 (+0.132) | SpecErr=0.2058 (+0.0037) | u_r=0.6568 (+0.0103) | Pareto=+3.971
+[wsm] Fast Val ckpt_spec   : PSNR=37.447 (-0.448) | SpecErr=0.1474 (-0.0547) | u_r=0.6280 (-0.0185) | Pareto=-45.143
+[wsm] Fast Val ckpt_unc    : PSNR=37.786 (-0.109) | SpecErr=0.2046 (+0.0026) | u_r=0.6509 (+0.0045) | Pareto=-8.337
+[wsm] Fast Val ckpt_heavy  : PSNR=37.921 (+0.026) | SpecErr=0.1655 (-0.0366) | u_r=0.6310 (-0.0155) | Pareto=-7.864
+[wsm] Fast Val uniform_soup: PSNR=37.920 (+0.025) | SpecErr=0.1834 (-0.0186) | u_r=0.6366 (-0.0099) | Pareto=-5.168
+
+[wsm] Running DARE-TIES Val-only hyperparameter sweep...
+[wsm] Best DARE-TIES on Val: drop_p=0.0, density=1.0, lam=0.5 | PSNR=37.917 | Spec=0.1890 | u_r=0.6397 | Pareto=-3.395
+
+[wsm] Running Layer-Wise CMA-ES (28 gens x pop 12 = 336 evals, dim=28 = 7 groups x 4 specialists) strictly on Val...
+  [CMA gen  0/28] init x0 | PSNR=37.920 | Spec=0.1834 | u_r=0.6366 | Pareto=-5.168
+  [CMA gen  1/28] sigma=0.208 | gen_best=+1.508 | BEST=+1.508 (PSNR=37.936, Spec=0.1980, u_r=0.6486) | 23.9s
+  [CMA gen  2/28] sigma=0.202 | gen_best=+2.673 | BEST=+2.673 (PSNR=37.995, Spec=0.1968, u_r=0.6480) | 26.4s
+  [CMA gen  3/28] sigma=0.197 | gen_best=+3.064 | BEST=+3.064 (PSNR=37.951, Spec=0.2033, u_r=0.6574) | 26.8s
+  [CMA gen  4/28] sigma=0.194 | gen_best=+3.485 | BEST=+3.485 (PSNR=37.987, Spec=0.2008, u_r=0.6542) | 24.8s
+  [CMA gen  5/28] sigma=0.192 | gen_best=+4.017 | BEST=+4.017 (PSNR=38.002, Spec=0.2000, u_r=0.6552) | 25.1s
+  [CMA gen  6/28] sigma=0.192 | gen_best=+4.480 | BEST=+4.480 (PSNR=38.041, Spec=0.1995, u_r=0.6534) | 25.3s
+  [CMA gen  7/28] sigma=0.191 | gen_best=+5.027 | BEST=+5.027 (PSNR=38.036, Spec=0.2029, u_r=0.6583) | 25.9s
+  [CMA gen  8/28] sigma=0.191 | gen_best=+5.186 | BEST=+5.186 (PSNR=38.068, Spec=0.1981, u_r=0.6538) | 25.9s
+  [CMA gen  9/28] sigma=0.194 | gen_best=+5.415 | BEST=+5.415 (PSNR=38.075, Spec=0.1943, u_r=0.6529) | 25.9s
+  [CMA gen 10/28] sigma=0.196 | gen_best=+5.883 | BEST=+5.883 (PSNR=38.062, Spec=0.2003, u_r=0.6586) | 26.7s
+  [CMA gen 11/28] sigma=0.198 | gen_best=+5.812 | BEST=+5.883 (PSNR=38.062, Spec=0.2003, u_r=0.6586) | 35.9s
+  [CMA gen 12/28] sigma=0.202 | gen_best=+7.149 | BEST=+7.149 (PSNR=38.108, Spec=0.1979, u_r=0.6595) | 39.1s
+  [CMA gen 13/28] sigma=0.206 | gen_best=+6.853 | BEST=+7.149 (PSNR=38.108, Spec=0.1979, u_r=0.6595) | 38.4s
+  [CMA gen 14/28] sigma=0.214 | gen_best=+7.246 | BEST=+7.246 (PSNR=38.062, Spec=0.2010, u_r=0.6656) | 38.2s
+  [CMA gen 15/28] sigma=0.221 | gen_best=+7.451 | BEST=+7.451 (PSNR=38.122, Spec=0.1951, u_r=0.6587) | 32.3s
+  [CMA gen 16/28] sigma=0.224 | gen_best=+8.208 | BEST=+8.208 (PSNR=38.129, Spec=0.1948, u_r=0.6616) | 40.0s
+  [CMA gen 17/28] sigma=0.232 | gen_best=+8.339 | BEST=+8.339 (PSNR=38.130, Spec=0.1938, u_r=0.6619) | 39.4s
+  [CMA gen 18/28] sigma=0.238 | gen_best=+8.531 | BEST=+8.531 (PSNR=38.156, Spec=0.1900, u_r=0.6590) | 37.2s
+  [CMA gen 19/28] sigma=0.241 | gen_best=+8.541 | BEST=+8.541 (PSNR=38.134, Spec=0.1957, u_r=0.6632) | 37.5s
+  [CMA gen 20/28] sigma=0.239 | gen_best=+8.657 | BEST=+8.657 (PSNR=38.145, Spec=0.1936, u_r=0.6619) | 34.6s
+  [CMA gen 21/28] sigma=0.235 | gen_best=+8.644 | BEST=+8.657 (PSNR=38.145, Spec=0.1936, u_r=0.6619) | 33.1s
+  [CMA gen 22/28] sigma=0.230 | gen_best=+8.767 | BEST=+8.767 (PSNR=38.162, Spec=0.1929, u_r=0.6605) | 37.4s
+  [CMA gen 23/28] sigma=0.229 | gen_best=+9.083 | BEST=+9.083 (PSNR=38.135, Spec=0.1956, u_r=0.6658) | 38.4s
+  [CMA gen 24/28] sigma=0.226 | gen_best=+8.771 | BEST=+9.083 (PSNR=38.135, Spec=0.1956, u_r=0.6658) | 38.7s
+  [CMA gen 25/28] sigma=0.221 | gen_best=+8.539 | BEST=+9.083 (PSNR=38.135, Spec=0.1956, u_r=0.6658) | 35.8s
+  [CMA gen 26/28] sigma=0.219 | gen_best=+9.117 | BEST=+9.117 (PSNR=38.139, Spec=0.1963, u_r=0.6658) | 24.8s
+  [CMA gen 27/28] sigma=0.214 | gen_best=+8.896 | BEST=+9.117 (PSNR=38.139, Spec=0.1963, u_r=0.6658) | 24.6s
+  [CMA gen 28/28] sigma=0.208 | gen_best=+9.075 | BEST=+9.117 (PSNR=38.139, Spec=0.1963, u_r=0.6658) | 24.7s
+
+[wsm] Learned Layer-Wise CMA-ES Merge Coefficients (theta_0 + sum_k w[g,k] * tau_k):
+  encoder_shallow : {'ckpt_psnr': 1.1165, 'ckpt_spec': -0.35, 'ckpt_unc': 0.0417, 'ckpt_heavy': 1.35}
+  encoder_deep    : {'ckpt_psnr': 1.3452, 'ckpt_spec': 0.053, 'ckpt_unc': 0.1874, 'ckpt_heavy': -0.35}
+  bottleneck      : {'ckpt_psnr': 0.4935, 'ckpt_spec': 1.1344, 'ckpt_unc': -0.1552, 'ckpt_heavy': 1.2288}
+  decoder_deep    : {'ckpt_psnr': 1.2816, 'ckpt_spec': 0.2144, 'ckpt_unc': 0.2734, 'ckpt_heavy': 1.2549}
+  decoder_shallow : {'ckpt_psnr': 1.35, 'ckpt_spec': -0.35, 'ckpt_unc': 0.1113, 'ckpt_heavy': 0.3112}
+  head_mu         : {'ckpt_psnr': 1.2089, 'ckpt_spec': -0.35, 'ckpt_unc': 0.4738, 'ckpt_heavy': 0.6665}
+  head_scale      : {'ckpt_psnr': 1.3251, 'ckpt_spec': 0.4761, 'ckpt_unc': 0.0718, 'ckpt_heavy': -0.145}
+
+[wsm] Evaluating ALL candidates on FULL 420-case Val (84 Val imgs x 5 exact masks, TTA=True)...
+  [theta_0         ] FULL Val TTA | bal(PSNR=38.114, Spec=0.1697, u_r=0.6434) | all(PSNR=43.186, Spec=0.1736, u_r=0.6254) | Pareto=+0.000
+  [ckpt_psnr       ] FULL Val TTA | bal(PSNR=38.221, Spec=0.1735, u_r=0.6538) | all(PSNR=43.258, Spec=0.1799, u_r=0.6339) | Pareto=+3.449
+  [ckpt_spec       ] FULL Val TTA | bal(PSNR=37.731, Spec=0.1184, u_r=0.6252) | all(PSNR=42.903, Spec=0.1342, u_r=0.6215) | Pareto=-39.966
+  [ckpt_unc        ] FULL Val TTA | bal(PSNR=38.020, Spec=0.1717, u_r=0.6468) | all(PSNR=43.164, Spec=0.1745, u_r=0.6267) | Pareto=-7.221
+  [ckpt_heavy      ] FULL Val TTA | bal(PSNR=38.165, Spec=0.1350, u_r=0.6281) | all(PSNR=43.128, Spec=0.1551, u_r=0.6264) | Pareto=-7.386
+  [uniform_soup    ] FULL Val TTA | bal(PSNR=38.150, Spec=0.1528, u_r=0.6335) | all(PSNR=43.178, Spec=0.1655, u_r=0.6248) | Pareto=-5.039
+  [dare_ties       ] FULL Val TTA | bal(PSNR=38.143, Spec=0.1582, u_r=0.6370) | all(PSNR=43.185, Spec=0.1683, u_r=0.6259) | Pareto=-3.104
+  [cma_es_layerwise] FULL Val TTA | bal(PSNR=38.323, Spec=0.1680, u_r=0.6624) | all(PSNR=43.272, Spec=0.1802, u_r=0.6389) | Pareto=+8.095
+
+[wsm] VAL-SELECTED WSM WINNER (strictly 0 test images seen): cma_es_layerwise (Full Val TTA Pareto=+8.095)
+[wsm] Saved merge recipe -> spikes/1.2-epfl-inpainting/artifacts/wsm_merge_recipe.json in 1224.7s

@@ -1,0 +1,76 @@
+{
+  "scar_sha256": "039e7e5ac118aa8a37987539084a7bed9f4aef6ba1fa830d7fec3ea0c0e9cf59",
+  "evaluate_sha256": "817eb4631c6b6164a1544a43c4affbf852c2cb39a4c2c53296a83178093c6f09",
+  "C1": {
+    "passed": true,
+    "recipes": 10,
+    "sizes": 2,
+    "seeds": 20,
+    "files_sha256_matched": 1220
+  },
+  "C2_C3_C4": {
+    "passed": true,
+    "c2_from_file_cases": 8,
+    "c3_outside_mask_cases": 8,
+    "c4_evaluate_manifests": 4,
+    "c4_skipped_rows": 0,
+    "metrics_utils_max_diff": 0.0,
+    "eval_stdout": {
+      "raster_all": "\nEvaluated 4 image(s)\n\nMEAN over images                missing pixels   whole image (reference)\n  MSE                                2.825e+05        1.579e+05\n  PSNR                                   41.83            44.36\n  SSIM                                  0.9772           0.9778\n  Pearson                               0.9989           0.9994\n  MAE                                    422.2\n  NRMSE                               0.008106\n  max error                               2355\n  gradient correlation                  0.6139\n  distribution distance              0.0004398\n  spectrum error (whole image)         0.04627\n  uncertainty vs error                 0.01076\n  coverage 90 % (ideal 0.90)            0.9501\n\n  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error\n  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error\n\nper-image results -> /tmp/pvs_hw_compliance_4i29jbxx/c234_raster/eval_all.csv\n",
+      "raster_norow0": "\nEvaluated 4 image(s)\n\nMEAN over images                missing pixels   whole image (reference)\n  MSE                                2.825e+05        1.579e+05\n  PSNR                                   41.83            44.36\n  SSIM                                  0.9772           0.9778\n  Pearson                               0.9989           0.9994\n  MAE                                    422.2\n  NRMSE                               0.008106\n  max error                               2355\n  gradient correlation                  0.6139\n  distribution distance              0.0004398\n  spectrum error (whole image)         0.04627\n  uncertainty vs error                 0.01076\n  coverage 90 % (ideal 0.90)            0.9501\n\n  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error\n  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error\n\nper-image results -> /tmp/pvs_hw_compliance_4i29jbxx/c234_raster/eval_norow0.csv\n",
+      "hopping_all": "\nEvaluated 4 image(s)\n\nMEAN over images                missing pixels   whole image (reference)\n  MSE                                2.202e+05        1.135e+05\n  PSNR                                   43.01            45.88\n  SSIM                                  0.9828           0.9839\n  Pearson                               0.9991           0.9996\n  MAE                                    360.6\n  NRMSE                               0.007116\n  max error                               2126\n  gradient correlation                  0.7847\n  distribution distance              0.0003948\n  spectrum error (whole image)         0.03756\n  uncertainty vs error                0.002279\n  coverage 90 % (ideal 0.90)            0.9417\n\n  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error\n  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error\n\nper-image results -> /tmp/pvs_hw_compliance_4i29jbxx/c234_hopping/eval_all.csv\n",
+      "hopping_norow0": "\nEvaluated 4 image(s)\n\nMEAN over images                missing pixels   whole image (reference)\n  MSE                                2.204e+05        1.135e+05\n  PSNR                                   43.01            45.88\n  SSIM                                  0.9828           0.9839\n  Pearson                               0.9991           0.9996\n  MAE                                    360.8\n  NRMSE                               0.007119\n  max error                               2126\n  gradient correlation                   0.785\n  distribution distance              0.0003939\n  spectrum error (whole image)         0.03756\n  uncertainty vs error                0.002973\n  coverage 90 % (ideal 0.90)            0.9416\n\n  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error\n  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error\n\nper-image results -> /tmp/pvs_hw_compliance_4i29jbxx/c234_hopping/eval_norow0.csv\n"
+    }
+  },
+  "C5": {
+    "passed": true,
+    "violations_caught": 7,
+    "details": [
+      [
+        "reversal",
+        "slow-axis reversal: 1 -> 0"
+      ],
+      [
+        "dy_max",
+        "stride 5 > dy_max 4 at line 0"
+      ],
+      [
+        "raster_dx_max",
+        "raster profile must have dx_max = 1, got 2"
+      ],
+      [
+        "age_max",
+        "age_max 4 violated: line 1 unmeasured for 4 frames"
+      ],
+      [
+        "hopping_dx_max",
+        "x-stride 5 outside 1..dx_max=4 at (0,0)"
+      ],
+      [
+        "raster_budget_overflow",
+        "raster time 20.0000 exceeded budget 10.0000"
+      ],
+      [
+        "hopping_budget_overflow",
+        "hopping time 610.6465 exceeded budget 10.0000"
+      ]
+    ]
+  },
+  "C6_K10": {
+    "c6_passed": true,
+    "digests": {
+      "raster": [
+        "41ada9a7364d51702cab192a0a7eb19c651d89fce2f034aaa5e5d509d0bee8c2",
+        "c81b2da59b397f44ece2d77543707909c058006799510fb242a0b4fa03523d8a"
+      ],
+      "hopping": [
+        "2395681ab104fccd56375680fa1f978c6d01a0807a960cbbfa512d528faee2a8",
+        "a64a59116620ed698f8841e897076b5e57fbaa97a73fe12f3a974bbaaac7fd77"
+      ]
+    },
+    "k10_passed": true,
+    "k10_scrambles": 10,
+    "k10_violations": 0
+  },
+  "all_passed": true
+}

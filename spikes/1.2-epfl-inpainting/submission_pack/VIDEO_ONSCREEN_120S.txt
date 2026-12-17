@@ -1,0 +1,88 @@
+# Every text line shown in the 120 s judge video (read by make_video_120s.py).
+# Format: key|text. Keys starting with "code_" are shell commands or names and are not number-checked.
+# replay_pvs_hw.py asserts that every number in the other lines is a value it recomputes from raw logs
+# or a structural value it checks (budget tags, interval level, counts, citation year, error-scale end points).
+s1_title|Live-cell SICM: the cell moves while the probe scans
+s1_sub|Real recorded scans from the EPFL live-cell dataset, shown in recording order
+s1_gt|Full scan (ground truth)
+s1_uni|Evenly spaced rows (Ayar et al., 2025)
+s1_ada|Adaptive rows (this method)
+s1_legend|Gray rows = skipped, never measured
+s1_budget|Both at 50% scan time
+s1_glass|63.0% of pixels lie on flat glass, yet evenly spaced rows spend about half their lines there
+s1_adapt|Adaptive scanning skips glass and puts its lines on the cell
+s2_title|What is new: rows chosen online, gaps filled by width
+s2_lane_ayar|Ayar et al. (2025)
+s2_lane_this|This method
+s2_a_mask|Fixed row mask
+s2_a_net|One convolutional network
+s2_a_noerr|No error map
+s2_t_prior|Prior frame
+s2_t_rows|Adaptive rows
+s2_t_router|Router, 25% scan
+s2_t_out|Filled scan
+s2_leg_narrow|Dark blue: narrow gaps, filled by a flip-averaged network ensemble
+s2_leg_wide|Light blue: wide bands, filled by biharmonic interpolation
+s2_cap0|Ayar et al. (2025) fill a fixed row mask with one network and give no error map
+s2_cap1|This planner picks each row from the prior frame in 0.074 ms per line on one CPU core
+s2_cap2|A router sends narrow gaps to a network ensemble and wide bands to biharmonic fill
+s2_cap3|Measured pixels stay unchanged; only skipped rows are filled
+s3_title|Same real scan, same 50% scan time: median-gain frame
+s3_uni|Evenly spaced rows + network (Ayar et al., 2025)
+s3_ada|Adaptive rows + gap router (this method)
+s3_col_in|Measured rows
+s3_col_out|Filled image
+s3_col_err|Error map
+s3_scale_t1|Absolute error,
+s3_scale_t2|% of the full
+s3_scale_t3|height scale
+s3_scale_lo|0
+s3_scale_hi|3.5
+s3_uni_score|42.12 dB missing-pixel / 44.83 dB whole-image PSNR
+s3_ada_score|43.93 dB missing-pixel / 46.73 dB whole-image PSNR
+s3_gain|+1.81 dB missing-pixel PSNR on this frame
+s3b_title|All 391 development frames, 4 sequences, equal scan time
+s3b_rows|Adaptive rows on each recorded frame
+s_blue|Blue = scanned rows, 50% scan time
+s3b_b50|50% scan time
+s3b_b50_val|This method: 44.643 dB missing-pixel PSNR
+s3b_b50_val2|(47.259 dB whole-image PSNR)
+s3b_b50_gain|+2.053 dB over equal-time uniform rows + network
+s3b_b50_gain2|(+1.953 dB whole-image), across all 4 sequences
+s3b_b25|25% scan time
+s3b_b25_val|This method: 39.854 dB missing-pixel PSNR
+s3b_b25_val2|(40.892 dB whole-image PSNR)
+s3b_b25_gain|+1.139 dB over uniform rows + biharmonic fill
+s3b_b25_gain2|Ties uniform ten-recipe network: +0.444 dB, 95% CI -0.639 to +1.528
+s4_title|Narrow-gap filling and calibrated error bars
+s4_rows|Rows this method scanned in each frame
+s4_v2|Narrow row gaps: flip-trained network
+s4_v2b|39.139 dB missing-pixel / 44.022 dB whole-image PSNR, ahead of biharmonic fill
+s4_v3|Spatial filler at 50% scan time: 90% error bars
+s4_cov_all|Pixels inside the bars, overall: 0.902
+s4_cov_edge|Pixels inside the bars, steep edges: 0.892
+s4_cov_target|90% target
+s4_v4|Adaptive scanning flags 82.3% of injected bumps
+s5_rtitle|What this means for live-cell SICM
+s5_r1|Retrospective simulation on recorded live-cell scans
+s5_r2|Adaptive planning: about half the modeled scan time
+s5_r3|Higher accuracy at equal scan time
+s5_r4|Calibrated error bars on the spatial filler
+s5_title|Offline check: 10 standard-library Python scripts
+s5_sub|What each script checks, and its result from this build's run on the exported repository
+s5_d_replay_pvs_hw|Main results: hashes, raw logs and document numbers
+s5_d_replay_routed_next6|Headline filler: weighted two-network ensemble
+s5_d_replay_routed_next|Four-flip averaging of the filler networks
+s5_d_replay_routed_a1|Flip-trained network inside the gap router
+s5_d_replay_pvs_vs_ayar|Adaptive rows against evenly spaced rows
+s5_d_replay_ayar_faithful|Re-implementation of Ayar et al. (2025)
+s5_d_replay_k3|Denoiser-network weight-editing check
+s5_d_replay_k3_drunet_uq|Denoiser-network error bars
+s5_d_replay_fairness_k3_pconv|Equal footing: partial-convolution baseline
+s5_d_replay_fairness_drift|Equal footing: sample drift between passes
+s5_pass|PASS
+s5_end_title|Replay every number offline
+s5_end_repo_label|Repository
+code_s5_cmd|env -i PATH=/usr/bin:/bin /usr/bin/python3 -O spikes/1.2-epfl-inpainting/pvs_hw/replay_pvs_hw.py
+code_s5_repo|mic3-adaptive-sicm-scan
+s5_end_note|All results are development results on recorded scans (retrospective simulation)

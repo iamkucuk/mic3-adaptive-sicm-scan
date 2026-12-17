@@ -1,0 +1,6 @@
+{
+  "routed_all_masked": "raised ValueError: Input mask hides 100% of pixels (all-masked input)",
+  "routed_nan_observed": "raised ValueError: Non-finite observed pixels detected (1 pixel(s))",
+  "routed_zero_variance": "raised ValueError: Zero-variance observed pixels detected (constant input)",
+  "routed_non_whole_row_mask": "raised ValueError: Domain-routed row filler requires a whole-row mask (partial-row missingness rejected)"
+}

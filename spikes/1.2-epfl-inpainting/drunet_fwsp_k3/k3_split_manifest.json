@@ -1,0 +1,7250 @@
+{
+  "dataset": "EPFL SICM Zenodo record 24306933 (CC-BY-SA-4.0), 590 valid images",
+  "protocol": "K=3 outer folds, grouped by physical acquisition sequence (make_benchmark.assign_sequence_id)",
+  "n_images": 590,
+  "n_sequences": 18,
+  "sequence_counts": {
+    "seq_2020_06_04": 43,
+    "seq_2020_06_05": 21,
+    "seq_2020_06_09_11": 270,
+    "seq_2020_06_16_17": 57,
+    "seq_2022-01-25": 13,
+    "seq_2022-02-18": 2,
+    "seq_2022-03-11": 3,
+    "seq_2022-04-12": 1,
+    "seq_2022-04-13": 1,
+    "seq_2022-04-14": 6,
+    "seq_2022-04-19": 4,
+    "seq_2022-04-20": 7,
+    "seq_2022-04-22": 6,
+    "seq_2022-04-25": 2,
+    "seq_2022-04-26": 1,
+    "seq_gwy_0xx_1": 80,
+    "seq_gwy_0xx_2": 46,
+    "seq_gwy_xx_256": 27
+  },
+  "sequence_format": {
+    "seq_2020_06_04": "2020",
+    "seq_2020_06_05": "2020",
+    "seq_2020_06_09_11": "2020",
+    "seq_2020_06_16_17": "2020",
+    "seq_2022-01-25": "2022",
+    "seq_2022-02-18": "2022",
+    "seq_2022-03-11": "2022",
+    "seq_2022-04-12": "2022",
+    "seq_2022-04-13": "2022",
+    "seq_2022-04-14": "2022",
+    "seq_2022-04-19": "2022",
+    "seq_2022-04-20": "2022",
+    "seq_2022-04-22": "2022",
+    "seq_2022-04-25": "2022",
+    "seq_2022-04-26": "2022",
+    "seq_gwy_0xx_1": "gwy",
+    "seq_gwy_0xx_2": "gwy",
+    "seq_gwy_xx_256": "gwy"
+  },
+  "sequence_fold": {
+    "seq_2020_06_04": 0,
+    "seq_2020_06_05": 0,
+    "seq_2020_06_09_11": 1,
+    "seq_2020_06_16_17": 2,
+    "seq_2022-01-25": 0,
+    "seq_2022-02-18": 0,
+    "seq_2022-03-11": 0,
+    "seq_2022-04-12": 0,
+    "seq_2022-04-13": 0,
+    "seq_2022-04-14": 1,
+    "seq_2022-04-19": 0,
+    "seq_2022-04-20": 2,
+    "seq_2022-04-22": 0,
+    "seq_2022-04-25": 0,
+    "seq_2022-04-26": 0,
+    "seq_gwy_0xx_1": 2,
+    "seq_gwy_0xx_2": 0,
+    "seq_gwy_xx_256": 1
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "test_sequences": {
+        "seq_2020_06_04": 43,
+        "seq_2020_06_05": 21,
+        "seq_2022-01-25": 13,
+        "seq_2022-02-18": 2,
+        "seq_2022-03-11": 3,
+        "seq_2022-04-12": 1,
+        "seq_2022-04-13": 1,
+        "seq_2022-04-19": 4,
+        "seq_2022-04-22": 6,
+        "seq_2022-04-25": 2,
+        "seq_2022-04-26": 1,
+        "seq_gwy_0xx_2": 46
+      },
+      "train_sequences": {
+        "seq_2020_06_09_11": 270,
+        "seq_2020_06_16_17": 57,
+        "seq_2022-04-14": 6,
+        "seq_2022-04-20": 7,
+        "seq_gwy_0xx_1": 80,
+        "seq_gwy_xx_256": 27
+      },
+      "n_test_images": 143,
+      "n_train_images": 447,
+      "test_format_counts": {
+        "2020": 64,
+        "2022": 33,
+        "gwy": 46
+      },
+      "train_test_sequence_overlap": []
+    },
+    {
+      "fold": 1,
+      "test_sequences": {
+        "seq_2020_06_09_11": 270,
+        "seq_2022-04-14": 6,
+        "seq_gwy_xx_256": 27
+      },
+      "train_sequences": {
+        "seq_2020_06_04": 43,
+        "seq_2020_06_05": 21,
+        "seq_2020_06_16_17": 57,
+        "seq_2022-01-25": 13,
+        "seq_2022-02-18": 2,
+        "seq_2022-03-11": 3,
+        "seq_2022-04-12": 1,
+        "seq_2022-04-13": 1,
+        "seq_2022-04-19": 4,
+        "seq_2022-04-20": 7,
+        "seq_2022-04-22": 6,
+        "seq_2022-04-25": 2,
+        "seq_2022-04-26": 1,
+        "seq_gwy_0xx_1": 80,
+        "seq_gwy_0xx_2": 46
+      },
+      "n_test_images": 303,
+      "n_train_images": 287,
+      "test_format_counts": {
+        "2020": 270,
+        "2022": 6,
+        "gwy": 27
+      },
+      "train_test_sequence_overlap": []
+    },
+    {
+      "fold": 2,
+      "test_sequences": {
+        "seq_2020_06_16_17": 57,
+        "seq_2022-04-20": 7,
+        "seq_gwy_0xx_1": 80
+      },
+      "train_sequences": {
+        "seq_2020_06_04": 43,
+        "seq_2020_06_05": 21,
+        "seq_2020_06_09_11": 270,
+        "seq_2022-01-25": 13,
+        "seq_2022-02-18": 2,
+        "seq_2022-03-11": 3,
+        "seq_2022-04-12": 1,
+        "seq_2022-04-13": 1,
+        "seq_2022-04-14": 6,
+        "seq_2022-04-19": 4,
+        "seq_2022-04-22": 6,
+        "seq_2022-04-25": 2,
+        "seq_2022-04-26": 1,
+        "seq_gwy_0xx_2": 46,
+        "seq_gwy_xx_256": 27
+      },
+      "n_test_images": 144,
+      "n_train_images": 446,
+      "test_format_counts": {
+        "2020": 57,
+        "2022": 7,
+        "gwy": 80
+      },
+      "train_test_sequence_overlap": []
+    }
+  ],
+  "zero_sequence_overlap_asserted": true,
+  "items": [
+    {
+      "gidx": 0,
+      "filename": "001.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 1,
+      "filename": "002.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 2,
+      "filename": "002.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 3,
+      "filename": "003.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 4,
+      "filename": "004.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 5,
+      "filename": "004.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 6,
+      "filename": "005.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 7,
+      "filename": "006.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 8,
+      "filename": "006.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 9,
+      "filename": "007.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 10,
+      "filename": "007.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 11,
+      "filename": "008.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 12,
+      "filename": "008.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 13,
+      "filename": "009.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 14,
+      "filename": "009.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 15,
+      "filename": "010.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 16,
+      "filename": "010.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 17,
+      "filename": "011.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 18,
+      "filename": "011.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 19,
+      "filename": "012.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 20,
+      "filename": "012.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 21,
+      "filename": "013.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 22,
+      "filename": "013.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 23,
+      "filename": "014.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 24,
+      "filename": "014.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 25,
+      "filename": "015.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 26,
+      "filename": "015.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 27,
+      "filename": "017.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 28,
+      "filename": "017.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 29,
+      "filename": "018.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 30,
+      "filename": "018.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 31,
+      "filename": "019.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 32,
+      "filename": "019.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 33,
+      "filename": "02.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 34,
+      "filename": "020.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 35,
+      "filename": "021.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 36,
+      "filename": "022.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 37,
+      "filename": "022.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 38,
+      "filename": "023.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 39,
+      "filename": "023.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 40,
+      "filename": "024.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 41,
+      "filename": "024.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 42,
+      "filename": "025.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 43,
+      "filename": "026.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 44,
+      "filename": "027.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 45,
+      "filename": "028.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 46,
+      "filename": "028.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 47,
+      "filename": "029.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 48,
+      "filename": "029.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 49,
+      "filename": "03.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 50,
+      "filename": "030.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 51,
+      "filename": "030.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 52,
+      "filename": "031.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 53,
+      "filename": "031.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 54,
+      "filename": "032.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 55,
+      "filename": "033.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 56,
+      "filename": "033.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 57,
+      "filename": "034.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 58,
+      "filename": "034.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 59,
+      "filename": "035.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 60,
+      "filename": "035.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 61,
+      "filename": "036.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 62,
+      "filename": "036.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 63,
+      "filename": "037.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 64,
+      "filename": "037.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 65,
+      "filename": "038.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 66,
+      "filename": "039.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 67,
+      "filename": "039.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 68,
+      "filename": "04.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 69,
+      "filename": "040.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 70,
+      "filename": "040.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 71,
+      "filename": "041.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 72,
+      "filename": "042.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 73,
+      "filename": "042.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 74,
+      "filename": "043.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 75,
+      "filename": "043.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 76,
+      "filename": "044.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 77,
+      "filename": "044.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 78,
+      "filename": "045.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 79,
+      "filename": "045.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 80,
+      "filename": "046.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 81,
+      "filename": "046.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 82,
+      "filename": "047.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 83,
+      "filename": "047.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 84,
+      "filename": "048.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 85,
+      "filename": "048.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 86,
+      "filename": "049.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 87,
+      "filename": "049.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 88,
+      "filename": "050.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 89,
+      "filename": "050.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 90,
+      "filename": "051.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 91,
+      "filename": "051.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 92,
+      "filename": "052.gwy (2).tiff",
+      "sequence": "seq_gwy_0xx_2",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 93,
+      "filename": "052.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 94,
+      "filename": "053.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 95,
+      "filename": "054.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 96,
+      "filename": "056.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 97,
+      "filename": "057.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 98,
+      "filename": "059.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 99,
+      "filename": "06.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 100,
+      "filename": "060.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 101,
+      "filename": "061.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 102,
+      "filename": "062.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 103,
+      "filename": "063.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 104,
+      "filename": "065.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 105,
+      "filename": "066.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 106,
+      "filename": "067.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 107,
+      "filename": "069.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 108,
+      "filename": "07.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 109,
+      "filename": "071.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 110,
+      "filename": "072.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 111,
+      "filename": "073.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 112,
+      "filename": "074.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 113,
+      "filename": "075.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 114,
+      "filename": "076.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 115,
+      "filename": "077.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 116,
+      "filename": "078.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 117,
+      "filename": "079.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 118,
+      "filename": "08.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 119,
+      "filename": "080.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 120,
+      "filename": "081.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 121,
+      "filename": "082.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 122,
+      "filename": "083.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 123,
+      "filename": "084.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 124,
+      "filename": "085.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 125,
+      "filename": "086.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 126,
+      "filename": "087.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 127,
+      "filename": "089.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 128,
+      "filename": "09.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 129,
+      "filename": "090.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 130,
+      "filename": "091.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 131,
+      "filename": "092.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 132,
+      "filename": "093.gwy.tiff",
+      "sequence": "seq_gwy_0xx_1",
+      "format": "gwy",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 133,
+      "filename": "10.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 134,
+      "filename": "12.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 135,
+      "filename": "13.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 136,
+      "filename": "14.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 137,
+      "filename": "15.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 138,
+      "filename": "16.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 139,
+      "filename": "17.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 140,
+      "filename": "18.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 141,
+      "filename": "19.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 142,
+      "filename": "20.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 143,
+      "filename": "2020-06-04_10-21-51__0255start.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 144,
+      "filename": "2020-06-04_10-30-11__0256.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 145,
+      "filename": "2020-06-04_10-46-51__0258.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 146,
+      "filename": "2020-06-04_11-03-31__0260frsk.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 147,
+      "filename": "2020-06-04_11-20-11__0262.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 148,
+      "filename": "2020-06-04_11-28-31__0263.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 149,
+      "filename": "2020-06-04_11-36-51__0264.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 150,
+      "filename": "2020-06-04_11-45-11__0265.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 151,
+      "filename": "2020-06-04_11-53-31__0266.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 152,
+      "filename": "2020-06-04_12-01-51__0267.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 153,
+      "filename": "2020-06-04_12-26-51__0270.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 154,
+      "filename": "2020-06-04_12-51-51__0273.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 155,
+      "filename": "2020-06-04_13-00-11__0274.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 156,
+      "filename": "2020-06-04_13-33-31__0278.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 157,
+      "filename": "2020-06-04_13-41-51__0279.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 158,
+      "filename": "2020-06-04_13-50-11__0280.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 159,
+      "filename": "2020-06-04_13-58-31__0281.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 160,
+      "filename": "2020-06-04_14-06-51__0282.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 161,
+      "filename": "2020-06-04_14-15-11__0283.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 162,
+      "filename": "2020-06-04_14-23-31__0284.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 163,
+      "filename": "2020-06-04_14-31-51__0285.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 164,
+      "filename": "2020-06-04_14-48-31__0287.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 165,
+      "filename": "2020-06-04_14-56-51__0288.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 166,
+      "filename": "2020-06-04_15-05-11__0289.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 167,
+      "filename": "2020-06-04_15-13-31__0290.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 168,
+      "filename": "2020-06-04_15-21-51__0291.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 169,
+      "filename": "2020-06-04_15-38-32__0293.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 170,
+      "filename": "2020-06-04_15-46-52__0294.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 171,
+      "filename": "2020-06-04_15-55-12__0295.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 172,
+      "filename": "2020-06-04_16-03-32__0296.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 173,
+      "filename": "2020-06-04_16-11-52__0297.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 174,
+      "filename": "2020-06-04_16-20-12__0298.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 175,
+      "filename": "2020-06-04_16-28-32__0299.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 176,
+      "filename": "2020-06-04_16-36-52__0300.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 177,
+      "filename": "2020-06-04_16-45-12__0301.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 178,
+      "filename": "2020-06-04_16-53-32__0302.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 179,
+      "filename": "2020-06-04_17-01-52__0303.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 180,
+      "filename": "2020-06-04_17-10-12__0304.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 181,
+      "filename": "2020-06-04_17-18-32__0305.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 182,
+      "filename": "2020-06-04_17-26-52__0306.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 183,
+      "filename": "2020-06-04_17-35-12__0307.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 184,
+      "filename": "2020-06-04_17-43-32__0308.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 185,
+      "filename": "2020-06-04_17-51-52__0309.gwy16bit.png",
+      "sequence": "seq_2020_06_04",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 186,
+      "filename": "2020-06-05_11-47-41__0315.gwy16bit.png",
+      "sequence": "seq_2020_06_05",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 187,
+      "filename": "2020-06-05_11-56-01__0316.gwy16bit.png",
+      "sequence": "seq_2020_06_05",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 188,
+      "filename": "2020-06-05_12-12-41__0318.gwy16bit.png",
+      "sequence": "seq_2020_06_05",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 189,
+      "filename": "2020-06-05_12-21-01__0319.gwy16bit.png",
+      "sequence": "seq_2020_06_05",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 190,
+      "filename": "2020-06-05_12-29-21__0320frsk.gwy16bit.png",
+      "sequence": "seq_2020_06_05",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 191,
+      "filename": "2020-06-05_12-37-41__0321.gwy16bit.png",
+      "sequence": "seq_2020_06_05",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 192,
+      "filename": "2020-06-05_12-54-21__0323.gwy16bit.png",
+      "sequence": "seq_2020_06_05",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 193,
+      "filename": "2020-06-05_13-19-21__0326.gwy16bit.png",
+      "sequence": "seq_2020_06_05",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 194,
+      "filename": "2020-06-05_13-27-41__0327.gwy16bit.png",
+      "sequence": "seq_2020_06_05",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 195,
+      "filename": "2020-06-05_13-36-01__0328.gwy16bit.png",
+      "sequence": "seq_2020_06_05",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 196,
+      "filename": "2020-06-05_13-44-21__0329.gwy16bit.png",
+      "sequence": "seq_2020_06_05",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 197,
+      "filename": "2020-06-05_14-01-01__0331.gwy16bit.png",
+      "sequence": "seq_2020_06_05",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 198,
+      "filename": "2020-06-05_14-09-21__0332.gwy16bit.png",
+      "sequence": "seq_2020_06_05",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 199,
+      "filename": "2020-06-05_14-17-41__0333.gwy16bit.png",
+      "sequence": "seq_2020_06_05",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 200,
+      "filename": "2020-06-05_14-26-01__0334.gwy16bit.png",
+      "sequence": "seq_2020_06_05",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 201,
+      "filename": "2020-06-05_14-34-21__0335.gwy16bit.png",
+      "sequence": "seq_2020_06_05",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 202,
+      "filename": "2020-06-05_14-42-41__0336.gwy16bit.png",
+      "sequence": "seq_2020_06_05",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 203,
+      "filename": "2020-06-05_14-51-01__0337.gwy16bit.png",
+      "sequence": "seq_2020_06_05",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 204,
+      "filename": "2020-06-05_14-59-21__0338.gwy16bit.png",
+      "sequence": "seq_2020_06_05",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 205,
+      "filename": "2020-06-05_15-16-01__0340.gwy16bit.png",
+      "sequence": "seq_2020_06_05",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 206,
+      "filename": "2020-06-05_15-41-01__0343.gwy16bit.png",
+      "sequence": "seq_2020_06_05",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 0
+    },
+    {
+      "gidx": 207,
+      "filename": "2020-06-09_18-09-04__0010.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 208,
+      "filename": "2020-06-09_18-17-24__0011frsk.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 209,
+      "filename": "2020-06-09_18-25-44__0012.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 210,
+      "filename": "2020-06-09_18-42-24__0014.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 211,
+      "filename": "2020-06-09_18-59-04__0016.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 212,
+      "filename": "2020-06-09_19-07-24__0017.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 213,
+      "filename": "2020-06-09_19-15-44__0018.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 214,
+      "filename": "2020-06-09_19-24-04__0019.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 215,
+      "filename": "2020-06-09_19-32-24__0020.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 216,
+      "filename": "2020-06-09_19-40-44__0021.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 217,
+      "filename": "2020-06-09_19-49-04__0022.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 218,
+      "filename": "2020-06-09_19-57-24__0023.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 219,
+      "filename": "2020-06-09_20-05-44__0024.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 220,
+      "filename": "2020-06-09_20-14-04__0025.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 221,
+      "filename": "2020-06-09_20-22-24__0026.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 222,
+      "filename": "2020-06-09_20-30-44__0027.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 223,
+      "filename": "2020-06-09_20-39-04__0028.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 224,
+      "filename": "2020-06-09_20-47-24__0029.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 225,
+      "filename": "2020-06-09_21-04-04__0031.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 226,
+      "filename": "2020-06-09_21-12-24__0032.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 227,
+      "filename": "2020-06-09_21-20-44__0033.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 228,
+      "filename": "2020-06-09_21-29-04__0034.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 229,
+      "filename": "2020-06-09_21-37-24__0035.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 230,
+      "filename": "2020-06-09_21-45-44__0036.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 231,
+      "filename": "2020-06-09_21-54-04__0037.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 232,
+      "filename": "2020-06-09_22-02-24__0038.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 233,
+      "filename": "2020-06-09_22-19-04__0040.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 234,
+      "filename": "2020-06-09_22-27-24__0041.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 235,
+      "filename": "2020-06-09_22-44-04__0043.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 236,
+      "filename": "2020-06-09_23-00-44__0045.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 237,
+      "filename": "2020-06-09_23-17-24__0047.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 238,
+      "filename": "2020-06-09_23-25-44__0048.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 239,
+      "filename": "2020-06-09_23-34-04__0049.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 240,
+      "filename": "2020-06-09_23-42-24__0050.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 241,
+      "filename": "2020-06-09_23-59-04__0052.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 242,
+      "filename": "2020-06-10_00-07-24__0053.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 243,
+      "filename": "2020-06-10_00-15-44__0054.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 244,
+      "filename": "2020-06-10_00-32-24__0056.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 245,
+      "filename": "2020-06-10_00-40-44__0057.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 246,
+      "filename": "2020-06-10_00-49-04__0058.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 247,
+      "filename": "2020-06-10_00-57-24__0059.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 248,
+      "filename": "2020-06-10_01-05-44__0060.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 249,
+      "filename": "2020-06-10_01-22-24__0062.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 250,
+      "filename": "2020-06-10_01-39-04__0064.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 251,
+      "filename": "2020-06-10_01-47-24__0065.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 252,
+      "filename": "2020-06-10_01-55-44__0066.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 253,
+      "filename": "2020-06-10_02-04-04__0067.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 254,
+      "filename": "2020-06-10_02-12-24__0068.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 255,
+      "filename": "2020-06-10_02-20-44__0069.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 256,
+      "filename": "2020-06-10_02-29-04__0070.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 257,
+      "filename": "2020-06-10_02-37-24__0071.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 258,
+      "filename": "2020-06-10_02-45-44__0072.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 259,
+      "filename": "2020-06-10_02-54-04__0073.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 260,
+      "filename": "2020-06-10_03-02-24__0074.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 261,
+      "filename": "2020-06-10_03-10-44__0075.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 262,
+      "filename": "2020-06-10_03-19-04__0076.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 263,
+      "filename": "2020-06-10_03-27-24__0077.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 264,
+      "filename": "2020-06-10_03-35-44__0078.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 265,
+      "filename": "2020-06-10_03-44-04__0079.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 266,
+      "filename": "2020-06-10_03-52-24__0080.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 267,
+      "filename": "2020-06-10_04-00-44__0081.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 268,
+      "filename": "2020-06-10_04-09-04__0082.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 269,
+      "filename": "2020-06-10_04-34-04__0085.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 270,
+      "filename": "2020-06-10_04-42-24__0086.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 271,
+      "filename": "2020-06-10_04-50-44__0087.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 272,
+      "filename": "2020-06-10_05-07-24__0089.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 273,
+      "filename": "2020-06-10_05-15-44__0090.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 274,
+      "filename": "2020-06-10_05-24-04__0091.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 275,
+      "filename": "2020-06-10_05-32-24__0092.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 276,
+      "filename": "2020-06-10_05-40-44__0093.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 277,
+      "filename": "2020-06-10_06-14-04__0097.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 278,
+      "filename": "2020-06-10_06-30-44__0099.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 279,
+      "filename": "2020-06-10_06-47-24__0101.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 280,
+      "filename": "2020-06-10_06-55-45__0102.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 281,
+      "filename": "2020-06-10_07-04-05__0103.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 282,
+      "filename": "2020-06-10_07-12-25__0104.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 283,
+      "filename": "2020-06-10_07-29-05__0106.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 284,
+      "filename": "2020-06-10_07-37-25__0107.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 285,
+      "filename": "2020-06-10_07-45-45__0108.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 286,
+      "filename": "2020-06-10_07-54-05__0109.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 287,
+      "filename": "2020-06-10_08-02-25__0110.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 288,
+      "filename": "2020-06-10_08-10-45__0111.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 289,
+      "filename": "2020-06-10_08-19-05__0112.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 290,
+      "filename": "2020-06-10_08-27-25__0113.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 291,
+      "filename": "2020-06-10_08-44-05__0115.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 292,
+      "filename": "2020-06-10_08-52-25__0116.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 293,
+      "filename": "2020-06-10_09-00-45__0117.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 294,
+      "filename": "2020-06-10_09-25-45__0120.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 295,
+      "filename": "2020-06-10_09-34-05__0121.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 296,
+      "filename": "2020-06-10_09-42-25__0122.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 297,
+      "filename": "2020-06-10_09-50-45__0123.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 298,
+      "filename": "2020-06-10_09-59-05__0124.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 299,
+      "filename": "2020-06-10_10-07-25__0125.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 300,
+      "filename": "2020-06-10_10-15-45__0126.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 301,
+      "filename": "2020-06-10_10-24-05__0127.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 302,
+      "filename": "2020-06-10_10-32-25__0128.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 303,
+      "filename": "2020-06-10_10-40-45__0129.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 304,
+      "filename": "2020-06-10_10-49-05__0130.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 305,
+      "filename": "2020-06-10_10-57-25__0131.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 306,
+      "filename": "2020-06-10_11-05-45__0132.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 307,
+      "filename": "2020-06-10_11-14-05__0133.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 308,
+      "filename": "2020-06-10_11-22-25__0134.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 309,
+      "filename": "2020-06-10_11-30-45__0135.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 310,
+      "filename": "2020-06-10_11-39-05__0136.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 311,
+      "filename": "2020-06-10_11-47-25__0137.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 312,
+      "filename": "2020-06-10_11-55-45__0138.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 313,
+      "filename": "2020-06-10_12-12-25__0140.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 314,
+      "filename": "2020-06-10_12-29-05__0142.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 315,
+      "filename": "2020-06-10_12-37-25__0143.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 316,
+      "filename": "2020-06-10_12-45-45__0144.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 317,
+      "filename": "2020-06-10_12-54-05__0145.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 318,
+      "filename": "2020-06-10_13-02-25__0146.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 319,
+      "filename": "2020-06-10_13-10-45__0147.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 320,
+      "filename": "2020-06-10_13-19-05__0148.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 321,
+      "filename": "2020-06-10_13-35-45__0150.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 322,
+      "filename": "2020-06-10_13-44-05__0151.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 323,
+      "filename": "2020-06-10_13-52-25__0152.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 324,
+      "filename": "2020-06-10_14-00-45__0153.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 325,
+      "filename": "2020-06-10_14-09-05__0154.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 326,
+      "filename": "2020-06-10_14-17-25__0155.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 327,
+      "filename": "2020-06-10_14-25-45__0156.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 328,
+      "filename": "2020-06-10_14-34-05__0157.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 329,
+      "filename": "2020-06-10_14-50-45__0159.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 330,
+      "filename": "2020-06-10_15-07-25__0161.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 331,
+      "filename": "2020-06-10_15-15-45__0162.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 332,
+      "filename": "2020-06-10_15-24-05__0163.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 333,
+      "filename": "2020-06-10_15-49-05__0166.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 334,
+      "filename": "2020-06-10_15-57-25__0167.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 335,
+      "filename": "2020-06-10_16-05-45__0168.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 336,
+      "filename": "2020-06-10_16-14-05__0169.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 337,
+      "filename": "2020-06-10_16-22-25__0170.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 338,
+      "filename": "2020-06-10_16-30-45__0171.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 339,
+      "filename": "2020-06-10_16-39-05__0172.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 340,
+      "filename": "2020-06-10_16-47-25__0173.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 341,
+      "filename": "2020-06-10_16-55-45__0174.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 342,
+      "filename": "2020-06-10_17-04-05__0175.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 343,
+      "filename": "2020-06-10_17-12-25__0176.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 344,
+      "filename": "2020-06-10_17-20-45__0177.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 345,
+      "filename": "2020-06-10_17-29-05__0178.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 346,
+      "filename": "2020-06-10_17-37-25__0179.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 347,
+      "filename": "2020-06-10_17-54-05__0181.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 348,
+      "filename": "2020-06-10_18-02-25__0182.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 349,
+      "filename": "2020-06-10_18-10-45__0183.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 350,
+      "filename": "2020-06-10_18-19-05__0184.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 351,
+      "filename": "2020-06-10_18-27-25__0185.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 352,
+      "filename": "2020-06-10_18-35-45__0186.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 353,
+      "filename": "2020-06-10_18-44-05__0187.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 354,
+      "filename": "2020-06-10_19-00-45__0189.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 355,
+      "filename": "2020-06-10_19-17-25__0191.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 356,
+      "filename": "2020-06-10_19-25-45__0192.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 357,
+      "filename": "2020-06-10_19-34-05__0193.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 358,
+      "filename": "2020-06-10_19-42-25__0194.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 359,
+      "filename": "2020-06-10_19-50-45__0195.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 360,
+      "filename": "2020-06-10_19-59-05__0196.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 361,
+      "filename": "2020-06-10_20-07-25__0197.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 362,
+      "filename": "2020-06-10_20-15-45__0198.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 363,
+      "filename": "2020-06-10_20-32-25__0200.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 364,
+      "filename": "2020-06-10_20-40-45__0201.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 365,
+      "filename": "2020-06-10_20-49-06__0202.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 366,
+      "filename": "2020-06-10_21-05-46__0204.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 367,
+      "filename": "2020-06-10_21-14-06__0205.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 368,
+      "filename": "2020-06-10_21-22-26__0206.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 369,
+      "filename": "2020-06-10_21-30-46__0207.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 370,
+      "filename": "2020-06-10_21-39-06__0208.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 371,
+      "filename": "2020-06-10_21-47-26__0209.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 372,
+      "filename": "2020-06-10_22-04-06__0211.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 373,
+      "filename": "2020-06-10_22-12-26__0212.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 374,
+      "filename": "2020-06-10_22-20-46__0213.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 375,
+      "filename": "2020-06-10_22-45-46__0216.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 376,
+      "filename": "2020-06-10_22-54-06__0217.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 377,
+      "filename": "2020-06-10_23-02-26__0218.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 378,
+      "filename": "2020-06-10_23-19-06__0220.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 379,
+      "filename": "2020-06-10_23-27-26__0221.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 380,
+      "filename": "2020-06-10_23-44-06__0223.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 381,
+      "filename": "2020-06-10_23-52-26__0224.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 382,
+      "filename": "2020-06-11_00-00-46__0225.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 383,
+      "filename": "2020-06-11_00-17-26__0227.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 384,
+      "filename": "2020-06-11_00-34-06__0229.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 385,
+      "filename": "2020-06-11_00-42-26__0230.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 386,
+      "filename": "2020-06-11_00-50-46__0231.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 387,
+      "filename": "2020-06-11_00-59-06__0232.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 388,
+      "filename": "2020-06-11_01-07-26__0233.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 389,
+      "filename": "2020-06-11_01-15-46__0234.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 390,
+      "filename": "2020-06-11_01-24-06__0235.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 391,
+      "filename": "2020-06-11_01-40-46__0237.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 392,
+      "filename": "2020-06-11_01-57-26__0239.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 393,
+      "filename": "2020-06-11_02-05-46__0240.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 394,
+      "filename": "2020-06-11_02-14-06__0241.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 395,
+      "filename": "2020-06-11_02-30-46__0243.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 396,
+      "filename": "2020-06-11_02-39-06__0244.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 397,
+      "filename": "2020-06-11_02-47-26__0245.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 398,
+      "filename": "2020-06-11_02-55-46__0246.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 399,
+      "filename": "2020-06-11_03-04-06__0247.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 400,
+      "filename": "2020-06-11_03-12-26__0248.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 401,
+      "filename": "2020-06-11_03-20-46__0249.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 402,
+      "filename": "2020-06-11_03-29-06__0250.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 403,
+      "filename": "2020-06-11_03-45-46__0252.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 404,
+      "filename": "2020-06-11_03-54-06__0253.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 405,
+      "filename": "2020-06-11_04-02-26__0254.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 406,
+      "filename": "2020-06-11_04-10-46__0255.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 407,
+      "filename": "2020-06-11_04-19-06__0256.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 408,
+      "filename": "2020-06-11_04-27-26__0257.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 409,
+      "filename": "2020-06-11_04-35-46__0258.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 410,
+      "filename": "2020-06-11_04-52-26__0260.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 411,
+      "filename": "2020-06-11_05-00-46__0261.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 412,
+      "filename": "2020-06-11_05-09-06__0262.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 413,
+      "filename": "2020-06-11_05-17-26__0263.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 414,
+      "filename": "2020-06-11_05-25-46__0264.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 415,
+      "filename": "2020-06-11_05-34-06__0265.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 416,
+      "filename": "2020-06-11_05-42-26__0266.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 417,
+      "filename": "2020-06-11_05-50-46__0267.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 418,
+      "filename": "2020-06-11_05-59-06__0268.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 419,
+      "filename": "2020-06-11_06-07-26__0269.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 420,
+      "filename": "2020-06-11_06-15-46__0270.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 421,
+      "filename": "2020-06-11_06-40-46__0273.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 422,
+      "filename": "2020-06-11_07-05-46__0276.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 423,
+      "filename": "2020-06-11_07-14-06__0277.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 424,
+      "filename": "2020-06-11_07-30-46__0279.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 425,
+      "filename": "2020-06-11_07-39-06__0280.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 426,
+      "filename": "2020-06-11_07-47-26__0281.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 427,
+      "filename": "2020-06-11_07-55-46__0282.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 428,
+      "filename": "2020-06-11_08-04-06__0283.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 429,
+      "filename": "2020-06-11_08-12-26__0284.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 430,
+      "filename": "2020-06-11_08-20-46__0285.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 431,
+      "filename": "2020-06-11_08-37-26__0287.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 432,
+      "filename": "2020-06-11_08-45-46__0288.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 433,
+      "filename": "2020-06-11_08-54-06__0289.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 434,
+      "filename": "2020-06-11_09-10-46__0291.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 435,
+      "filename": "2020-06-11_09-19-06__0292.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 436,
+      "filename": "2020-06-11_09-35-46__0294.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 437,
+      "filename": "2020-06-11_09-44-06__0295.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 438,
+      "filename": "2020-06-11_09-52-26__0296.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 439,
+      "filename": "2020-06-11_10-17-26__0299.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 440,
+      "filename": "2020-06-11_10-25-46__0300.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 441,
+      "filename": "2020-06-11_10-34-06__0301.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 442,
+      "filename": "2020-06-11_10-50-46__0303.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 443,
+      "filename": "2020-06-11_10-59-07__0304.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 444,
+      "filename": "2020-06-11_11-15-47__0306.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 445,
+      "filename": "2020-06-11_11-24-07__0307.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 446,
+      "filename": "2020-06-11_11-32-27__0308.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 447,
+      "filename": "2020-06-11_11-40-47__0309.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 448,
+      "filename": "2020-06-11_11-49-07__0310.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 449,
+      "filename": "2020-06-11_11-57-27__0311.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 450,
+      "filename": "2020-06-11_12-05-47__0312.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 451,
+      "filename": "2020-06-11_12-14-07__0313.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 452,
+      "filename": "2020-06-11_12-22-27__0314.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 453,
+      "filename": "2020-06-11_12-39-07__0316.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 454,
+      "filename": "2020-06-11_12-47-27__0317.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 455,
+      "filename": "2020-06-11_12-55-47__0318.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 456,
+      "filename": "2020-06-11_13-04-07__0319.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 457,
+      "filename": "2020-06-11_13-12-27__0320.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 458,
+      "filename": "2020-06-11_13-20-47__0321.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 459,
+      "filename": "2020-06-11_13-29-07__0322.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 460,
+      "filename": "2020-06-11_13-37-27__0323.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 461,
+      "filename": "2020-06-11_13-45-47__0324.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 462,
+      "filename": "2020-06-11_14-02-27__0326.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 463,
+      "filename": "2020-06-11_14-27-27__0329.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 464,
+      "filename": "2020-06-11_14-35-47__0330.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 465,
+      "filename": "2020-06-11_14-44-07__0331.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 466,
+      "filename": "2020-06-11_15-00-47__0333.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 467,
+      "filename": "2020-06-11_15-25-47__0336.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 468,
+      "filename": "2020-06-11_15-34-07__0337.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 469,
+      "filename": "2020-06-11_15-50-47__0339.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 470,
+      "filename": "2020-06-11_15-59-07__0340.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 471,
+      "filename": "2020-06-11_16-15-47__0342.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 472,
+      "filename": "2020-06-11_16-24-07__0343.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 473,
+      "filename": "2020-06-11_16-32-27__0344.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 474,
+      "filename": "2020-06-11_16-40-47__0345.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 475,
+      "filename": "2020-06-11_16-49-07__0346.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 476,
+      "filename": "2020-06-11_16-57-27__0347.gwy16bit.png",
+      "sequence": "seq_2020_06_09_11",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 477,
+      "filename": "2020-06-16_16-18-31__0016.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 478,
+      "filename": "2020-06-16_16-26-51__0017.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 479,
+      "filename": "2020-06-16_16-43-31__0019.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 480,
+      "filename": "2020-06-16_17-00-11__0021.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 481,
+      "filename": "2020-06-16_17-08-31__0022.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 482,
+      "filename": "2020-06-16_17-16-51__0023.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 483,
+      "filename": "2020-06-16_17-25-11__0024.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 484,
+      "filename": "2020-06-16_17-33-31__0025.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 485,
+      "filename": "2020-06-16_17-41-51__0026.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 486,
+      "filename": "2020-06-16_17-50-11__0027.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 487,
+      "filename": "2020-06-16_17-58-31__0028.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 488,
+      "filename": "2020-06-16_18-06-51__0029.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 489,
+      "filename": "2020-06-16_18-15-11__0030.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 490,
+      "filename": "2020-06-16_18-23-31__0031.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 491,
+      "filename": "2020-06-16_18-40-11__0033.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 492,
+      "filename": "2020-06-16_18-48-31__0034.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 493,
+      "filename": "2020-06-16_19-05-12__0036.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 494,
+      "filename": "2020-06-16_19-21-52__0038.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 495,
+      "filename": "2020-06-16_19-30-12__0039.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 496,
+      "filename": "2020-06-16_19-38-32__0040.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 497,
+      "filename": "2020-06-16_19-46-52__0041.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 498,
+      "filename": "2020-06-16_19-55-12__0042.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 499,
+      "filename": "2020-06-16_20-03-32__0043.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 500,
+      "filename": "2020-06-16_20-20-12__0045.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 501,
+      "filename": "2020-06-16_20-36-52__0047.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 502,
+      "filename": "2020-06-16_20-45-12__0048.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 503,
+      "filename": "2020-06-16_20-53-32__0049.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 504,
+      "filename": "2020-06-16_21-01-52__0050.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 505,
+      "filename": "2020-06-16_21-10-12__0051.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 506,
+      "filename": "2020-06-16_21-18-32__0052.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 507,
+      "filename": "2020-06-16_21-26-52__0053.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 508,
+      "filename": "2020-06-16_21-51-52__0056.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 509,
+      "filename": "2020-06-16_22-00-12__0057.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 510,
+      "filename": "2020-06-16_22-08-32__0058.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 511,
+      "filename": "2020-06-16_22-16-52__0059.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 512,
+      "filename": "2020-06-16_22-25-12__0060.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 513,
+      "filename": "2020-06-16_22-33-32__0061.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 514,
+      "filename": "2020-06-16_22-41-52__0062.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 515,
+      "filename": "2020-06-16_22-50-12__0063.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 516,
+      "filename": "2020-06-16_22-58-32__0064.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 517,
+      "filename": "2020-06-16_23-06-52__0065.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 518,
+      "filename": "2020-06-16_23-15-12__0066.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 519,
+      "filename": "2020-06-16_23-23-32__0067.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 520,
+      "filename": "2020-06-16_23-31-52__0068.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 521,
+      "filename": "2020-06-17_00-05-12__0072.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 522,
+      "filename": "2020-06-17_00-21-52__0074.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 523,
+      "filename": "2020-06-17_00-30-12__0075.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 524,
+      "filename": "2020-06-17_00-38-32__0076.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 525,
+      "filename": "2020-06-17_00-46-52__0077.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 526,
+      "filename": "2020-06-17_00-55-12__0078.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 527,
+      "filename": "2020-06-17_01-03-32__0079.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 528,
+      "filename": "2020-06-17_01-11-52__0080.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 529,
+      "filename": "2020-06-17_01-20-12__0081.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 530,
+      "filename": "2020-06-17_01-36-52__0083.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 531,
+      "filename": "2020-06-17_01-45-12__0084.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 532,
+      "filename": "2020-06-17_01-53-32__0085.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 533,
+      "filename": "2020-06-17_02-01-52__0086.gwy16bit.png",
+      "sequence": "seq_2020_06_16_17",
+      "format": "2020",
+      "shape": [
+        200,
+        300
+      ],
+      "dtype": "uint16",
+      "fold": 2
+    },
+    {
+      "gidx": 534,
+      "filename": "2022-01-25_14-09-47__0000.tiff",
+      "sequence": "seq_2022-01-25",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 535,
+      "filename": "2022-01-25_14-24-57__0001r.tiff",
+      "sequence": "seq_2022-01-25",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 536,
+      "filename": "2022-01-25_14-45-27__0002r.tiff",
+      "sequence": "seq_2022-01-25",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 537,
+      "filename": "2022-01-25_15-15-44__0003r.tiff",
+      "sequence": "seq_2022-01-25",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 538,
+      "filename": "2022-01-25_15-49-40__0005r.tiff",
+      "sequence": "seq_2022-01-25",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 539,
+      "filename": "2022-01-25_16-50-45__0006r.tiff",
+      "sequence": "seq_2022-01-25",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 540,
+      "filename": "2022-01-25_17-05-55__0007r.tiff",
+      "sequence": "seq_2022-01-25",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 541,
+      "filename": "2022-01-25_17-17-08__0010r.tiff",
+      "sequence": "seq_2022-01-25",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 542,
+      "filename": "2022-01-25_17-31-35__0011r.tiff",
+      "sequence": "seq_2022-01-25",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 543,
+      "filename": "2022-01-25_17-44-47__0012r.tiff",
+      "sequence": "seq_2022-01-25",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 544,
+      "filename": "2022-01-25_18-39-52__0013r.tiff",
+      "sequence": "seq_2022-01-25",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 545,
+      "filename": "2022-01-25_18-43-11__0014r.tiff",
+      "sequence": "seq_2022-01-25",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 546,
+      "filename": "2022-01-25_18-56-12__0015r.tiff",
+      "sequence": "seq_2022-01-25",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 547,
+      "filename": "2022-02-18_20-23-20__0002r.tiff",
+      "sequence": "seq_2022-02-18",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 548,
+      "filename": "2022-02-18_20-40-04__0003r.tiff",
+      "sequence": "seq_2022-02-18",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 549,
+      "filename": "2022-03-11_10-27-34__0002r.tiff",
+      "sequence": "seq_2022-03-11",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 550,
+      "filename": "2022-03-11_11-37-59__0006r.tiff",
+      "sequence": "seq_2022-03-11",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 551,
+      "filename": "2022-03-11_19-31-49__0010r.tiff",
+      "sequence": "seq_2022-03-11",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 552,
+      "filename": "2022-04-12_19-01-07__0000r.tiff",
+      "sequence": "seq_2022-04-12",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 553,
+      "filename": "2022-04-13_17-53-09__0007r.tiff",
+      "sequence": "seq_2022-04-13",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 554,
+      "filename": "2022-04-14_15-04-20__0012r.tiff",
+      "sequence": "seq_2022-04-14",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 1
+    },
+    {
+      "gidx": 555,
+      "filename": "2022-04-14_15-50-18__0013r.tiff",
+      "sequence": "seq_2022-04-14",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 1
+    },
+    {
+      "gidx": 556,
+      "filename": "2022-04-14_16-18-02__0014r.tiff",
+      "sequence": "seq_2022-04-14",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 1
+    },
+    {
+      "gidx": 557,
+      "filename": "2022-04-14_16-45-46__0015r.tiff",
+      "sequence": "seq_2022-04-14",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 1
+    },
+    {
+      "gidx": 558,
+      "filename": "2022-04-14_17-32-44__0017r.tiff",
+      "sequence": "seq_2022-04-14",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 1
+    },
+    {
+      "gidx": 559,
+      "filename": "2022-04-14_18-19-40__0019r.tiff",
+      "sequence": "seq_2022-04-14",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 1
+    },
+    {
+      "gidx": 560,
+      "filename": "2022-04-19_15-32-39__0001r.tiff",
+      "sequence": "seq_2022-04-19",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 561,
+      "filename": "2022-04-19_16-01-20__0002r.tiff",
+      "sequence": "seq_2022-04-19",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 562,
+      "filename": "2022-04-19_17-02-44__0004r-1newedit.tif",
+      "sequence": "seq_2022-04-19",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 563,
+      "filename": "2022-04-19_17-02-44__0004r.tiff",
+      "sequence": "seq_2022-04-19",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 564,
+      "filename": "2022-04-20_17-35-39__0003r.tiff",
+      "sequence": "seq_2022-04-20",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 2
+    },
+    {
+      "gidx": 565,
+      "filename": "2022-04-20_17-36-08__0005r.tiff",
+      "sequence": "seq_2022-04-20",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 2
+    },
+    {
+      "gidx": 566,
+      "filename": "2022-04-20_17-59-39__0006r.tiff",
+      "sequence": "seq_2022-04-20",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 2
+    },
+    {
+      "gidx": 567,
+      "filename": "2022-04-20_18-23-59__0007r.tiff",
+      "sequence": "seq_2022-04-20",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 2
+    },
+    {
+      "gidx": 568,
+      "filename": "2022-04-20_18-24-12__0008r.tiff",
+      "sequence": "seq_2022-04-20",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 2
+    },
+    {
+      "gidx": 569,
+      "filename": "2022-04-20_18-48-48__0009r.tiff",
+      "sequence": "seq_2022-04-20",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 2
+    },
+    {
+      "gidx": 570,
+      "filename": "2022-04-20_19-14-11__0010r.tiff",
+      "sequence": "seq_2022-04-20",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 2
+    },
+    {
+      "gidx": 571,
+      "filename": "2022-04-22_15-10-59__0001r.tiff",
+      "sequence": "seq_2022-04-22",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 572,
+      "filename": "2022-04-22_15-40-51__0002r.tiff",
+      "sequence": "seq_2022-04-22",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 573,
+      "filename": "2022-04-22_15-40-56__0003r.tiff",
+      "sequence": "seq_2022-04-22",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 574,
+      "filename": "2022-04-22_17-59-09__0008r.tiff",
+      "sequence": "seq_2022-04-22",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 575,
+      "filename": "2022-04-22_18-24-31__0009r.tiff",
+      "sequence": "seq_2022-04-22",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 576,
+      "filename": "2022-04-22_18-48-10__0010r.tiff",
+      "sequence": "seq_2022-04-22",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 577,
+      "filename": "2022-04-25_16-12-40__0000r.tiff",
+      "sequence": "seq_2022-04-25",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 578,
+      "filename": "2022-04-25_17-08-38__0002r.tiff",
+      "sequence": "seq_2022-04-25",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 579,
+      "filename": "2022-04-26_15-23-18__0006r.tiff",
+      "sequence": "seq_2022-04-26",
+      "format": "2022",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "fold": 0
+    },
+    {
+      "gidx": 580,
+      "filename": "21.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 581,
+      "filename": "23.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 582,
+      "filename": "25.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 583,
+      "filename": "26.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 584,
+      "filename": "27.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 585,
+      "filename": "28.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 586,
+      "filename": "29.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 587,
+      "filename": "30.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 588,
+      "filename": "32.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    },
+    {
+      "gidx": 589,
+      "filename": "33.gwy.tiff",
+      "sequence": "seq_gwy_xx_256",
+      "format": "gwy",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint16",
+      "fold": 1
+    }
+  ]
+}

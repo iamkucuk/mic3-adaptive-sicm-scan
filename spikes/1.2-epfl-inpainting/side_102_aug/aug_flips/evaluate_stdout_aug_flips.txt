@@ -1,0 +1,103 @@
+=== ungated_ayar2025_pcnn_paper_flips_all ===
+Evaluated 5900 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                7.635e+07         2.06e+07
+  PSNR                                    24.7            30.63
+  SSIM                                  0.6596           0.8467
+  Pearson                               0.6714           0.8851
+  MAE                                     3699
+  NRMSE                                 0.1058
+  max error                          3.905e+04
+  gradient correlation                  0.4065
+  distribution distance                0.05591
+  spectrum error (whole image)          0.5219
+  uncertainty vs error                  0.7688
+  coverage 90 % (ideal 0.90)            0.9008
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> <remote_tmp>/reg_ungated/eval_ungated_ayar2025_pcnn_paper_flips_all.csv
+
+=== ungated_ayar2025_pcnn_paper_flips_norow0 ===
+Evaluated 5900 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                7.611e+07         2.06e+07
+  PSNR                                    25.2            30.63
+  SSIM                                  0.6602           0.8467
+  Pearson                               0.6737           0.8851
+  MAE                                     3690
+  NRMSE                                 0.1049
+  max error                          3.487e+04
+  gradient correlation                  0.4377
+  distribution distance                0.05595
+  spectrum error (whole image)          0.5219
+  uncertainty vs error                   0.788
+  coverage 90 % (ideal 0.90)            0.9014
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> <remote_tmp>/reg_ungated/eval_ungated_ayar2025_pcnn_paper_flips_norow0.csv
+
+=== paperlike_biharmonic ===
+Evaluated 590 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                 1.01e+06        3.276e+05
+  PSNR                                   37.74            42.62
+  SSIM                                  0.9868           0.9896
+  Pearson                               0.9892           0.9963
+  MAE                                    250.7
+  NRMSE                                0.01501
+  max error                          2.919e+04
+  gradient correlation                  0.7768
+  distribution distance              0.0008809
+  spectrum error (whole image)          0.1096
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> <remote_tmp>/pl_eval_biharmonic.csv
+
+=== paperlike_linear ===
+Evaluated 590 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                1.012e+06        3.284e+05
+  PSNR                                   37.72             42.6
+  SSIM                                  0.9866           0.9895
+  Pearson                               0.9894           0.9964
+  MAE                                    243.5
+  NRMSE                                  0.015
+  max error                          2.956e+04
+  gradient correlation                  0.7713
+  distribution distance               0.001026
+  spectrum error (whole image)          0.1004
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> <remote_tmp>/pl_eval_linear.csv
+
+=== paperlike_ayar2025_pcnn_paper_flips ===
+Evaluated 590 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                8.144e+05        2.643e+05
+  PSNR                                   39.14            44.02
+  SSIM                                  0.9886           0.9912
+  Pearson                               0.9913            0.997
+  MAE                                    220.5
+  NRMSE                                0.01306
+  max error                           2.64e+04
+  gradient correlation                  0.8111
+  distribution distance              0.0009533
+  spectrum error (whole image)          0.1008
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> <remote_tmp>/pl_eval_ayar2025_pcnn_paper_flips.csv

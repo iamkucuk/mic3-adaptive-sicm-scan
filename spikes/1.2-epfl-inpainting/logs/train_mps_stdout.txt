@@ -1,0 +1,14 @@
+[train] Device: mps (Apple Silicon MPS) | workers=8 | base_ch=32 | crop=(160,192)
+[train] Loaded 380 train images, 84 val images (0 test images)
+[train] Precomputed 2660 train + 420 val Kalman-RTS pairs in 10.1s
+[train] Model params: 6,805,898 (~13.61 MB fp16)
+[ep   1/18] loss=-0.1758 | val_PSNR=41.407 dB (RTS=41.495, +-0.088) | u_r=0.360 | cov90_raw=0.939 cal=0.900 (sf=0.751) | 67.3s *BEST*
+[ep   3/18] loss=-0.1981 | val_PSNR=41.472 dB (RTS=41.495, +-0.024) | u_r=0.496 | cov90_raw=0.921 cal=0.900 (sf=0.881) | 68.7s *BEST*
+[ep   6/18] loss=-0.2118 | val_PSNR=41.995 dB (RTS=41.495, +0.500) | u_r=0.513 | cov90_raw=0.935 cal=0.900 (sf=0.859) | 84.3s *BEST*
+[ep   9/18] loss=-0.2139 | val_PSNR=42.091 dB (RTS=41.495, +0.596) | u_r=0.519 | cov90_raw=0.925 cal=0.900 (sf=0.917) | 76.3s *BEST*
+[ep  12/18] loss=-0.2164 | val_PSNR=42.226 dB (RTS=41.495, +0.730) | u_r=0.531 | cov90_raw=0.918 cal=0.900 (sf=0.941) | 84.5s *BEST*
+[ep  15/18] loss=-0.2183 | val_PSNR=42.259 dB (RTS=41.495, +0.764) | u_r=0.540 | cov90_raw=0.918 cal=0.900 (sf=0.932) | 78.8s *BEST*
+[ep  18/18] loss=-0.2188 | val_PSNR=42.271 dB (RTS=41.495, +0.776) | u_r=0.540 | cov90_raw=0.918 cal=0.900 (sf=0.931) | 81.4s *BEST*
+[train] BEST EMA + TTA on Val (420 cases): PSNR=42.287 dB (+0.792 vs RTS) | u_r=0.540 | cov90_cal=0.900 (sf_tta=0.917)
+[train] Val PSNR by recipe (TTA): {'undersampled_2x': 43.38222332996628, 'undersampled_4x': 42.01936389175317, 'random_rows_50': 42.3739370812354, 'random_rows_75': 40.55030948282718, 'line_gaps': 43.108857938259085}
+[train] Saved compact fp16 checkpoint -> spikes/1.2-epfl-inpainting/weights/pconv_unet_unc_best.pt (13.66 MB) in 1392.5s

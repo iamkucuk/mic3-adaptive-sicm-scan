@@ -1,0 +1,7 @@
+{"mode": "overfit", "step": 1, "loss": 0.744172}
+{"mode": "overfit", "step": 10, "loss": 0.067285}
+{"mode": "overfit", "step": 50, "loss": 0.025985}
+{"mode": "overfit", "step": 100, "loss": 0.016858}
+{"mode": "overfit", "step": 150, "loss": 0.014529}
+{"mode": "overfit", "step": 200, "loss": 0.013017}
+{"mode": "overfit", "n_params": 3872769, "init_zero_output_frac": 0.0537, "loss_first": 0.744172215461731, "loss_last": 0.013017065823078156, "fall_ratio": 57.16896769027446, "bar": 10.0, "pass": true}

@@ -1,0 +1,51 @@
+fold 0: weights SHA-256 matches the hash recorded in RESULTS_K3.md
+fold 0: 100/715 cases (43s)
+fold 0: 200/715 cases (88s)
+fold 0: 300/715 cases (132s)
+fold 0: 400/715 cases (178s)
+fold 0: 500/715 cases (226s)
+fold 0: 600/715 cases (272s)
+fold 0: 700/715 cases (316s)
+fold 0: 715 cases in 329s; parity max |dPSNR| so far 3.94e-03 dB; NaN test 10/10 identical
+fold 1: weights SHA-256 matches the hash recorded in RESULTS_K3.md
+fold 1: 100/1515 cases (60s)
+fold 1: 200/1515 cases (124s)
+fold 1: 300/1515 cases (197s)
+fold 1: 400/1515 cases (255s)
+fold 1: 500/1515 cases (311s)
+fold 1: 600/1515 cases (358s)
+fold 1: 700/1515 cases (395s)
+fold 1: 800/1515 cases (434s)
+fold 1: 900/1515 cases (471s)
+fold 1: 1000/1515 cases (516s)
+fold 1: 1100/1515 cases (566s)
+fold 1: 1200/1515 cases (611s)
+fold 1: 1300/1515 cases (660s)
+fold 1: 1400/1515 cases (703s)
+fold 1: 1500/1515 cases (750s)
+fold 1: 1515 cases in 766s; parity max |dPSNR| so far 3.94e-03 dB; NaN test 10/10 identical
+fold 2: weights SHA-256 matches the hash recorded in RESULTS_K3.md
+fold 2: 100/720 cases (46s)
+fold 2: 200/720 cases (92s)
+fold 2: 300/720 cases (132s)
+fold 2: 400/720 cases (178s)
+fold 2: 500/720 cases (226s)
+fold 2: 600/720 cases (277s)
+fold 2: 700/720 cases (328s)
+fold 2: 720 cases in 342s; parity max |dPSNR| so far 6.92e-03 dB; NaN test 10/10 identical
+fold 0: mixture weights chosen on the other two folds: {'weights': {'dru_kal': 0.25, 'dru_het': 0.25, 'dru_res': 0.5, 'dru_tta4': 0.0}, 'other_folds_mean_crps': 0.0030246687067476525}
+fold 1: mixture weights chosen on the other two folds: {'weights': {'dru_kal': 0.25, 'dru_het': 0.25, 'dru_res': 0.5, 'dru_tta4': 0.0}, 'other_folds_mean_crps': 0.003958638456409672}
+fold 2: mixture weights chosen on the other two folds: {'weights': {'dru_kal': 0.25, 'dru_het': 0.25, 'dru_res': 0.5, 'dru_tta4': 0.0}, 'other_folds_mean_crps': 0.003782598138835373}
+pass 2: recipe undersampled_2x done (1859s)
+pass 2: recipe undersampled_4x done (1918s)
+pass 2: recipe random_rows_50 done (1955s)
+pass 2: recipe random_rows_75 done (2020s)
+pass 2: recipe line_gaps done (2032s)
+dru_kal   PSNR 37.652 cov90_raw 0.951 cov90 0.898 calerr 0.1005 crps 0.00354 width 0.01454 u_r 0.467
+dru_het   PSNR 37.652 cov90_raw 0.889 cov90 0.902 calerr 0.0669 crps 0.00342 width 0.01887 u_r 0.468
+dru_res   PSNR 37.652 cov90_raw 0.558 cov90 0.898 calerr 0.0476 crps 0.00355 width 0.02283 u_r 0.481
+dru_tta4  PSNR 37.652 cov90_raw 0.136 cov90 0.902 calerr 0.0751 crps 0.00431 width 0.03837 u_r 0.447
+dru_tta8  PSNR 37.652 cov90_raw 0.244 cov90 0.901 calerr 0.0709 crps 0.00413 width 0.03531 u_r 0.469
+dru_mix   PSNR 37.652 cov90_raw 0.938 cov90 0.899 calerr 0.0785 crps 0.00339 width 0.01667 u_r 0.485
+done in 2036s
+EXIT 0

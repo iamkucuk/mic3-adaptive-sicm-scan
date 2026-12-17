@@ -1,0 +1,11 @@
+[09:13:36] fold 0: 447 training images (6 sequences), 2724 precomputed (image, mask) pairs in 75.8s; device mps
+[09:13:38] fold 0: init state hash 6684c8fac9aea883, 6,805,898 params, 170 batches/epoch, warm-up 150
+Traceback (most recent call last):
+  File "run_k3_pconv.py", line 500, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "run_k3_pconv.py", line 493, in main
+    return train(a)
+  File "run_k3_pconv.py", line 189, in train
+    raise RuntimeError(f"non-finite loss at epoch {ep}, batch {nb + 1}")
+RuntimeError: non-finite loss at epoch 1, batch 47

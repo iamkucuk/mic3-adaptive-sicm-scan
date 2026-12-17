@@ -1,0 +1,47 @@
+{
+ "fold": 1,
+ "n_test_images": 3,
+ "n_cases": 15,
+ "n_train_images": 12,
+ "init_hash": "ebafe4afd74c74bdea135380fa1ee6a5e5f24f6260f9dbd4feddb067498ec156",
+ "post_train_hash": "406f318155ad09914190899d139a2a5355f7a84831984ef4a7302c500cf1db82",
+ "post_eval_hash_equal": true,
+ "readout_reset_checks": 15,
+ "null_space_dim": 565,
+ "null_space_keys": 4800,
+ "gate_accepts": {
+  "1": 1,
+  "2": 0,
+  "3": 0
+ },
+ "max_gpu_cpu_readout_diff": 5.364418029785156e-07,
+ "nan_test_max_diff": 0.0,
+ "nan_test_outputs_finite": true,
+ "train": {
+  "amp_dtype": "torch.bfloat16",
+  "n_train_samples": 120,
+  "steps": 10,
+  "steps_per_epoch": 8,
+  "train_time_s": 19.5073664188385,
+  "log": [
+   {
+    "epoch": 1,
+    "step": 8,
+    "loss": 0.028361480683088303,
+    "l1_missing": 0.009927745908498764,
+    "psd": 0.07279893755912781,
+    "grad": 0.01115383766591549,
+    "elapsed_s": 15.541645288467407
+   },
+   {
+    "epoch": 2,
+    "step": 10,
+    "loss": 0.02590174414217472,
+    "l1_missing": 0.009550826624035835,
+    "psd": 0.06246194243431091,
+    "grad": 0.01010472234338522,
+    "elapsed_s": 19.48134422302246
+   }
+  ]
+ }
+}

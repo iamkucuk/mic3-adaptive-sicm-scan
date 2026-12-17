@@ -1,0 +1,119 @@
+{
+  "study": "side_102_pvs_vs_ayar",
+  "evidence_level": "development",
+  "blind_looks": 0,
+  "scar_sha256": "039e7e5ac118aa8a37987539084a7bed9f4aef6ba1fa830d7fec3ea0c0e9cf59",
+  "evaluate_sha256": "817eb4631c6b6164a1544a43c4affbf852c2cb39a4c2c53296a83178093c6f09",
+  "split_manifest_sha256": "84d127c3614a97dc750887bfd98a08d37b79acc0af7464a8c7eb20464e980fb3",
+  "loso_summary_sha256": "777143a954b1db1fd6ef65f0a63e32c76d489fcc584ce66f39cd94a978d2d1a8",
+  "loso_csv_sha256": "30fa18a4cc7d6404e5f1420f431ed5343c84269cfd21f24a59f983ccfb74076e",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "gpu_peak_allocated_mb": 309.4,
+  "workers": 8,
+  "n_primary_rows": 8602,
+  "n_org_default_rows": 2346,
+  "n_stale_rows": 2754,
+  "anchor_check": {
+    "n_checked": 1564,
+    "max_abs_dPSNR": 0.0,
+    "max_abs_dfull_PSNR": 0.0,
+    "max_abs_dSSIM": 0.0,
+    "pass": true
+  },
+  "forced_failure": {
+    "ayar_all_masked": "raised ValueError: Input mask hides 100% of pixels (all-masked input)",
+    "ayar_nan_observed": "raised ValueError: Non-finite observed pixels detected (1 pixel(s))",
+    "ayar_zero_variance": "raised ValueError: Zero-variance observed pixels detected (constant input)",
+    "biharmonic_all_masked": "raised ValueError: Input mask hides 100% of pixels (all-masked input)",
+    "biharmonic_nan_observed": "raised ValueError: Non-finite observed pixels detected (1 pixel(s))",
+    "biharmonic_zero_variance": "raised ValueError: Zero-variance observed pixels detected (constant input)",
+    "raster_over_budget": "raised ScanViolation: raster time 32.0000 exceeded budget 10.0000"
+  },
+  "checkpoints": {
+    "paper_fold_0": {
+      "file_sha256": "853cd1b4fe69ab550fe52b03f77f2099ec896fa92969638ec62365770ad071b8",
+      "state_dict_sha256": "2c992572f9f7518a55f105b847b925c39b2dcf5ae3175f3ac8f66c1306719b35",
+      "steps": -1,
+      "wall_s": NaN,
+      "test_sequences": [
+        "seq_2020_06_04",
+        "seq_2020_06_05",
+        "seq_2022-01-25",
+        "seq_2022-02-18",
+        "seq_2022-03-11",
+        "seq_2022-04-12",
+        "seq_2022-04-13",
+        "seq_2022-04-19",
+        "seq_2022-04-22",
+        "seq_2022-04-25",
+        "seq_2022-04-26",
+        "seq_gwy_0xx_2"
+      ]
+    },
+    "paper_fold_1": {
+      "file_sha256": "191e16bfea3ed37adb2ddc69f0517123e563e8533c08d9f100fa58f5bc17e1d4",
+      "state_dict_sha256": "ba67fbf7062f9bee8182de5b402486e52195cece7efa37245f39e6a38d5bf1b5",
+      "steps": -1,
+      "wall_s": NaN,
+      "test_sequences": [
+        "seq_2020_06_09_11",
+        "seq_2022-04-14",
+        "seq_gwy_xx_256"
+      ]
+    },
+    "paper_fold_2": {
+      "file_sha256": "42cb29db6803c3dc066bffe664744cde51847d0159a2671ff79cbc66f4abb424",
+      "state_dict_sha256": "06f76f61b70f3769faefb9a632dad68825452493afa07d8d587348797f286cf4",
+      "steps": -1,
+      "wall_s": NaN,
+      "test_sequences": [
+        "seq_2020_06_16_17",
+        "seq_2022-04-20",
+        "seq_gwy_0xx_1"
+      ]
+    },
+    "10recipe_fold_0": {
+      "file_sha256": "556960ecabdcd5e59b84ab010f738a65ceb74b717f1bd1795878d3d301a3b918",
+      "state_dict_sha256": "f17afe53a89879c4d097c0f12520add3b442c957705bd2097f9d701eb284056f",
+      "steps": -1,
+      "wall_s": NaN,
+      "test_sequences": [
+        "seq_2020_06_04",
+        "seq_2020_06_05",
+        "seq_2022-01-25",
+        "seq_2022-02-18",
+        "seq_2022-03-11",
+        "seq_2022-04-12",
+        "seq_2022-04-13",
+        "seq_2022-04-19",
+        "seq_2022-04-22",
+        "seq_2022-04-25",
+        "seq_2022-04-26",
+        "seq_gwy_0xx_2"
+      ]
+    },
+    "10recipe_fold_1": {
+      "file_sha256": "688ab746723b3211ae1b49be5373f6f2c46cec225e739a9a5255b056eaab6bd9",
+      "state_dict_sha256": "36e0ce4cbf84fcfcd2e558e57ed955357904be83519b8c290d178521bb52eedd",
+      "steps": -1,
+      "wall_s": NaN,
+      "test_sequences": [
+        "seq_2020_06_09_11",
+        "seq_2022-04-14",
+        "seq_gwy_xx_256"
+      ]
+    },
+    "10recipe_fold_2": {
+      "file_sha256": "5ae1c2bbcbc5aee15bcbae5b5b0f24cd557cb0a24e165543bb60df74f3aa1d9f",
+      "state_dict_sha256": "c5fda9dbca80d290cdeb9a0c523373f64a7fe6a838f95e75c2ba08e07f3aabf7",
+      "steps": -1,
+      "wall_s": NaN,
+      "test_sequences": [
+        "seq_2020_06_16_17",
+        "seq_2022-04-20",
+        "seq_gwy_0xx_1"
+      ]
+    }
+  },
+  "elapsed_s": 387.83
+}

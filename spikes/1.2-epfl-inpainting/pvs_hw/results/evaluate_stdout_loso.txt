@@ -1,0 +1,967 @@
+=== raster_B50_uniform_all ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                5.861e+05        3.136e+05
+  PSNR                                   40.05            42.76
+  SSIM                                  0.9892            0.988
+  Pearson                               0.9947           0.9972
+  MAE                                    209.4
+  NRMSE                                 0.0107
+  max error                          3.028e+04
+  gradient correlation                  0.9107
+  distribution distance              0.0006313
+  spectrum error (whole image)          0.1065
+  uncertainty vs error                  0.7736
+  coverage 90 % (ideal 0.90)            0.9083
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/raster_B50_uniform/eval_all.csv
+
+=== raster_B50_uniform_norow0 ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                5.861e+05        3.136e+05
+  PSNR                                   40.05            42.76
+  SSIM                                  0.9892            0.988
+  Pearson                               0.9947           0.9972
+  MAE                                    209.4
+  NRMSE                                 0.0107
+  max error                          3.028e+04
+  gradient correlation                  0.9107
+  distribution distance              0.0006313
+  spectrum error (whole image)          0.1065
+  uncertainty vs error                  0.7736
+  coverage 90 % (ideal 0.90)            0.9083
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/raster_B50_uniform/eval_norow0.csv
+
+=== raster_B50_uniform_rotating_fused_all ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                5.774e+05         3.06e+05
+  PSNR                                   40.59            43.35
+  SSIM                                   0.986           0.9877
+  Pearson                               0.9949           0.9973
+  MAE                                    213.3
+  NRMSE                                0.01028
+  max error                          1.974e+04
+  gradient correlation                  0.8644
+  distribution distance              0.0006672
+  spectrum error (whole image)          0.0962
+  uncertainty vs error                  0.5858
+  coverage 90 % (ideal 0.90)             0.912
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/raster_B50_uniform_rotating_fused/eval_all.csv
+
+=== raster_B50_uniform_rotating_fused_norow0 ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                5.774e+05         3.06e+05
+  PSNR                                   40.59            43.35
+  SSIM                                   0.986           0.9877
+  Pearson                               0.9949           0.9973
+  MAE                                    213.3
+  NRMSE                                0.01028
+  max error                          1.974e+04
+  gradient correlation                  0.8644
+  distribution distance              0.0006672
+  spectrum error (whole image)          0.0962
+  uncertainty vs error                  0.5858
+  coverage 90 % (ideal 0.90)             0.912
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/raster_B50_uniform_rotating_fused/eval_norow0.csv
+
+=== raster_B50_gp_kriging_all ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                5.806e+05        3.106e+05
+  PSNR                                   40.31            43.02
+  SSIM                                  0.9892           0.9881
+  Pearson                               0.9948           0.9972
+  MAE                                    218.9
+  NRMSE                                0.01045
+  max error                          2.793e+04
+  gradient correlation                  0.9146
+  distribution distance              0.0005537
+  spectrum error (whole image)          0.1283
+  uncertainty vs error                  0.4424
+  coverage 90 % (ideal 0.90)            0.8064
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/raster_B50_gp_kriging/eval_all.csv
+
+=== raster_B50_gp_kriging_norow0 ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                5.806e+05        3.106e+05
+  PSNR                                   40.31            43.02
+  SSIM                                  0.9892           0.9881
+  Pearson                               0.9948           0.9972
+  MAE                                    218.9
+  NRMSE                                0.01045
+  max error                          2.793e+04
+  gradient correlation                  0.9146
+  distribution distance              0.0005537
+  spectrum error (whole image)          0.1283
+  uncertainty vs error                  0.4424
+  coverage 90 % (ideal 0.90)            0.8064
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/raster_B50_gp_kriging/eval_norow0.csv
+
+=== raster_B50_slads_erd_all ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                 4.29e+05        2.338e+05
+  PSNR                                   41.86            44.49
+  SSIM                                   0.991           0.9896
+  Pearson                               0.9955           0.9978
+  MAE                                    182.4
+  NRMSE                               0.008783
+  max error                          2.294e+04
+  gradient correlation                  0.8823
+  distribution distance              0.0005256
+  spectrum error (whole image)         0.06213
+  uncertainty vs error                  0.7047
+  coverage 90 % (ideal 0.90)            0.9089
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/raster_B50_slads_erd/eval_all.csv
+
+=== raster_B50_slads_erd_norow0 ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                 4.29e+05        2.338e+05
+  PSNR                                   41.86            44.49
+  SSIM                                   0.991           0.9896
+  Pearson                               0.9955           0.9978
+  MAE                                    182.4
+  NRMSE                               0.008783
+  max error                          2.294e+04
+  gradient correlation                  0.8823
+  distribution distance              0.0005256
+  spectrum error (whole image)         0.06213
+  uncertainty vs error                  0.7047
+  coverage 90 % (ideal 0.90)            0.9089
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/raster_B50_slads_erd/eval_norow0.csv
+
+=== raster_B50_pvs_all ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                3.673e+05        2.004e+05
+  PSNR                                   42.63            45.23
+  SSIM                                  0.9878           0.9887
+  Pearson                               0.9958           0.9982
+  MAE                                    188.3
+  NRMSE                               0.008155
+  max error                          1.347e+04
+  gradient correlation                  0.8406
+  distribution distance              0.0005968
+  spectrum error (whole image)         0.05242
+  uncertainty vs error                  0.5883
+  coverage 90 % (ideal 0.90)             0.901
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/raster_B50_pvs/eval_all.csv
+
+=== raster_B50_pvs_norow0 ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                3.673e+05        2.004e+05
+  PSNR                                   42.63            45.23
+  SSIM                                  0.9878           0.9887
+  Pearson                               0.9958           0.9982
+  MAE                                    188.3
+  NRMSE                               0.008155
+  max error                          1.347e+04
+  gradient correlation                  0.8406
+  distribution distance              0.0005968
+  spectrum error (whole image)         0.05242
+  uncertainty vs error                  0.5883
+  coverage 90 % (ideal 0.90)             0.901
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/raster_B50_pvs/eval_norow0.csv
+
+=== raster_B25_uniform_all ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                1.069e+06        8.389e+05
+  PSNR                                   37.25             38.3
+  SSIM                                  0.9738           0.9725
+  Pearson                               0.9901           0.9922
+  MAE                                    287.7
+  NRMSE                                0.01469
+  max error                          4.774e+04
+  gradient correlation                  0.6777
+  distribution distance               0.001196
+  spectrum error (whole image)          0.1525
+  uncertainty vs error                  0.7085
+  coverage 90 % (ideal 0.90)            0.9064
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/raster_B25_uniform/eval_all.csv
+
+=== raster_B25_uniform_norow0 ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                1.069e+06        8.389e+05
+  PSNR                                   37.25             38.3
+  SSIM                                  0.9738           0.9725
+  Pearson                               0.9901           0.9922
+  MAE                                    287.7
+  NRMSE                                0.01469
+  max error                          4.774e+04
+  gradient correlation                  0.6777
+  distribution distance               0.001196
+  spectrum error (whole image)          0.1525
+  uncertainty vs error                  0.7085
+  coverage 90 % (ideal 0.90)            0.9064
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/raster_B25_uniform/eval_norow0.csv
+
+=== raster_B25_uniform_rotating_fused_all ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                7.824e+05        6.142e+05
+  PSNR                                   38.89            39.94
+  SSIM                                  0.9756           0.9747
+  Pearson                               0.9927           0.9943
+  MAE                                    266.7
+  NRMSE                                0.01237
+  max error                          2.711e+04
+  gradient correlation                   0.761
+  distribution distance               0.001046
+  spectrum error (whole image)          0.1591
+  uncertainty vs error                  0.6047
+  coverage 90 % (ideal 0.90)            0.9096
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/raster_B25_uniform_rotating_fused/eval_all.csv
+
+=== raster_B25_uniform_rotating_fused_norow0 ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                7.824e+05        6.142e+05
+  PSNR                                   38.89            39.94
+  SSIM                                  0.9756           0.9747
+  Pearson                               0.9927           0.9943
+  MAE                                    266.7
+  NRMSE                                0.01237
+  max error                          2.711e+04
+  gradient correlation                   0.761
+  distribution distance               0.001046
+  spectrum error (whole image)          0.1591
+  uncertainty vs error                  0.6047
+  coverage 90 % (ideal 0.90)            0.9096
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/raster_B25_uniform_rotating_fused/eval_norow0.csv
+
+=== raster_B25_gp_kriging_all ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                1.076e+06        8.447e+05
+  PSNR                                   37.22            38.28
+  SSIM                                  0.9726           0.9713
+  Pearson                                 0.99           0.9921
+  MAE                                    304.2
+  NRMSE                                0.01472
+  max error                          4.833e+04
+  gradient correlation                  0.6826
+  distribution distance              0.0009607
+  spectrum error (whole image)          0.1471
+  uncertainty vs error                  0.4399
+  coverage 90 % (ideal 0.90)            0.7801
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/raster_B25_gp_kriging/eval_all.csv
+
+=== raster_B25_gp_kriging_norow0 ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                1.076e+06        8.447e+05
+  PSNR                                   37.22            38.28
+  SSIM                                  0.9726           0.9713
+  Pearson                                 0.99           0.9921
+  MAE                                    304.2
+  NRMSE                                0.01472
+  max error                          4.833e+04
+  gradient correlation                  0.6826
+  distribution distance              0.0009607
+  spectrum error (whole image)          0.1471
+  uncertainty vs error                  0.4399
+  coverage 90 % (ideal 0.90)            0.7801
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/raster_B25_gp_kriging/eval_norow0.csv
+
+=== raster_B25_slads_erd_all ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                8.293e+05         6.54e+05
+  PSNR                                   38.45            39.48
+  SSIM                                  0.9735           0.9727
+  Pearson                               0.9917           0.9937
+  MAE                                    280.3
+  NRMSE                                0.01282
+  max error                          3.844e+04
+  gradient correlation                  0.7389
+  distribution distance               0.001177
+  spectrum error (whole image)          0.1343
+  uncertainty vs error                   0.683
+  coverage 90 % (ideal 0.90)            0.9031
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/raster_B25_slads_erd/eval_all.csv
+
+=== raster_B25_slads_erd_norow0 ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                8.293e+05         6.54e+05
+  PSNR                                   38.45            39.48
+  SSIM                                  0.9735           0.9727
+  Pearson                               0.9917           0.9937
+  MAE                                    280.3
+  NRMSE                                0.01282
+  max error                          3.844e+04
+  gradient correlation                  0.7389
+  distribution distance               0.001177
+  spectrum error (whole image)          0.1343
+  uncertainty vs error                   0.683
+  coverage 90 % (ideal 0.90)            0.9031
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/raster_B25_slads_erd/eval_norow0.csv
+
+=== raster_B25_pvs_all ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                7.536e+05        5.932e+05
+  PSNR                                   39.06            40.09
+  SSIM                                  0.9701           0.9708
+  Pearson                               0.9926           0.9945
+  MAE                                    294.2
+  NRMSE                                 0.0122
+  max error                          1.622e+04
+  gradient correlation                  0.7385
+  distribution distance               0.001352
+  spectrum error (whole image)          0.1265
+  uncertainty vs error                  0.6026
+  coverage 90 % (ideal 0.90)            0.8946
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/raster_B25_pvs/eval_all.csv
+
+=== raster_B25_pvs_norow0 ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                7.536e+05        5.932e+05
+  PSNR                                   39.06            40.09
+  SSIM                                  0.9701           0.9708
+  Pearson                               0.9926           0.9945
+  MAE                                    294.2
+  NRMSE                                 0.0122
+  max error                          1.622e+04
+  gradient correlation                  0.7385
+  distribution distance               0.001352
+  spectrum error (whole image)          0.1265
+  uncertainty vs error                  0.6026
+  coverage 90 % (ideal 0.90)            0.8946
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/raster_B25_pvs/eval_norow0.csv
+
+=== hopping_B50_uniform_all ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                2.335e+05        1.222e+05
+  PSNR                                   43.29             46.1
+  SSIM                                  0.9945           0.9937
+  Pearson                               0.9978           0.9989
+  MAE                                    140.3
+  NRMSE                               0.007117
+  max error                          2.994e+04
+  gradient correlation                  0.9498
+  distribution distance              0.0003665
+  spectrum error (whole image)         0.02685
+  uncertainty vs error                  0.8346
+  coverage 90 % (ideal 0.90)            0.9094
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B50_uniform/eval_all.csv
+
+=== hopping_B50_uniform_norow0 ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                2.041e+05        1.222e+05
+  PSNR                                   44.27             46.1
+  SSIM                                  0.9945           0.9937
+  Pearson                               0.9982           0.9989
+  MAE                                    139.5
+  NRMSE                               0.006548
+  max error                          1.068e+04
+  gradient correlation                  0.9416
+  distribution distance              0.0003709
+  spectrum error (whole image)         0.02685
+  uncertainty vs error                  0.7996
+  coverage 90 % (ideal 0.90)            0.9098
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B50_uniform/eval_norow0.csv
+
+=== hopping_B50_uniform_rotating_fused_all ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                2.082e+05        1.089e+05
+  PSNR                                    44.1            46.92
+  SSIM                                  0.9947            0.994
+  Pearson                               0.9981            0.999
+  MAE                                    136.6
+  NRMSE                               0.006627
+  max error                          1.679e+04
+  gradient correlation                  0.9558
+  distribution distance               0.000325
+  spectrum error (whole image)         0.02511
+  uncertainty vs error                  0.5701
+  coverage 90 % (ideal 0.90)            0.9151
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B50_uniform_rotating_fused/eval_all.csv
+
+=== hopping_B50_uniform_rotating_fused_norow0 ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                1.985e+05        1.089e+05
+  PSNR                                   44.42            46.92
+  SSIM                                  0.9947            0.994
+  Pearson                               0.9982            0.999
+  MAE                                    136.4
+  NRMSE                               0.006444
+  max error                           1.07e+04
+  gradient correlation                  0.9483
+  distribution distance              0.0003269
+  spectrum error (whole image)         0.02511
+  uncertainty vs error                   0.571
+  coverage 90 % (ideal 0.90)            0.9151
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B50_uniform_rotating_fused/eval_norow0.csv
+
+=== hopping_B50_gp_kriging_all ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                2.394e+05        1.253e+05
+  PSNR                                   43.23            46.04
+  SSIM                                  0.9941           0.9933
+  Pearson                               0.9978           0.9989
+  MAE                                    155.6
+  NRMSE                               0.007192
+  max error                          2.672e+04
+  gradient correlation                  0.9432
+  distribution distance              0.0003524
+  spectrum error (whole image)         0.04838
+  uncertainty vs error                  0.4436
+  coverage 90 % (ideal 0.90)            0.8707
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B50_gp_kriging/eval_all.csv
+
+=== hopping_B50_gp_kriging_norow0 ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                2.155e+05        1.253e+05
+  PSNR                                   44.02            46.04
+  SSIM                                  0.9941           0.9933
+  Pearson                               0.9981           0.9989
+  MAE                                    154.8
+  NRMSE                               0.006734
+  max error                          1.099e+04
+  gradient correlation                  0.9358
+  distribution distance              0.0003549
+  spectrum error (whole image)         0.04838
+  uncertainty vs error                  0.4838
+  coverage 90 % (ideal 0.90)            0.8704
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B50_gp_kriging/eval_norow0.csv
+
+=== hopping_B50_slads_erd_all ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                1.025e+05        5.417e+04
+  PSNR                                   52.16            54.92
+  SSIM                                  0.9969           0.9972
+  Pearson                               0.9925           0.9995
+  MAE                                    71.94
+  NRMSE                               0.003332
+  max error                               8781
+  gradient correlation                  0.8885
+  distribution distance              0.0001776
+  spectrum error (whole image)         0.01346
+  uncertainty vs error                  0.7059
+  coverage 90 % (ideal 0.90)            0.9047
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B50_slads_erd/eval_all.csv
+
+=== hopping_B50_slads_erd_norow0 ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                1.023e+05        5.417e+04
+  PSNR                                   52.15            54.92
+  SSIM                                  0.9969           0.9972
+  Pearson                               0.9925           0.9995
+  MAE                                    71.97
+  NRMSE                               0.003329
+  max error                               8778
+  gradient correlation                  0.8884
+  distribution distance              0.0001779
+  spectrum error (whole image)         0.01346
+  uncertainty vs error                  0.7057
+  coverage 90 % (ideal 0.90)            0.9046
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B50_slads_erd/eval_norow0.csv
+
+=== hopping_B50_pvs_all ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                1.314e+05        6.797e+04
+  PSNR                                   47.89            50.71
+  SSIM                                   0.996           0.9961
+  Pearson                               0.9968           0.9994
+  MAE                                    92.15
+  NRMSE                                0.00463
+  max error                          1.256e+04
+  gradient correlation                  0.9504
+  distribution distance              0.0003289
+  spectrum error (whole image)          0.0252
+  uncertainty vs error                   0.667
+  coverage 90 % (ideal 0.90)            0.8982
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B50_pvs/eval_all.csv
+
+=== hopping_B50_pvs_norow0 ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                1.284e+05        6.797e+04
+  PSNR                                   48.15            50.71
+  SSIM                                   0.996           0.9961
+  Pearson                               0.9969           0.9994
+  MAE                                    92.06
+  NRMSE                               0.004535
+  max error                          1.066e+04
+  gradient correlation                   0.933
+  distribution distance              0.0003296
+  spectrum error (whole image)          0.0252
+  uncertainty vs error                  0.6597
+  coverage 90 % (ideal 0.90)            0.8981
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B50_pvs/eval_norow0.csv
+
+=== hopping_B50_mode2_upper_all ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                1.989e+05        1.037e+05
+  PSNR                                   47.92            50.76
+  SSIM                                  0.9896           0.9936
+  Pearson                               0.9902           0.9991
+  MAE                                    110.5
+  NRMSE                               0.005011
+  max error                               9013
+  gradient correlation                  0.8273
+  distribution distance              0.0006465
+  spectrum error (whole image)          0.0223
+  uncertainty vs error                  0.6747
+  coverage 90 % (ideal 0.90)            0.9076
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B50_mode2_upper/eval_all.csv
+
+=== hopping_B50_mode2_upper_norow0 ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                1.997e+05        1.037e+05
+  PSNR                                   48.45            50.76
+  SSIM                                  0.9896           0.9936
+  Pearson                               0.9875           0.9991
+  MAE                                    110.8
+  NRMSE                               0.005022
+  max error                               8988
+  gradient correlation                  0.7687
+  distribution distance              0.0006498
+  spectrum error (whole image)          0.0223
+  uncertainty vs error                  0.6753
+  coverage 90 % (ideal 0.90)            0.9074
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B50_mode2_upper/eval_norow0.csv
+
+=== hopping_B25_uniform_all ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                4.682e+05        3.558e+05
+  PSNR                                   40.72            41.91
+  SSIM                                  0.9869           0.9862
+  Pearson                               0.9957           0.9967
+  MAE                                    184.9
+  NRMSE                               0.009748
+  max error                          3.065e+04
+  gradient correlation                  0.8957
+  distribution distance              0.0005664
+  spectrum error (whole image)           0.132
+  uncertainty vs error                  0.8212
+  coverage 90 % (ideal 0.90)            0.9075
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B25_uniform/eval_all.csv
+
+=== hopping_B25_uniform_norow0 ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                4.488e+05        3.558e+05
+  PSNR                                   41.05            41.91
+  SSIM                                  0.9869           0.9862
+  Pearson                               0.9959           0.9967
+  MAE                                    184.5
+  NRMSE                               0.009475
+  max error                          3.016e+04
+  gradient correlation                  0.8941
+  distribution distance              0.0005706
+  spectrum error (whole image)           0.132
+  uncertainty vs error                  0.8074
+  coverage 90 % (ideal 0.90)            0.9076
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B25_uniform/eval_norow0.csv
+
+=== hopping_B25_uniform_rotating_fused_all ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                3.859e+05        2.934e+05
+  PSNR                                   41.96            43.15
+  SSIM                                  0.9875           0.9871
+  Pearson                               0.9965           0.9973
+  MAE                                    176.8
+  NRMSE                               0.008652
+  max error                          1.953e+04
+  gradient correlation                  0.9149
+  distribution distance              0.0004967
+  spectrum error (whole image)          0.1249
+  uncertainty vs error                  0.5904
+  coverage 90 % (ideal 0.90)            0.9131
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B25_uniform_rotating_fused/eval_all.csv
+
+=== hopping_B25_uniform_rotating_fused_norow0 ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                3.801e+05        2.934e+05
+  PSNR                                   42.07            43.15
+  SSIM                                  0.9875           0.9871
+  Pearson                               0.9966           0.9973
+  MAE                                    176.8
+  NRMSE                               0.008566
+  max error                          1.761e+04
+  gradient correlation                  0.9053
+  distribution distance              0.0004987
+  spectrum error (whole image)          0.1249
+  uncertainty vs error                  0.5908
+  coverage 90 % (ideal 0.90)             0.913
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B25_uniform_rotating_fused/eval_norow0.csv
+
+=== hopping_B25_gp_kriging_all ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                4.722e+05        3.588e+05
+  PSNR                                   40.86            42.05
+  SSIM                                  0.9861           0.9854
+  Pearson                               0.9957           0.9967
+  MAE                                    199.6
+  NRMSE                               0.009662
+  max error                          2.726e+04
+  gradient correlation                  0.8979
+  distribution distance              0.0004567
+  spectrum error (whole image)           0.158
+  uncertainty vs error                  0.4413
+  coverage 90 % (ideal 0.90)            0.8138
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B25_gp_kriging/eval_all.csv
+
+=== hopping_B25_gp_kriging_norow0 ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                4.573e+05        3.588e+05
+  PSNR                                   41.13            42.05
+  SSIM                                  0.9861           0.9854
+  Pearson                               0.9959           0.9967
+  MAE                                    199.2
+  NRMSE                               0.009448
+  max error                          2.691e+04
+  gradient correlation                  0.8931
+  distribution distance              0.0004579
+  spectrum error (whole image)           0.158
+  uncertainty vs error                  0.4555
+  coverage 90 % (ideal 0.90)            0.8136
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B25_gp_kriging/eval_norow0.csv
+
+=== hopping_B25_slads_erd_all ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                2.452e+05        1.885e+05
+  PSNR                                   44.48            45.62
+  SSIM                                  0.9917           0.9905
+  Pearson                               0.9964           0.9983
+  MAE                                    132.5
+  NRMSE                               0.006572
+  max error                          2.078e+04
+  gradient correlation                  0.8896
+  distribution distance               0.000372
+  spectrum error (whole image)         0.05294
+  uncertainty vs error                  0.7113
+  coverage 90 % (ideal 0.90)            0.8774
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B25_slads_erd/eval_all.csv
+
+=== hopping_B25_slads_erd_norow0 ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                2.452e+05        1.885e+05
+  PSNR                                   44.47            45.62
+  SSIM                                  0.9917           0.9905
+  Pearson                               0.9964           0.9983
+  MAE                                    132.7
+  NRMSE                               0.006573
+  max error                          2.078e+04
+  gradient correlation                  0.8896
+  distribution distance               0.000373
+  spectrum error (whole image)         0.05294
+  uncertainty vs error                  0.7111
+  coverage 90 % (ideal 0.90)            0.8773
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B25_slads_erd/eval_norow0.csv
+
+=== hopping_B25_pvs_all ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                3.168e+05        2.431e+05
+  PSNR                                   43.34            44.48
+  SSIM                                  0.9872           0.9869
+  Pearson                               0.9968           0.9978
+  MAE                                    170.7
+  NRMSE                               0.007494
+  max error                          1.565e+04
+  gradient correlation                  0.8969
+  distribution distance              0.0007168
+  spectrum error (whole image)         0.08408
+  uncertainty vs error                   0.669
+  coverage 90 % (ideal 0.90)            0.8867
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B25_pvs/eval_all.csv
+
+=== hopping_B25_pvs_norow0 ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                3.127e+05        2.431e+05
+  PSNR                                   43.41            44.48
+  SSIM                                  0.9871           0.9869
+  Pearson                               0.9969           0.9978
+  MAE                                    170.9
+  NRMSE                               0.007431
+  max error                          1.334e+04
+  gradient correlation                  0.8768
+  distribution distance               0.000719
+  spectrum error (whole image)         0.08408
+  uncertainty vs error                  0.6666
+  coverage 90 % (ideal 0.90)            0.8865
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B25_pvs/eval_norow0.csv
+
+=== hopping_B25_mode2_upper_all ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                8.294e+05        6.399e+05
+  PSNR                                   39.41            40.55
+  SSIM                                  0.9445           0.9527
+  Pearson                               0.9828           0.9945
+  MAE                                    302.5
+  NRMSE                                 0.0122
+  max error                          1.411e+04
+  gradient correlation                  0.5398
+  distribution distance               0.002667
+  spectrum error (whole image)           0.108
+  uncertainty vs error                   0.504
+  coverage 90 % (ideal 0.90)             0.905
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B25_mode2_upper/eval_all.csv
+
+=== hopping_B25_mode2_upper_norow0 ===
+Evaluated 391 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                8.329e+05        6.399e+05
+  PSNR                                   39.94            40.55
+  SSIM                                  0.9445           0.9527
+  Pearson                               0.9803           0.9945
+  MAE                                    303.6
+  NRMSE                                0.01223
+  max error                          1.409e+04
+  gradient correlation                  0.4324
+  distribution distance               0.002679
+  spectrum error (whole image)           0.108
+  uncertainty vs error                   0.505
+  coverage 90 % (ideal 0.90)            0.9046
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_eval_v2_58y91zj_/hopping_B25_mode2_upper/eval_norow0.csv

@@ -1,0 +1,192 @@
+{
+  "config": {
+    "arch": "PConvUNetUnc",
+    "base_ch": 32,
+    "dropout": 0.1,
+    "n_params": 6805898,
+    "seed": 42,
+    "epochs": 18,
+    "train_images": 380,
+    "val_images": 84,
+    "test_images_seen": 0
+  },
+  "gpu_name": "Apple Silicon MPS",
+  "train_wall_seconds": 1392.5101129170507,
+  "ckpt_mb": 13.663535,
+  "sigma_cal_factor_notta": 0.9310781774549861,
+  "sigma_cal_factor_tta": 0.9171217045885451,
+  "val_metrics_notta": {
+    "val_psnr": 42.2714092683905,
+    "val_rts_psnr": 41.49510207109533,
+    "val_gain_over_rts": 0.7763071972951678,
+    "val_u_r": 0.5399994907205389,
+    "val_cov90_raw": 0.9183008856239,
+    "val_cov90_cal": 0.8999877732947498,
+    "sigma_cal_factor": 0.9310781774549861,
+    "val_by_recipe": {
+      "undersampled_2x": 43.36893790184123,
+      "undersampled_4x": 42.01085457640349,
+      "random_rows_50": 42.359876274683245,
+      "random_rows_75": 40.52916349069179,
+      "line_gaps": 43.088214098332735
+    }
+  },
+  "val_metrics_tta": {
+    "val_psnr": 42.28693834480822,
+    "val_rts_psnr": 41.49510207109533,
+    "val_gain_over_rts": 0.7918362737128888,
+    "val_u_r": 0.5397099220465407,
+    "val_cov90_raw": 0.9207057757872541,
+    "val_cov90_cal": 0.8999854943833867,
+    "sigma_cal_factor": 0.9171217045885451,
+    "val_by_recipe": {
+      "undersampled_2x": 43.38222332996628,
+      "undersampled_4x": 42.01936389175317,
+      "random_rows_50": 42.3739370812354,
+      "random_rows_75": 40.55030948282718,
+      "line_gaps": 43.108857938259085
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": -0.1757624714848507,
+      "lr": 0.0004963538607229299,
+      "ep_sec": 67.25064574996941,
+      "val_psnr": 41.40744565547237,
+      "val_rts_psnr": 41.49510207109533,
+      "val_gain_over_rts": -0.08765641562295912,
+      "val_u_r": 0.3596389257085093,
+      "val_cov90_raw": 0.9388004818519728,
+      "val_cov90_cal": 0.900019543308651,
+      "sigma_cal_factor": 0.7505398028527349,
+      "val_by_recipe": {
+        "undersampled_2x": 42.265060118307005,
+        "undersampled_4x": 41.197566400015816,
+        "random_rows_50": 41.64543994318911,
+        "random_rows_75": 39.54985675567938,
+        "line_gaps": 42.379305060170545
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": -0.19810686045023332,
+      "lr": 0.00046784609690826527,
+      "ep_sec": 68.618768916931,
+      "val_psnr": 41.471572370900084,
+      "val_rts_psnr": 41.49510207109533,
+      "val_gain_over_rts": -0.02352970019524747,
+      "val_u_r": 0.49570385660461497,
+      "val_cov90_raw": 0.9210795976662476,
+      "val_cov90_cal": 0.9000208875863694,
+      "sigma_cal_factor": 0.8807470733271544,
+      "val_by_recipe": {
+        "undersampled_2x": 42.33735831378504,
+        "undersampled_4x": 41.317839456967654,
+        "random_rows_50": 41.72031474233893,
+        "random_rows_75": 39.671341695696825,
+        "line_gaps": 42.31100764571198
+      }
+    },
+    {
+      "epoch": 6,
+      "train_loss": -0.21177921955844006,
+      "lr": 0.0003799999999999999,
+      "ep_sec": 84.21989854192361,
+      "val_psnr": 41.995453747267796,
+      "val_rts_psnr": 41.49510207109533,
+      "val_gain_over_rts": 0.500351676172464,
+      "val_u_r": 0.5128181984531649,
+      "val_cov90_raw": 0.9347997619445606,
+      "val_cov90_cal": 0.9000085143635144,
+      "sigma_cal_factor": 0.8589935882475601,
+      "val_by_recipe": {
+        "undersampled_2x": 42.90210894938219,
+        "undersampled_4x": 41.86254963405487,
+        "random_rows_50": 42.15128900719136,
+        "random_rows_75": 40.20738632274457,
+        "line_gaps": 42.853934822966
+      }
+    },
+    {
+      "epoch": 9,
+      "train_loss": -0.21390365162886768,
+      "lr": 0.00026,
+      "ep_sec": 76.25014300015755,
+      "val_psnr": 42.0906095497446,
+      "val_rts_psnr": 41.49510207109533,
+      "val_gain_over_rts": 0.5955074786492673,
+      "val_u_r": 0.5191506956825757,
+      "val_cov90_raw": 0.9246857689432865,
+      "val_cov90_cal": 0.8999969515312731,
+      "sigma_cal_factor": 0.9165068890186067,
+      "val_by_recipe": {
+        "undersampled_2x": 42.99188298096562,
+        "undersampled_4x": 41.923487651471945,
+        "random_rows_50": 42.26946041661544,
+        "random_rows_75": 40.36383087216173,
+        "line_gaps": 42.90438582750825
+      }
+    },
+    {
+      "epoch": 12,
+      "train_loss": -0.2164414762014366,
+      "lr": 0.00014000000000000007,
+      "ep_sec": 84.45113104116172,
+      "val_psnr": 42.225514744518165,
+      "val_rts_psnr": 41.49510207109533,
+      "val_gain_over_rts": 0.7304126734228333,
+      "val_u_r": 0.531421019783735,
+      "val_cov90_raw": 0.9175771935097914,
+      "val_cov90_cal": 0.8999884632915089,
+      "sigma_cal_factor": 0.9407113025978343,
+      "val_by_recipe": {
+        "undersampled_2x": 43.30266969190513,
+        "undersampled_4x": 41.98881734747081,
+        "random_rows_50": 42.340158333312694,
+        "random_rows_75": 40.44284916716137,
+        "line_gaps": 43.053079182740845
+      }
+    },
+    {
+      "epoch": 15,
+      "train_loss": -0.21825278487550206,
+      "lr": 5.2153903091734777e-05,
+      "ep_sec": 78.74314633291215,
+      "val_psnr": 42.25875351845279,
+      "val_rts_psnr": 41.49510207109533,
+      "val_gain_over_rts": 0.7636514473574607,
+      "val_u_r": 0.5396735319363059,
+      "val_cov90_raw": 0.9180105106727492,
+      "val_cov90_cal": 0.8999909279921284,
+      "sigma_cal_factor": 0.932319838225298,
+      "val_by_recipe": {
+        "undersampled_2x": 43.34658499833058,
+        "undersampled_4x": 42.00253638937742,
+        "random_rows_50": 42.35455885540626,
+        "random_rows_75": 40.518440334821214,
+        "line_gaps": 43.07164701432849
+      }
+    },
+    {
+      "epoch": 18,
+      "train_loss": -0.21877948428133884,
+      "lr": 2e-05,
+      "ep_sec": 81.36544370907359,
+      "val_psnr": 42.2714092683905,
+      "val_rts_psnr": 41.49510207109533,
+      "val_gain_over_rts": 0.7763071972951678,
+      "val_u_r": 0.5399994907205389,
+      "val_cov90_raw": 0.9183008856239,
+      "val_cov90_cal": 0.8999877732947498,
+      "sigma_cal_factor": 0.9310781774549861,
+      "val_by_recipe": {
+        "undersampled_2x": 43.36893790184123,
+        "undersampled_4x": 42.01085457640349,
+        "random_rows_50": 42.359876274683245,
+        "random_rows_75": 40.52916349069179,
+        "line_gaps": 43.088214098332735
+      }
+    }
+  ]
+}

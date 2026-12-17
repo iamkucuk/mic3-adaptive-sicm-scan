@@ -1,0 +1,105 @@
+{
+  "tuned_on": "val seq_2020_06_16_17 (16 frames, 0 test frames)",
+  "best_params": {
+    "w_spatial": 0.55,
+    "w_unc": 0.3,
+    "w_motion": 0.15,
+    "floor_weight": 0.25,
+    "power": 0.85,
+    "smooth_sigma": 2.0,
+    "motion_sigma": 3.5
+  },
+  "best_val_avg_psnr": 50.95849449094382,
+  "all_candidates": [
+    {
+      "candidate": 0,
+      "params": {
+        "w_spatial": 0.5,
+        "w_unc": 0.25,
+        "w_motion": 0.25,
+        "floor_weight": 0.2,
+        "power": 0.85,
+        "smooth_sigma": 1.5,
+        "motion_sigma": 3.0
+      },
+      "val_psnr_50": 52.95536548881976,
+      "val_psnr_75": 48.677344650160045,
+      "val_mean": 50.8163550694899
+    },
+    {
+      "candidate": 1,
+      "params": {
+        "w_spatial": 0.45,
+        "w_unc": 0.3,
+        "w_motion": 0.25,
+        "floor_weight": 0.25,
+        "power": 0.85,
+        "smooth_sigma": 2.0,
+        "motion_sigma": 3.5
+      },
+      "val_psnr_50": 52.94539427701215,
+      "val_psnr_75": 48.25555628735158,
+      "val_mean": 50.60047528218186
+    },
+    {
+      "candidate": 2,
+      "params": {
+        "w_spatial": 0.35,
+        "w_unc": 0.4,
+        "w_motion": 0.25,
+        "floor_weight": 0.25,
+        "power": 0.8,
+        "smooth_sigma": 2.0,
+        "motion_sigma": 3.5
+      },
+      "val_psnr_50": 52.652619941654926,
+      "val_psnr_75": 48.13854827228369,
+      "val_mean": 50.39558410696931
+    },
+    {
+      "candidate": 3,
+      "params": {
+        "w_spatial": 0.4,
+        "w_unc": 0.35,
+        "w_motion": 0.25,
+        "floor_weight": 0.3,
+        "power": 0.75,
+        "smooth_sigma": 2.0,
+        "motion_sigma": 4.0
+      },
+      "val_psnr_50": 52.11447172087854,
+      "val_psnr_75": 48.37451668927699,
+      "val_mean": 50.244494205077764
+    },
+    {
+      "candidate": 4,
+      "params": {
+        "w_spatial": 0.3,
+        "w_unc": 0.45,
+        "w_motion": 0.25,
+        "floor_weight": 0.2,
+        "power": 0.9,
+        "smooth_sigma": 1.5,
+        "motion_sigma": 3.0
+      },
+      "val_psnr_50": 52.65336367084306,
+      "val_psnr_75": 48.28681576292968,
+      "val_mean": 50.47008971688637
+    },
+    {
+      "candidate": 5,
+      "params": {
+        "w_spatial": 0.55,
+        "w_unc": 0.3,
+        "w_motion": 0.15,
+        "floor_weight": 0.25,
+        "power": 0.85,
+        "smooth_sigma": 2.0,
+        "motion_sigma": 3.5
+      },
+      "val_psnr_50": 53.227768660121015,
+      "val_psnr_75": 48.68922032176663,
+      "val_mean": 50.95849449094382
+    }
+  ]
+}

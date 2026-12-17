@@ -1,0 +1,66 @@
+1/42 sequence x keep runs done (24s)
+2/42 sequence x keep runs done (24s)
+3/42 sequence x keep runs done (27s)
+4/42 sequence x keep runs done (27s)
+5/42 sequence x keep runs done (42s)
+6/42 sequence x keep runs done (45s)
+7/42 sequence x keep runs done (45s)
+8/42 sequence x keep runs done (46s)
+9/42 sequence x keep runs done (62s)
+10/42 sequence x keep runs done (62s)
+11/42 sequence x keep runs done (62s)
+12/42 sequence x keep runs done (65s)
+13/42 sequence x keep runs done (76s)
+14/42 sequence x keep runs done (79s)
+15/42 sequence x keep runs done (82s)
+16/42 sequence x keep runs done (82s)
+17/42 sequence x keep runs done (93s)
+18/42 sequence x keep runs done (99s)
+19/42 sequence x keep runs done (99s)
+20/42 sequence x keep runs done (99s)
+21/42 sequence x keep runs done (112s)
+22/42 sequence x keep runs done (113s)
+23/42 sequence x keep runs done (114s)
+24/42 sequence x keep runs done (118s)
+25/42 sequence x keep runs done (128s)
+26/42 sequence x keep runs done (129s)
+27/42 sequence x keep runs done (136s)
+28/42 sequence x keep runs done (136s)
+29/42 sequence x keep runs done (150s)
+30/42 sequence x keep runs done (165s)
+31/42 sequence x keep runs done (165s)
+32/42 sequence x keep runs done (166s)
+33/42 sequence x keep runs done (181s)
+34/42 sequence x keep runs done (182s)
+35/42 sequence x keep runs done (184s)
+36/42 sequence x keep runs done (186s)
+37/42 sequence x keep runs done (203s)
+38/42 sequence x keep runs done (203s)
+39/42 sequence x keep runs done (203s)
+40/42 sequence x keep runs done (206s)
+41/42 sequence x keep runs done (222s)
+42/42 sequence x keep runs done (226s)
+[
+ "c=0 keep=0.5 mode1_hybrid_fp: equal-time dPSNR vs uniform_2d_grid +9.53 dB (43/45 wins, 0 outside range); equal-quality speedup median 2.33x",
+ "c=0 keep=0.5 mode2_scout_zoom_fp: equal-time dPSNR vs uniform_2d_grid +20.59 dB (45/45 wins, 0 outside range); equal-quality speedup median 4.18x",
+ "c=0 keep=0.25 mode1_hybrid_fp: equal-time dPSNR vs uniform_2d_grid +4.89 dB (44/45 wins, 0 outside range); equal-quality speedup median 1.84x",
+ "c=0 keep=0.25 mode2_scout_zoom_fp: equal-time dPSNR vs uniform_2d_grid +13.02 dB (45/45 wins, 0 outside range); equal-quality speedup median 3.19x",
+ "c=0.5 keep=0.5 mode1_hybrid_fp: equal-time dPSNR vs uniform_2d_grid +4.71 dB (43/45 wins, 0 outside range); equal-quality speedup median 1.49x",
+ "c=0.5 keep=0.5 mode2_scout_zoom_fp: equal-time dPSNR vs uniform_2d_grid +13.18 dB (45/45 wins, 0 outside range); equal-quality speedup median 2.05x",
+ "c=0.5 keep=0.25 mode1_hybrid_fp: equal-time dPSNR vs uniform_2d_grid +0.72 dB (34/45 wins, 0 outside range); equal-quality speedup median 1.16x",
+ "c=0.5 keep=0.25 mode2_scout_zoom_fp: equal-time dPSNR vs uniform_2d_grid +4.09 dB (45/45 wins, 0 outside range); equal-quality speedup median 1.77x",
+ "c=1 keep=0.5 mode1_hybrid_fp: equal-time dPSNR vs uniform_2d_grid +2.55 dB (43/45 wins, 0 outside range); equal-quality speedup median 1.24x",
+ "c=1 keep=0.5 mode2_scout_zoom_fp: equal-time dPSNR vs uniform_2d_grid +6.55 dB (45/45 wins, 0 outside range); equal-quality speedup median 1.63x",
+ "c=1 keep=0.25 mode1_hybrid_fp: equal-time dPSNR vs uniform_2d_grid -0.38 dB (22/45 wins, 0 outside range); equal-quality speedup median 0.99x",
+ "c=1 keep=0.25 mode2_scout_zoom_fp: equal-time dPSNR vs uniform_2d_grid +2.44 dB (45/45 wins, 0 outside range); equal-quality speedup median 1.47x",
+ "c=2 keep=0.5 mode1_hybrid_fp: equal-time dPSNR vs uniform_2d_grid +0.95 dB (36/45 wins, 0 outside range); equal-quality speedup median 1.07x",
+ "c=2 keep=0.5 mode2_scout_zoom_fp: equal-time dPSNR vs uniform_2d_grid +3.75 dB (45/45 wins, 0 outside range); equal-quality speedup median 1.41x",
+ "c=2 keep=0.25 mode1_hybrid_fp: equal-time dPSNR vs uniform_2d_grid -1.12 dB (15/45 wins, 0 outside range); equal-quality speedup median 0.87x",
+ "c=2 keep=0.25 mode2_scout_zoom_fp: equal-time dPSNR vs uniform_2d_grid +1.35 dB (41/45 wins, 0 outside range); equal-quality speedup median 1.25x",
+ "c=4 keep=0.5 mode1_hybrid_fp: equal-time dPSNR vs uniform_2d_grid -0.11 dB (17/45 wins, 0 outside range); equal-quality speedup median 0.96x",
+ "c=4 keep=0.5 mode2_scout_zoom_fp: equal-time dPSNR vs uniform_2d_grid +2.29 dB (45/45 wins, 0 outside range); equal-quality speedup median 1.25x",
+ "c=4 keep=0.25 mode1_hybrid_fp: equal-time dPSNR vs uniform_2d_grid -1.62 dB (9/45 wins, 0 outside range); equal-quality speedup median 0.80x",
+ "c=4 keep=0.25 mode2_scout_zoom_fp: equal-time dPSNR vs uniform_2d_grid +0.71 dB (35/45 wins, 0 outside range); equal-quality speedup median 1.12x"
+]
+done in 229s
+EXIT 0

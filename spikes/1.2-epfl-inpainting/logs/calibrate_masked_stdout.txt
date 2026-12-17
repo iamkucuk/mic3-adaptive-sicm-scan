@@ -1,0 +1,21 @@
+[calibrate_masked] Loaded 84 Val images across 4 sequences (['seq_2020_06_05', 'seq_2020_06_16_17', 'seq_2022-02-18', 'seq_2022-04-19']); 0 test images | device=mps | official_scar=True
+[calibrate_masked] Extracted 420 real-mask Val records in 29.5s
+[calibrate_masked] Val-fitted fusion weights: {'pc_std': 0.5039, 'rts_std': 0.0, 'dis_rts': 0.0018, 'dis_lin': 0.0, 'dis_lin_smooth': 0.064, 'grad_edt': 0.0, 'obs_rough': 0.2875, 'pc_std_smooth': 0.0084, 'top_row_target': 0.1244, 'near_gated_anchor': 0.01}
+[calibrate_masked] Fair biharmonic_cal +2 feats fitted on 420 Val cases in 43.6s: w_top=0.1618, w_ng=0.0456 | Val u_r: 0.5727 -> 0.5811
+  [undersampled_2x ] n=84 (n_eff=19.6) | lam_sw=1.9292 (unw=1.9491, marg=1.8746, ratio=1.03x) | val u_r: 0.3960 -> 0.4272
+  [undersampled_4x ] n=84 (n_eff=19.6) | lam_sw=1.8996 (unw=1.9197, marg=1.6912, ratio=1.12x) | val u_r: 0.6667 -> 0.6690
+  [random_rows_50  ] n=84 (n_eff=19.6) | lam_sw=1.9192 (unw=1.9477, marg=1.8329, ratio=1.05x) | val u_r: 0.5684 -> 0.5857
+  [random_rows_75  ] n=84 (n_eff=19.6) | lam_sw=2.5539 (unw=1.9409, marg=1.7570, ratio=1.45x) | val u_r: 0.5262 -> 0.5453
+  [line_gaps       ] n=84 (n_eff=19.6) | lam_sw=2.1126 (unw=2.0274, marg=1.7999, ratio=1.17x) | val u_r: 0.6178 -> 0.6334
+[calibrate_masked] Fixed-point calibrating CUTE-MRI precision stopping on 2 Val time-lapse sequences...
+  [cute_fp] lam=1.9292 -> q_hat=1.9123 | val_cov90>=0.90: 28/30 (93.3%) | skip=64.8% | ok=True
+  [cute_fp] lam=1.9123 -> q_hat=1.9123 | val_cov90>=0.90: 28/30 (93.3%) | skip=65.0% | ok=True
+  [cute_fp] lam=1.8358 -> q_hat=1.9123 | val_cov90>=0.90: 20/30 (66.7%) | skip=65.5% | ok=False
+  [cute_fp] lam=1.8741 -> q_hat=1.9123 | val_cov90>=0.90: 24/30 (80.0%) | skip=65.3% | ok=False
+  [cute_fp] lam=1.8932 -> q_hat=1.9123 | val_cov90>=0.90: 26/30 (86.7%) | skip=65.2% | ok=False
+  [cute_fp] lam=1.9028 -> q_hat=1.9123 | val_cov90>=0.90: 26/30 (86.7%) | skip=65.0% | ok=False
+  [cute_fp] lam=1.9076 -> q_hat=1.9123 | val_cov90>=0.90: 26/30 (86.7%) | skip=65.0% | ok=False
+  [cute_fp] lam=1.9099 -> q_hat=1.9123 | val_cov90>=0.90: 26/30 (86.7%) | skip=65.0% | ok=False
+  [cute_fp] lam=1.9111 -> q_hat=1.9123 | val_cov90>=0.90: 27/30 (90.0%) | skip=65.0% | ok=False
+[calibrate_masked] CUTE-MRI Val fixed-point cal: n_frames=30 (n_seqs=2), tau=0.00245, lam_cute=1.9123 (q_hat=1.9123), val_cov90>=0.90=28/30 (93.3%), val_skip=65.0%
+[calibrate_masked] Saved calibration artifact -> spikes/1.2-epfl-inpainting/artifacts/conformal_cal.json in 146.4s

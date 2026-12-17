@@ -1,0 +1,18 @@
+[train] Device: mps (Apple Silicon MPS) | workers=8 | base_ch=32 | crop=(160,192) | pack_sha256=915e2951cda7
+[train] Loaded 380 train images, 84 val images (0 test images)
+[train] Precomputed 2610 train + 420 val Kalman-RTS pairs in 21.4s
+[train] Warm-started weights from /tmp/mic3-spike-102/pconv_v1_backup.pt
+[train] Model params: 6,805,898 (~13.61 MB fp16)
+[ep   0/12] INIT | val_PSNR=42.271 dB | spec=0.2527 | u_r=0.540
+[ep   1/12] loss=-0.6039 rad=0.1108 | val_PSNR=42.262 dB (+0.767 vs RTS) | spec=0.2486 | u_r=0.542 | cov90_raw=0.932 (sf=0.870) | 94.5s *BEST*
+[ep   3/12] loss=-0.6039 rad=0.1064 | val_PSNR=42.298 dB (+0.803 vs RTS) | spec=0.2473 | u_r=0.548 | cov90_raw=0.937 (sf=0.853) | 90.2s *BEST*
+[ep   6/12] loss=-0.6076 rad=0.1049 | val_PSNR=42.314 dB (+0.819 vs RTS) | spec=0.2457 | u_r=0.553 | cov90_raw=0.934 (sf=0.860) | 125.0s *BEST*
+[ep   9/12] loss=-0.6107 rad=0.1020 | val_PSNR=42.329 dB (+0.834 vs RTS) | spec=0.2460 | u_r=0.556 | cov90_raw=0.937 (sf=0.853) | 101.5s *BEST*
+[ep  12/12] loss=-0.6133 rad=0.0990 | val_PSNR=42.320 dB (+0.825 vs RTS) | spec=0.2449 | u_r=0.557 | cov90_raw=0.932 (sf=0.872) | 96.2s
+[train] Stage-2 frozen-backbone uncertainty refinement (3 epochs)...
+  [unc ep 1/3] val_PSNR=42.329 dB | u_r=0.5544 | cov90_raw=0.937 | 53.4s
+  [unc ep 2/3] val_PSNR=42.329 dB | u_r=0.5546 | cov90_raw=0.939 | 56.6s
+  [unc ep 3/3] val_PSNR=42.329 dB | u_r=0.5556 | cov90_raw=0.934 | 65.6s *BEST_U*
+[train] BEST EMA + TTA on Val (420 cases): PSNR=42.334 dB (+0.839 vs RTS) | spec=0.2478 | u_r=0.5552 | cov90_cal=0.900 (sf_tta=0.852)
+[train] Val PSNR by recipe (TTA): {'undersampled_2x': 43.47975325842714, 'undersampled_4x': 42.03292110870773, 'random_rows_50': 42.43466853223473, 'random_rows_75': 40.58512320787877, 'line_gaps': 43.1390414346712}
+[train] Saved compact fp16 checkpoint -> spikes/1.2-epfl-inpainting/weights/pconv_unet_unc_best.pt (13.66 MB) in 1325.2s

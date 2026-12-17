@@ -1,0 +1,87 @@
+=== ungated_ayar2025_pcnn_10recipe_all ===
+Evaluated 5900 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                9.815e+06        3.435e+06
+  PSNR                                   34.83            40.75
+  SSIM                                  0.9103           0.9652
+  Pearson                               0.9459           0.9784
+  MAE                                    817.8
+  NRMSE                                0.02994
+  max error                          2.283e+04
+  gradient correlation                  0.6975
+  distribution distance                0.01002
+  spectrum error (whole image)           0.101
+  uncertainty vs error                  0.5187
+  coverage 90 % (ideal 0.90)            0.9014
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> <remote_tmp>/reg_ungated/eval_ungated_ayar2025_pcnn_10recipe_all.csv
+
+=== ungated_ayar2025_pcnn_10recipe_norow0 ===
+Evaluated 5900 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                9.632e+06        3.435e+06
+  PSNR                                   35.57            40.75
+  SSIM                                  0.9108           0.9652
+  Pearson                               0.9481           0.9784
+  MAE                                    808.8
+  NRMSE                                0.02857
+  max error                          1.627e+04
+  gradient correlation                  0.7376
+  distribution distance               0.009982
+  spectrum error (whole image)           0.101
+  uncertainty vs error                  0.5435
+  coverage 90 % (ideal 0.90)            0.9021
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> <remote_tmp>/reg_ungated/eval_ungated_ayar2025_pcnn_10recipe_norow0.csv
+
+=== gated_ayar2025_pcnn_10recipe_all ===
+Evaluated 5900 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                9.837e+06        3.443e+06
+  PSNR                                   34.85            40.77
+  SSIM                                  0.9101           0.9651
+  Pearson                               0.9459           0.9784
+  MAE                                    818.7
+  NRMSE                                0.02994
+  max error                          2.278e+04
+  gradient correlation                  0.6977
+  distribution distance                0.01004
+  spectrum error (whole image)         0.09889
+  uncertainty vs error                   0.523
+  coverage 90 % (ideal 0.90)            0.9014
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> <remote_tmp>/reg_gated/eval_gated_ayar2025_pcnn_10recipe_all.csv
+
+=== gated_ayar2025_pcnn_10recipe_norow0 ===
+Evaluated 5900 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                9.647e+06        3.443e+06
+  PSNR                                   35.59            40.77
+  SSIM                                  0.9107           0.9651
+  Pearson                               0.9481           0.9784
+  MAE                                    809.6
+  NRMSE                                0.02856
+  max error                          1.622e+04
+  gradient correlation                  0.7375
+  distribution distance                   0.01
+  spectrum error (whole image)         0.09889
+  uncertainty vs error                  0.5472
+  coverage 90 % (ideal 0.90)            0.9022
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> <remote_tmp>/reg_gated/eval_gated_ayar2025_pcnn_10recipe_norow0.csv

@@ -1,0 +1,129 @@
+{
+  "study": "side_102_next_routed_a1_flip4",
+  "control_arm": "pvs_rows__ayar_paper_a1_routed_bih",
+  "variant_arm": "pvs_rows__ayar_paper_a1_flip4_routed_bih",
+  "tta_group": "D2_4flip (id, hflip, vflip, hvflip)",
+  "max_run_threshold": 3,
+  "fallback": "biharmonic_2d (skimage.restoration.inpaint_biharmonic, physical [0, dtype_max] clip)",
+  "evidence_level": "development",
+  "blind_looks": 0,
+  "scar_sha256": "039e7e5ac118aa8a37987539084a7bed9f4aef6ba1fa830d7fec3ea0c0e9cf59",
+  "evaluate_sha256": "817eb4631c6b6164a1544a43c4affbf852c2cb39a4c2c53296a83178093c6f09",
+  "split_manifest_sha256": "84d127c3614a97dc750887bfd98a08d37b79acc0af7464a8c7eb20464e980fb3",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "gpu_peak_allocated_mb": 261.79,
+  "workers": 6,
+  "n_primary_rows": 1564,
+  "n_stale_rows": 612,
+  "control_reproduction_primary": {
+    "n_frames_checked": 782,
+    "max_abs_dPSNR": 0.0,
+    "worst_dPSNR_frame": "B25/seq_2020_06_16_17/f056",
+    "max_abs_dfull_PSNR": 0.0,
+    "worst_dfull_PSNR_frame": "B25/seq_2020_06_16_17/f056",
+    "max_abs_dSSIM": 0.0,
+    "max_abs_dfull_SSIM": 0.0,
+    "max_abs_dmiss_frac": 0.0,
+    "tol": 1e-05,
+    "status": "PASS"
+  },
+  "control_reproduction_stale": {
+    "n_frames_checked": 306,
+    "max_abs_dPSNR": 0.0,
+    "worst_dPSNR_frame": "B25/seq_gwy_xx_256/f026",
+    "max_abs_dfull_PSNR": 0.0,
+    "worst_dfull_PSNR_frame": "B25/seq_gwy_xx_256/f026",
+    "max_abs_dSSIM": 0.0,
+    "max_abs_dfull_SSIM": 0.0,
+    "max_abs_dmiss_frac": 0.0,
+    "tol": 1e-05,
+    "status": "PASS"
+  },
+  "arm_mask_and_cov_parity_primary": {
+    "n_paired_frames": 782,
+    "max_abs_cov_diff": 0.0,
+    "cov_tol": 0.0001,
+    "status": "PASS"
+  },
+  "arm_mask_and_cov_parity_stale": {
+    "n_paired_frames": 306,
+    "max_abs_cov_diff": 4.999999999588667e-07,
+    "cov_tol": 0.0001,
+    "status": "PASS"
+  },
+  "forced_failure": {
+    "control_A1": {
+      "routed_all_masked": "raised ValueError: Input mask hides 100% of pixels (all-masked input)",
+      "routed_nan_observed": "raised ValueError: Non-finite observed pixels detected (1 pixel(s))",
+      "routed_zero_variance": "raised ValueError: Zero-variance observed pixels detected (constant input)",
+      "routed_non_whole_row_mask": "raised ValueError: Domain-routed row filler requires a whole-row mask (partial-row missingness rejected)"
+    },
+    "variant_A1_flip4": {
+      "flip4_all_masked": "raised ValueError: Input mask hides 100% of pixels (all-masked input)",
+      "flip4_nan_observed": "raised ValueError: Non-finite observed pixels detected (1 pixel(s))",
+      "flip4_zero_variance": "raised ValueError: Zero-variance observed pixels detected (constant input)",
+      "flip4_non_whole_row_mask": "raised ValueError: Domain-routed row filler requires a whole-row mask (partial-row missingness rejected)"
+    },
+    "leak_and_equivariance": {
+      "nan_poison_control_max_abs_diff": 0.0,
+      "nan_poison_variant_max_abs_diff": 0.0,
+      "d2_equivariance_200x300_max_abs_diff": {
+        "axis_1": 0.0,
+        "axis_0": 0.0,
+        "axis_0_1": 0.0
+      },
+      "equiv_tol": 0.001,
+      "status": "PASS"
+    }
+  },
+  "checkpoints": {
+    "A1": {
+      "paper_fold_0": {
+        "file_sha256": "42a626aa9584b1bcee90e6e2e62f8ca21da80177fe10af458733e364e0cebf2a",
+        "state_dict_sha256": "69d67e71a2da1d9ff7664701f2100ba21687989c1a3228f95e0edf187806afd9",
+        "init_hash": "f90feaf78d160474c070e0f2f53273dbf1e8181cb27fda52ec0289ff28a15aba",
+        "aug": "flips",
+        "steps_completed": 10449,
+        "test_sequences": [
+          "seq_2020_06_04",
+          "seq_2020_06_05",
+          "seq_2022-01-25",
+          "seq_2022-02-18",
+          "seq_2022-03-11",
+          "seq_2022-04-12",
+          "seq_2022-04-13",
+          "seq_2022-04-19",
+          "seq_2022-04-22",
+          "seq_2022-04-25",
+          "seq_2022-04-26",
+          "seq_gwy_0xx_2"
+        ]
+      },
+      "paper_fold_1": {
+        "file_sha256": "8775e7e63735c8a2b6f6f544f395ed8d44904f915b61695ac04480a4234ff4f8",
+        "state_dict_sha256": "c126f5c530d7020f0459140ecd4a0771bd3a59514aae364c382cbbe4ad89548b",
+        "init_hash": "f90feaf78d160474c070e0f2f53273dbf1e8181cb27fda52ec0289ff28a15aba",
+        "aug": "flips",
+        "steps_completed": 12199,
+        "test_sequences": [
+          "seq_2020_06_09_11",
+          "seq_2022-04-14",
+          "seq_gwy_xx_256"
+        ]
+      },
+      "paper_fold_2": {
+        "file_sha256": "8fd5925e4328bd217355e4718a547e4b2b412cd9c5656de7e0f004d5a8abd212",
+        "state_dict_sha256": "1e477cfd756c3b20a03ef2a33a513812c4ef775a4bb0ec5824cf22bbc32b0941",
+        "init_hash": "f90feaf78d160474c070e0f2f53273dbf1e8181cb27fda52ec0289ff28a15aba",
+        "aug": "flips",
+        "steps_completed": 11937,
+        "test_sequences": [
+          "seq_2020_06_16_17",
+          "seq_2022-04-20",
+          "seq_gwy_0xx_1"
+        ]
+      }
+    }
+  },
+  "elapsed_s": 440.97
+}

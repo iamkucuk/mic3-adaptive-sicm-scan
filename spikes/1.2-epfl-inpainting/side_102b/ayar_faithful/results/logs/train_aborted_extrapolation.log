@@ -1,0 +1,6 @@
+START 10recipe 2026-12-17T04:54:49Z
+{"masks10_built": 590, "seconds": 2.9}
+{"mode": "10recipe", "fold": 0, "n_fit_imgs": 447, "n_val_imgs": 0, "n_test_imgs": 143, "val_sequences": [], "fit_sequences": ["seq_2020_06_09_11", "seq_2020_06_16_17", "seq_2022-04-14", "seq_2022-04-20", "seq_gwy_0xx_1", "seq_gwy_xx_256"], "test_sequences": ["seq_2020_06_04", "seq_2020_06_05", "seq_2022-01-25", "seq_2022-02-18", "seq_2022-03-11", "seq_2022-04-12", "seq_2022-04-13", "seq_2022-04-19", "seq_2022-04-22", "seq_2022-04-25", "seq_2022-04-26", "seq_gwy_0xx_2"], "n_samples": 4470, "steps_per_epoch": 280, "n_params": 3872769, "init_hash": "f90feaf78d160474c070e0f2f53273dbf1e8181cb27fda52ec0289ff28a15aba", "lr": 0.0005, "batch": 16, "budget_s": 300.0, "test_images_seen": 0, "val_linear_PSNR": null}
+{"timing_steps": 30, "timing_s": 8.54, "ms_per_step": 284.8, "total_steps": 1053, "planned_steps": 8400}
+{"step": 280, "epoch": 1.0, "elapsed_s": 35.2, "train_loss": 0.04896695245323437}
+{"step": 560, "epoch": 2.0, "elapsed_s": 65.2, "train_loss": 0.03178031839031194}

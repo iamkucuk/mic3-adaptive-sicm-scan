@@ -1,0 +1,18 @@
+[09:39:34] fold 1: 287 training images (15 sequences), 2275 precomputed (image, mask) pairs in 18.7s; device mps
+[09:39:35] fold 1: init state hash 6684c8fac9aea883, 6,805,898 params, 142 batches/epoch, warm-up 142
+[09:40:36] fold 1 epoch 1/12 loss=-0.4922 rad=0.1721 lr=2.460e-04 flat_gt_crops=4 (61s)
+[09:41:32] fold 1 epoch 2/12 loss=-0.5696 rad=0.1426 lr=2.343e-04 flat_gt_crops=2 (57s)
+[09:42:29] fold 1 epoch 3/12 loss=-0.5820 rad=0.1733 lr=2.156e-04 flat_gt_crops=4 (57s)
+[09:43:27] fold 1 epoch 4/12 loss=-0.5823 rad=0.1747 lr=1.912e-04 flat_gt_crops=4 (58s)
+[09:44:24] fold 1 epoch 5/12 loss=-0.5847 rad=0.1885 lr=1.629e-04 flat_gt_crops=5 (57s)
+[09:45:21] fold 1 epoch 6/12 loss=-0.5795 rad=0.1708 lr=1.325e-04 flat_gt_crops=4 (57s)
+[09:46:17] fold 1 epoch 7/12 loss=-0.5912 rad=0.1682 lr=1.021e-04 flat_gt_crops=4 (57s)
+[09:47:14] fold 1 epoch 8/12 loss=-0.5930 rad=0.1820 lr=7.375e-05 flat_gt_crops=5 (57s)
+[09:48:12] fold 1 epoch 9/12 loss=-0.5963 rad=0.1673 lr=4.941e-05 flat_gt_crops=4 (58s)
+[09:49:12] fold 1 epoch 10/12 loss=-0.5988 rad=0.1645 lr=3.074e-05 flat_gt_crops=4 (59s)
+[09:50:09] fold 1 epoch 11/12 loss=-0.5994 rad=0.1648 lr=1.900e-05 flat_gt_crops=4 (57s)
+[09:51:03] fold 1 epoch 12/12 loss=-0.6007 rad=0.1808 lr=1.500e-05 flat_gt_crops=5 (55s)
+[09:51:24] fold 1 stage-2 epoch 1/3 unc_loss=-4.6947 (20s)
+[09:51:44] fold 1 stage-2 epoch 2/3 unc_loss=-4.6903 (21s)
+[09:52:05] fold 1 stage-2 epoch 3/3 unc_loss=-4.6896 (21s)
+[09:52:05] fold 1: saved pconv_k3_fold_1_fp16.pt sha256 e9d654f779e30169 (13.66 MB) in 770s

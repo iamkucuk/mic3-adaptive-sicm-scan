@@ -1,0 +1,28 @@
+[
+ {
+  "gidx": 33,
+  "recipe": "undersampled_2x",
+  "n_nan_input_pixels": 32768,
+  "output_finite": true,
+  "max_diff": {
+   "stage1": 0.0,
+   "drunet_ft": 0.0,
+   "fwsp_1": 0.0,
+   "fwsp_2": 0.0,
+   "fwsp_3": 0.0
+  }
+ },
+ {
+  "gidx": 291,
+  "recipe": "random_rows_50",
+  "n_nan_input_pixels": 30000,
+  "output_finite": true,
+  "max_diff": {
+   "stage1": 0.0,
+   "drunet_ft": 0.0,
+   "fwsp_1": 0.0,
+   "fwsp_2": 0.0,
+   "fwsp_3": 0.0
+  }
+ }
+]

@@ -1,0 +1,113 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage[a4paper,top=18mm,bottom=18mm,left=18mm,right=18mm,footskip=8mm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+
+\graphicspath{{../}}
+
+% Palette harmonized with summary figures
+\definecolor{AccentBlue}{HTML}{005B96}
+\definecolor{InkDark}{HTML}{1A202C}
+\definecolor{MutedGray}{HTML}{5A6577}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+\definecolor{RowTint}{HTML}{EFF6FB}
+\definecolor{DraftBg}{HTML}{FFF7ED}
+\definecolor{DraftBorder}{HTML}{C2410C}
+\definecolor{DraftText}{HTML}{9A3412}
+
+% Subtle small page numbers
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\fontsize{8}{9}\selectfont\color{MutedGray}\thepage}
+
+% Body typography (one column, 10 pt body, clean 11.0 pt leading)
+\linespread{0.915}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.0pt}
+\setlength{\aboverulesep}{1.3pt}
+\setlength{\belowrulesep}{1.3pt}
+\emergencystretch=1.2em
+
+% Section styling (unnumbered; section numbers stay in Markdown text)
+\titleformat{\section}
+  {\fontsize{10.5}{12}\selectfont\bfseries\color{AccentBlue}}
+  {}{0pt}{}
+\titlespacing*{\section}{0pt}{4.0pt plus 0.8pt minus 0.8pt}{1.5pt plus 0.4pt}
+
+\titleformat{\subsection}[runin]
+  {\fontsize{10}{11.0}\selectfont\bfseries\color{InkDark}}
+  {}{0pt}{}[.]
+\titlespacing*{\subsection}{0pt}{2.0pt plus 0.4pt}{0.45em}
+
+% Captions: 9 pt ("small" in 10 pt document), bold "Figure N:" / "Table N:"
+\captionsetup{
+  font=small,
+  labelfont={bf,color=InkDark},
+  textfont={color=InkDark},
+  labelsep=colon,
+  justification=justified,
+  singlelinecheck=false,
+  skip=2.0pt
+}
+\captionsetup[table]{position=top,skip=1.8pt}
+\captionsetup[figure]{position=bottom,skip=2.0pt}
+
+% Full-width atomic figure and table blocks (never split across pages)
+\newenvironment{SummaryFigure}{%
+  \par\vspace{1.2pt}%
+  \noindent\begin{minipage}{\textwidth}\centering
+}{%
+  \end{minipage}\par\vspace{1.8pt}%
+}
+
+\newenvironment{SummaryTable}{%
+  \par\vspace{1.8pt}%
+  \noindent\begin{minipage}{\textwidth}\centering
+}{%
+  \end{minipage}\par\vspace{2.2pt}%
+}
+
+% Pandoc compatibility helpers
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\input{references}
+
+\begin{document}
+
+% Header block (DRAFT banner if present in Markdown, plus title / optional author)
+\noindent\begin{minipage}{\textwidth}
+$if(draft_banner)$
+\noindent\fcolorbox{DraftBorder}{DraftBg}{%
+  \fontsize{7.5}{8.5}\selectfont\bfseries\color{DraftText}%
+  \hspace{3pt}$draft_banner$\hspace{3pt}%
+}\par\vspace{2.0pt}%
+$endif$
+{\fontsize{12.6}{14.2}\selectfont\bfseries\color{InkDark}$title$\par}%
+$if(author_line)$
+\vspace{1.5pt}{\fontsize{9.5}{11}\selectfont\color{MutedGray}$author_line$\par}%
+$endif$
+\vspace{2.0pt}{\color{AccentBlue}\hrule height 0.9pt}%
+\end{minipage}\par\vspace{2.5pt}
+
+$body$
+
+$if(cited_refs)$
+\PrintSelectedReferences{$cited_refs$}
+$endif$
+
+\end{document}

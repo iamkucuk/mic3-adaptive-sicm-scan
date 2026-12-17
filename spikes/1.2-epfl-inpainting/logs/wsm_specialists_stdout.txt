@@ -1,0 +1,43 @@
+[wsm_train] Shared warm-start theta_0=spikes/1.2-epfl-inpainting/weights/pconv_unet_unc_best.pt | device=mps | epochs=6 | bs=24 | pack_sha256=915e2951cda7
+[wsm_train] Loaded 380 train images, 84 val images (0 test images)
+[wsm_train] Precomputed std=2610, heavy=2610, val=420 pairs in 53.3s
+[wsm_train] theta_0 (745ceeb) Val noTTA: bal(PSNR=38.095, Spec=0.1692, u_r=0.6418) | all(PSNR=43.189, Spec=0.1726, u_r=0.6270)
+[wsm_train] theta_0 (745ceeb) Val TTA  : bal(PSNR=38.114, Spec=0.1697, u_r=0.6434) | all(PSNR=43.186, Spec=0.1736, u_r=0.6254)
+
+==================== Training ckpt_psnr (6 epochs, seed=1101) ====================
+  [ckpt_psnr  ep  1/6] loss=-0.3468 | bal(PSNR=37.972, Spec=0.1812, u_r=0.6564) | all(PSNR=43.188, Spec=0.1801, u_r=0.6361) | 85.6s *BEST*
+  [ckpt_psnr  ep  2/6] loss=-0.3506 | bal(PSNR=38.108, Spec=0.1763, u_r=0.6526) | all(PSNR=43.233, Spec=0.1790, u_r=0.6348) | 75.0s *BEST*
+  [ckpt_psnr  ep  3/6] loss=-0.3502 | bal(PSNR=38.089, Spec=0.1777, u_r=0.6539) | all(PSNR=43.243, Spec=0.1802, u_r=0.6360) | 88.4s
+  [ckpt_psnr  ep  4/6] loss=-0.3495 | bal(PSNR=38.209, Spec=0.1730, u_r=0.6523) | all(PSNR=43.272, Spec=0.1791, u_r=0.6351) | 94.0s *BEST*
+  [ckpt_psnr  ep  5/6] loss=-0.3503 | bal(PSNR=38.187, Spec=0.1744, u_r=0.6536) | all(PSNR=43.263, Spec=0.1796, u_r=0.6364) | 104.0s
+  [ckpt_psnr  ep  6/6] loss=-0.3514 | bal(PSNR=38.128, Spec=0.1772, u_r=0.6550) | all(PSNR=43.252, Spec=0.1804, u_r=0.6370) | 78.8s
+  --> [ckpt_psnr] BEST ep=4 (TTA Val) | bal(PSNR=38.221, Spec=0.1735, u_r=0.6538) | all(PSNR=43.258, Spec=0.1799, u_r=0.6339) | rel_L2_drift=0.0397
+
+==================== Training ckpt_spec (6 epochs, seed=1202) ====================
+  [ckpt_spec  ep  1/6] loss=-0.2885 | bal(PSNR=37.530, Spec=0.1260, u_r=0.6226) | all(PSNR=42.872, Spec=0.1357, u_r=0.6237) | 78.5s *BEST*
+  [ckpt_spec  ep  2/6] loss=-0.2911 | bal(PSNR=37.666, Spec=0.1155, u_r=0.6240) | all(PSNR=42.841, Spec=0.1300, u_r=0.6243) | 75.5s *BEST*
+  [ckpt_spec  ep  3/6] loss=-0.2923 | bal(PSNR=37.655, Spec=0.1179, u_r=0.6241) | all(PSNR=42.877, Spec=0.1311, u_r=0.6239) | 79.6s
+  [ckpt_spec  ep  4/6] loss=-0.2930 | bal(PSNR=37.558, Spec=0.1208, u_r=0.6317) | all(PSNR=42.854, Spec=0.1303, u_r=0.6262) | 76.2s
+  [ckpt_spec  ep  5/6] loss=-0.2935 | bal(PSNR=37.539, Spec=0.1230, u_r=0.6328) | all(PSNR=42.859, Spec=0.1317, u_r=0.6265) | 79.7s
+  [ckpt_spec  ep  6/6] loss=-0.2941 | bal(PSNR=37.606, Spec=0.1215, u_r=0.6308) | all(PSNR=42.874, Spec=0.1323, u_r=0.6258) | 78.2s
+  --> [ckpt_spec] BEST ep=2 (TTA Val) | bal(PSNR=37.731, Spec=0.1184, u_r=0.6252) | all(PSNR=42.903, Spec=0.1342, u_r=0.6215) | rel_L2_drift=0.0380
+
+==================== Training ckpt_unc (6 epochs, seed=1303) ====================
+  [ckpt_unc   ep  1/6] loss=-1.2469 | bal(PSNR=38.094, Spec=0.1690, u_r=0.6410) | all(PSNR=43.189, Spec=0.1736, u_r=0.6272) | 157.8s *BEST*
+  [ckpt_unc   ep  2/6] loss=-1.2463 | bal(PSNR=37.995, Spec=0.1712, u_r=0.6462) | all(PSNR=43.167, Spec=0.1737, u_r=0.6296) | 125.1s *BEST*
+  [ckpt_unc   ep  3/6] loss=-1.2446 | bal(PSNR=38.025, Spec=0.1688, u_r=0.6436) | all(PSNR=43.176, Spec=0.1730, u_r=0.6291) | 106.9s
+  [ckpt_unc   ep  4/6] loss=-1.2455 | bal(PSNR=38.034, Spec=0.1688, u_r=0.6449) | all(PSNR=43.180, Spec=0.1733, u_r=0.6316) | 111.0s
+  [ckpt_unc   ep  5/6] loss=-1.2507 | bal(PSNR=38.045, Spec=0.1675, u_r=0.6437) | all(PSNR=43.174, Spec=0.1720, u_r=0.6306) | 113.5s
+  [ckpt_unc   ep  6/6] loss=-1.2510 | bal(PSNR=38.016, Spec=0.1685, u_r=0.6445) | all(PSNR=43.173, Spec=0.1726, u_r=0.6314) | 107.9s
+  --> [ckpt_unc] BEST ep=2 (TTA Val) | bal(PSNR=38.020, Spec=0.1717, u_r=0.6468) | all(PSNR=43.164, Spec=0.1745, u_r=0.6267) | rel_L2_drift=0.0123
+
+==================== Training ckpt_heavy (6 epochs, seed=1404) ====================
+  [ckpt_heavy ep  1/6] loss=-0.6738 | bal(PSNR=38.081, Spec=0.1460, u_r=0.6263) | all(PSNR=43.130, Spec=0.1596, u_r=0.6243) | 86.6s *BEST*
+  [ckpt_heavy ep  2/6] loss=-0.6741 | bal(PSNR=38.068, Spec=0.1411, u_r=0.6258) | all(PSNR=43.123, Spec=0.1567, u_r=0.6255) | 85.6s
+  [ckpt_heavy ep  3/6] loss=-0.6741 | bal(PSNR=38.103, Spec=0.1365, u_r=0.6281) | all(PSNR=43.111, Spec=0.1549, u_r=0.6283) | 83.8s *BEST*
+  [ckpt_heavy ep  4/6] loss=-0.6770 | bal(PSNR=38.129, Spec=0.1353, u_r=0.6265) | all(PSNR=43.122, Spec=0.1543, u_r=0.6275) | 84.7s *BEST*
+  [ckpt_heavy ep  5/6] loss=-0.6777 | bal(PSNR=38.120, Spec=0.1347, u_r=0.6267) | all(PSNR=43.114, Spec=0.1539, u_r=0.6277) | 80.3s
+  [ckpt_heavy ep  6/6] loss=-0.6767 | bal(PSNR=38.134, Spec=0.1341, u_r=0.6271) | all(PSNR=43.119, Spec=0.1538, u_r=0.6284) | 86.2s *BEST*
+  --> [ckpt_heavy] BEST ep=6 (TTA Val) | bal(PSNR=38.165, Spec=0.1350, u_r=0.6281) | all(PSNR=43.128, Spec=0.1551, u_r=0.6264) | rel_L2_drift=0.0479
+
+[wsm_train] Saved specialist log -> spikes/1.2-epfl-inpainting/logs/wsm_specialists_log.json (2389.4s total)

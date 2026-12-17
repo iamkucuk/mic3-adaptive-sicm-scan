@@ -1,0 +1,116 @@
+=== Calibrating theta_0 (fixed-point CUTE-MRI) ===
+[calibrate_masked] Loaded 84 Val images across 4 sequences (['seq_2020_06_05', 'seq_2020_06_16_17', 'seq_2022-02-18', 'seq_2022-04-19']); 0 test images | device=mps | official_scar=True
+[calibrate_masked] Extracted 420 real-mask Val records in 58.9s
+[calibrate_masked] Val-fitted fusion weights: {'pc_std': 0.6777, 'rts_std': 0.0893, 'dis_rts': 0.1763, 'dis_lin': 0.0208, 'dis_lin_smooth': 0.0006, 'grad_edt': 0.0349, 'obs_rough': 0.0003, 'pc_std_smooth': 0.0}
+  [undersampled_2x ] n=84 (n_eff=19.6) | lam_sw=1.5827 (unw=1.5497, marg=1.4458, ratio=1.09x) | val u_r: 0.4014 -> 0.4024
+  [undersampled_4x ] n=84 (n_eff=19.6) | lam_sw=1.3101 (unw=1.3109, marg=1.1839, ratio=1.11x) | val u_r: 0.6933 -> 0.7095
+  [random_rows_50  ] n=84 (n_eff=19.6) | lam_sw=1.4588 (unw=1.4186, marg=1.2521, ratio=1.17x) | val u_r: 0.5751 -> 0.5794
+  [random_rows_75  ] n=84 (n_eff=19.6) | lam_sw=1.4703 (unw=1.4035, marg=1.2305, ratio=1.19x) | val u_r: 0.5427 -> 0.5452
+  [line_gaps       ] n=84 (n_eff=19.6) | lam_sw=1.6902 (unw=1.4476, marg=1.2288, ratio=1.38x) | val u_r: 0.6313 -> 0.6357
+[calibrate_masked] Fixed-point calibrating CUTE-MRI precision stopping on 2 Val time-lapse sequences...
+  [cute_fp] lam=1.4703 -> q_hat=1.1769 | val_cov90>=0.90: 30/30 (100.0%) | skip=59.5% | ok=True
+  [cute_fp] lam=1.1769 -> q_hat=1.1985 | val_cov90>=0.90: 25/30 (83.3%) | skip=65.8% | ok=False
+  [cute_fp] lam=1.2035 -> q_hat=1.1985 | val_cov90>=0.90: 29/30 (96.7%) | skip=64.8% | ok=True
+  [cute_fp] lam=1.1902 -> q_hat=1.1985 | val_cov90>=0.90: 27/30 (90.0%) | skip=65.0% | ok=False
+  [cute_fp] lam=1.1969 -> q_hat=1.1985 | val_cov90>=0.90: 27/30 (90.0%) | skip=64.8% | ok=False
+  [cute_fp] lam=1.2002 -> q_hat=1.1985 | val_cov90>=0.90: 29/30 (96.7%) | skip=64.8% | ok=True
+  [cute_fp] lam=1.1986 -> q_hat=1.1985 | val_cov90>=0.90: 28/30 (93.3%) | skip=64.8% | ok=True
+[calibrate_masked] CUTE-MRI Val fixed-point cal: n_frames=30 (n_seqs=2), tau=0.00268, lam_cute=1.1986 (q_hat=1.1985), val_cov90>=0.90=28/30 (93.3%), val_skip=64.8%
+[calibrate_masked] Saved calibration artifact -> tmp/wsm_cals/conformal_theta_0.json in 162.7s
+=== Calibrating uniform_soup (fixed-point CUTE-MRI) ===
+[calibrate_masked] Loaded 84 Val images across 4 sequences (['seq_2020_06_05', 'seq_2020_06_16_17', 'seq_2022-02-18', 'seq_2022-04-19']); 0 test images | device=mps | official_scar=True
+[calibrate_masked] Extracted 420 real-mask Val records in 54.4s
+[calibrate_masked] Val-fitted fusion weights: {'pc_std': 0.7665, 'rts_std': 0.1025, 'dis_rts': 0.025, 'dis_lin': 0.1019, 'dis_lin_smooth': 0.0, 'grad_edt': 0.0039, 'obs_rough': 0.0, 'pc_std_smooth': 0.0}
+  [undersampled_2x ] n=84 (n_eff=19.6) | lam_sw=1.5449 (unw=1.4846, marg=1.3579, ratio=1.14x) | val u_r: 0.4030 -> 0.4046
+  [undersampled_4x ] n=84 (n_eff=19.6) | lam_sw=1.2843 (unw=1.2402, marg=1.1301, ratio=1.14x) | val u_r: 0.6930 -> 0.7018
+  [random_rows_50  ] n=84 (n_eff=19.6) | lam_sw=1.4115 (unw=1.3338, marg=1.1927, ratio=1.18x) | val u_r: 0.5747 -> 0.5769
+  [random_rows_75  ] n=84 (n_eff=19.6) | lam_sw=1.3584 (unw=1.3076, marg=1.1579, ratio=1.17x) | val u_r: 0.5448 -> 0.5458
+  [line_gaps       ] n=84 (n_eff=19.6) | lam_sw=1.6455 (unw=1.3826, marg=1.1729, ratio=1.40x) | val u_r: 0.6290 -> 0.6314
+[calibrate_masked] Fixed-point calibrating CUTE-MRI precision stopping on 2 Val time-lapse sequences...
+  [cute_fp] lam=1.4183 -> q_hat=1.1211 | val_cov90>=0.90: 30/30 (100.0%) | skip=60.3% | ok=True
+  [cute_fp] lam=1.1211 -> q_hat=1.1302 | val_cov90>=0.90: 25/30 (83.3%) | skip=66.0% | ok=False
+  [cute_fp] lam=1.1411 -> q_hat=1.1302 | val_cov90>=0.90: 29/30 (96.7%) | skip=65.8% | ok=True
+  [cute_fp] lam=1.1311 -> q_hat=1.1302 | val_cov90>=0.90: 28/30 (93.3%) | skip=65.8% | ok=True
+  [cute_fp] lam=1.1261 -> q_hat=1.1302 | val_cov90>=0.90: 27/30 (90.0%) | skip=65.8% | ok=False
+  [cute_fp] lam=1.1286 -> q_hat=1.1302 | val_cov90>=0.90: 27/30 (90.0%) | skip=65.8% | ok=False
+  [cute_fp] lam=1.1299 -> q_hat=1.1302 | val_cov90>=0.90: 27/30 (90.0%) | skip=65.8% | ok=False
+[calibrate_masked] CUTE-MRI Val fixed-point cal: n_frames=30 (n_seqs=2), tau=0.00280, lam_cute=1.1311 (q_hat=1.1302), val_cov90>=0.90=28/30 (93.3%), val_skip=65.8%
+[calibrate_masked] Saved calibration artifact -> tmp/wsm_cals/conformal_uniform_soup.json in 154.8s
+=== Calibrating dare_ties (fixed-point CUTE-MRI) ===
+[calibrate_masked] Loaded 84 Val images across 4 sequences (['seq_2020_06_05', 'seq_2020_06_16_17', 'seq_2022-02-18', 'seq_2022-04-19']); 0 test images | device=mps | official_scar=True
+[calibrate_masked] Extracted 420 real-mask Val records in 73.9s
+[calibrate_masked] Val-fitted fusion weights: {'pc_std': 0.7357, 'rts_std': 0.1091, 'dis_rts': 0.0887, 'dis_lin': 0.0663, 'dis_lin_smooth': 0.0, 'grad_edt': 0.0, 'obs_rough': 0.0, 'pc_std_smooth': 0.0}
+  [undersampled_2x ] n=84 (n_eff=19.6) | lam_sw=1.5346 (unw=1.5054, marg=1.3847, ratio=1.11x) | val u_r: 0.4022 -> 0.4036
+  [undersampled_4x ] n=84 (n_eff=19.6) | lam_sw=1.2730 (unw=1.2676, marg=1.1595, ratio=1.10x) | val u_r: 0.6942 -> 0.7055
+  [random_rows_50  ] n=84 (n_eff=19.6) | lam_sw=1.4075 (unw=1.3470, marg=1.2034, ratio=1.17x) | val u_r: 0.5758 -> 0.5786
+  [random_rows_75  ] n=84 (n_eff=19.6) | lam_sw=1.3545 (unw=1.3285, marg=1.1792, ratio=1.15x) | val u_r: 0.5445 -> 0.5458
+  [line_gaps       ] n=84 (n_eff=19.6) | lam_sw=1.6290 (unw=1.4006, marg=1.1793, ratio=1.38x) | val u_r: 0.6308 -> 0.6333
+[calibrate_masked] Fixed-point calibrating CUTE-MRI precision stopping on 2 Val time-lapse sequences...
+  [cute_fp] lam=1.4075 -> q_hat=1.1411 | val_cov90>=0.90: 30/30 (100.0%) | skip=59.5% | ok=True
+  [cute_fp] lam=1.1411 -> q_hat=1.1595 | val_cov90>=0.90: 25/30 (83.3%) | skip=65.2% | ok=False
+  [cute_fp] lam=1.1645 -> q_hat=1.1595 | val_cov90>=0.90: 28/30 (93.3%) | skip=64.5% | ok=True
+  [cute_fp] lam=1.1528 -> q_hat=1.1595 | val_cov90>=0.90: 26/30 (86.7%) | skip=64.7% | ok=False
+  [cute_fp] lam=1.1586 -> q_hat=1.1595 | val_cov90>=0.90: 27/30 (90.0%) | skip=64.7% | ok=False
+  [cute_fp] lam=1.1615 -> q_hat=1.1595 | val_cov90>=0.90: 28/30 (93.3%) | skip=64.7% | ok=True
+  [cute_fp] lam=1.1601 -> q_hat=1.1595 | val_cov90>=0.90: 28/30 (93.3%) | skip=64.7% | ok=True
+[calibrate_masked] CUTE-MRI Val fixed-point cal: n_frames=30 (n_seqs=2), tau=0.00271, lam_cute=1.1601 (q_hat=1.1595), val_cov90>=0.90=28/30 (93.3%), val_skip=64.7%
+[calibrate_masked] Saved calibration artifact -> tmp/wsm_cals/conformal_dare_ties.json in 168.4s
+=== Calibrating cma_es_layerwise (fixed-point CUTE-MRI) ===
+[calibrate_masked] Loaded 84 Val images across 4 sequences (['seq_2020_06_05', 'seq_2020_06_16_17', 'seq_2022-02-18', 'seq_2022-04-19']); 0 test images | device=mps | official_scar=True
+[calibrate_masked] Extracted 420 real-mask Val records in 48.3s
+[calibrate_masked] Val-fitted fusion weights: {'pc_std': 0.8525, 'rts_std': 0.0258, 'dis_rts': 0.0, 'dis_lin': 0.1212, 'dis_lin_smooth': 0.0, 'grad_edt': 0.0, 'obs_rough': 0.0003, 'pc_std_smooth': 0.0}
+  [undersampled_2x ] n=84 (n_eff=19.6) | lam_sw=1.4746 (unw=1.5190, marg=1.3727, ratio=1.07x) | val u_r: 0.4112 -> 0.4119
+  [undersampled_4x ] n=84 (n_eff=19.6) | lam_sw=1.2460 (unw=1.2584, marg=1.1583, ratio=1.08x) | val u_r: 0.7143 -> 0.7201
+  [random_rows_50  ] n=84 (n_eff=19.6) | lam_sw=1.3830 (unw=1.4099, marg=1.2289, ratio=1.13x) | val u_r: 0.5890 -> 0.5915
+  [random_rows_75  ] n=84 (n_eff=19.6) | lam_sw=1.3938 (unw=1.4026, marg=1.2622, ratio=1.10x) | val u_r: 0.5545 -> 0.5561
+  [line_gaps       ] n=84 (n_eff=19.6) | lam_sw=1.6256 (unw=1.4527, marg=1.2480, ratio=1.30x) | val u_r: 0.6377 -> 0.6404
+[calibrate_masked] Fixed-point calibrating CUTE-MRI precision stopping on 2 Val time-lapse sequences...
+  [cute_fp] lam=1.4330 -> q_hat=1.2556 | val_cov90>=0.90: 30/30 (100.0%) | skip=62.8% | ok=True
+  [cute_fp] lam=1.2556 -> q_hat=1.2700 | val_cov90>=0.90: 27/30 (90.0%) | skip=66.7% | ok=False
+  [cute_fp] lam=1.2756 -> q_hat=1.2700 | val_cov90>=0.90: 28/30 (93.3%) | skip=66.0% | ok=True
+  [cute_fp] lam=1.2656 -> q_hat=1.2700 | val_cov90>=0.90: 27/30 (90.0%) | skip=66.0% | ok=False
+  [cute_fp] lam=1.2706 -> q_hat=1.2700 | val_cov90>=0.90: 28/30 (93.3%) | skip=66.0% | ok=True
+  [cute_fp] lam=1.2681 -> q_hat=1.2700 | val_cov90>=0.90: 27/30 (90.0%) | skip=66.0% | ok=False
+  [cute_fp] lam=1.2693 -> q_hat=1.2700 | val_cov90>=0.90: 27/30 (90.0%) | skip=66.0% | ok=False
+[calibrate_masked] CUTE-MRI Val fixed-point cal: n_frames=30 (n_seqs=2), tau=0.00270, lam_cute=1.2706 (q_hat=1.2700), val_cov90>=0.90=28/30 (93.3%), val_skip=66.0%
+[calibrate_masked] Saved calibration artifact -> tmp/wsm_cals/conformal_cma_es_layerwise.json in 101.0s
+=== Calibrating ckpt_psnr (static only) ===
+[calibrate_masked] Loaded 84 Val images across 4 sequences (['seq_2020_06_05', 'seq_2020_06_16_17', 'seq_2022-02-18', 'seq_2022-04-19']); 0 test images | device=mps | official_scar=True
+[calibrate_masked] Extracted 420 real-mask Val records in 62.0s
+[calibrate_masked] Val-fitted fusion weights: {'pc_std': 0.7908, 'rts_std': 0.0491, 'dis_rts': 0.0004, 'dis_lin': 0.1168, 'dis_lin_smooth': 0.0, 'grad_edt': 0.0428, 'obs_rough': 0.0, 'pc_std_smooth': 0.0}
+  [undersampled_2x ] n=84 (n_eff=19.6) | lam_sw=1.4810 (unw=1.4863, marg=1.3824, ratio=1.07x) | val u_r: 0.4075 -> 0.4089
+  [undersampled_4x ] n=84 (n_eff=19.6) | lam_sw=1.2560 (unw=1.2796, marg=1.1591, ratio=1.08x) | val u_r: 0.7087 -> 0.7174
+  [random_rows_50  ] n=84 (n_eff=19.6) | lam_sw=1.3925 (unw=1.3875, marg=1.2370, ratio=1.13x) | val u_r: 0.5812 -> 0.5840
+  [random_rows_75  ] n=84 (n_eff=19.6) | lam_sw=1.3815 (unw=1.3654, marg=1.2180, ratio=1.13x) | val u_r: 0.5456 -> 0.5472
+  [line_gaps       ] n=84 (n_eff=19.6) | lam_sw=1.6328 (unw=1.3949, marg=1.2082, ratio=1.35x) | val u_r: 0.6379 -> 0.6418
+[calibrate_masked] Saved calibration artifact -> tmp/wsm_cals/conformal_ckpt_psnr.json in 75.9s
+=== Calibrating ckpt_spec (static only) ===
+[calibrate_masked] Loaded 84 Val images across 4 sequences (['seq_2020_06_05', 'seq_2020_06_16_17', 'seq_2022-02-18', 'seq_2022-04-19']); 0 test images | device=mps | official_scar=True
+[calibrate_masked] Extracted 420 real-mask Val records in 44.4s
+[calibrate_masked] Val-fitted fusion weights: {'pc_std': 0.6139, 'rts_std': 0.1997, 'dis_rts': 0.0337, 'dis_lin': 0.152, 'dis_lin_smooth': 0.0006, 'grad_edt': 0.0, 'obs_rough': 0.0, 'pc_std_smooth': 0.0}
+  [undersampled_2x ] n=84 (n_eff=19.6) | lam_sw=1.6072 (unw=1.4802, marg=1.3616, ratio=1.18x) | val u_r: 0.4061 -> 0.4107
+  [undersampled_4x ] n=84 (n_eff=19.6) | lam_sw=1.3723 (unw=1.2004, marg=1.1018, ratio=1.25x) | val u_r: 0.6877 -> 0.7019
+  [random_rows_50  ] n=84 (n_eff=19.6) | lam_sw=1.4070 (unw=1.2549, marg=1.2071, ratio=1.17x) | val u_r: 0.5717 -> 0.5758
+  [random_rows_75  ] n=84 (n_eff=19.6) | lam_sw=1.3614 (unw=1.2725, marg=1.1106, ratio=1.23x) | val u_r: 0.5543 -> 0.5573
+  [line_gaps       ] n=84 (n_eff=19.6) | lam_sw=1.5942 (unw=1.3113, marg=1.1138, ratio=1.43x) | val u_r: 0.6197 -> 0.6244
+[calibrate_masked] Saved calibration artifact -> tmp/wsm_cals/conformal_ckpt_spec.json in 56.2s
+=== Calibrating ckpt_unc (static only) ===
+[calibrate_masked] Loaded 84 Val images across 4 sequences (['seq_2020_06_05', 'seq_2020_06_16_17', 'seq_2022-02-18', 'seq_2022-04-19']); 0 test images | device=mps | official_scar=True
+[calibrate_masked] Extracted 420 real-mask Val records in 44.0s
+[calibrate_masked] Val-fitted fusion weights: {'pc_std': 0.7534, 'rts_std': 0.045, 'dis_rts': 0.1784, 'dis_lin': 0.0007, 'dis_lin_smooth': 0.0, 'grad_edt': 0.0224, 'obs_rough': 0.0, 'pc_std_smooth': 0.0}
+  [undersampled_2x ] n=84 (n_eff=19.6) | lam_sw=1.6968 (unw=1.6311, marg=1.5109, ratio=1.12x) | val u_r: 0.4044 -> 0.4044
+  [undersampled_4x ] n=84 (n_eff=19.6) | lam_sw=1.4231 (unw=1.3731, marg=1.2551, ratio=1.13x) | val u_r: 0.6935 -> 0.7098
+  [random_rows_50  ] n=84 (n_eff=19.6) | lam_sw=1.5951 (unw=1.5388, marg=1.3528, ratio=1.18x) | val u_r: 0.5765 -> 0.5799
+  [random_rows_75  ] n=84 (n_eff=19.6) | lam_sw=1.6325 (unw=1.5250, marg=1.3451, ratio=1.21x) | val u_r: 0.5435 -> 0.5450
+  [line_gaps       ] n=84 (n_eff=19.6) | lam_sw=1.8879 (unw=1.5703, marg=1.3348, ratio=1.41x) | val u_r: 0.6345 -> 0.6375
+[calibrate_masked] Saved calibration artifact -> tmp/wsm_cals/conformal_ckpt_unc.json in 54.8s
+=== Calibrating ckpt_heavy (static only) ===
+[calibrate_masked] Loaded 84 Val images across 4 sequences (['seq_2020_06_05', 'seq_2020_06_16_17', 'seq_2022-02-18', 'seq_2022-04-19']); 0 test images | device=mps | official_scar=True
+[calibrate_masked] Extracted 420 real-mask Val records in 31.3s
+[calibrate_masked] Val-fitted fusion weights: {'pc_std': 0.7783, 'rts_std': 0.132, 'dis_rts': 0.0895, 'dis_lin': 0.0, 'dis_lin_smooth': 0.0, 'grad_edt': 0.0, 'obs_rough': 0.0, 'pc_std_smooth': 0.0}
+  [undersampled_2x ] n=84 (n_eff=19.6) | lam_sw=1.5404 (unw=1.4261, marg=1.2845, ratio=1.20x) | val u_r: 0.4063 -> 0.4085
+  [undersampled_4x ] n=84 (n_eff=19.6) | lam_sw=1.2813 (unw=1.1832, marg=1.0878, ratio=1.18x) | val u_r: 0.6957 -> 0.6995
+  [random_rows_50  ] n=84 (n_eff=19.6) | lam_sw=1.3974 (unw=1.2699, marg=1.1311, ratio=1.24x) | val u_r: 0.5782 -> 0.5797
+  [random_rows_75  ] n=84 (n_eff=19.6) | lam_sw=1.3599 (unw=1.2511, marg=1.1117, ratio=1.22x) | val u_r: 0.5483 -> 0.5490
+  [line_gaps       ] n=84 (n_eff=19.6) | lam_sw=1.5990 (unw=1.3126, marg=1.1109, ratio=1.44x) | val u_r: 0.6296 -> 0.6324
+[calibrate_masked] Saved calibration artifact -> tmp/wsm_cals/conformal_ckpt_heavy.json in 46.6s

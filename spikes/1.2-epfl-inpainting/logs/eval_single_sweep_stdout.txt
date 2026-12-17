@@ -1,0 +1,76 @@
+
+====================================================================================
+  HELD-OUT SINGLE-SWEEP + AUDIT LINES + PUGLISI EVALUATION — SKIP 50% (45 frames)
+====================================================================================
+
+  Strategy                  | Revisits | Full PSNR | Full SSIM |    Full MSE
+  --------------------------------------------------------------------------
+  fixed_uniform             |        0 |     42.30 |    0.9890 |    312522.2
+  staggered_uniform         |        0 |     42.44 |    0.9892 |    289888.2
+  random_rows               |        0 |     40.85 |    0.9842 |    449974.0
+  puglisi_static            |        0 |     42.05 |    0.9876 |    426757.9
+  prev_frame_adaptive       |        0 |     44.12 |    0.9903 |    274417.3
+  single_sweep_inframe      |        0 |     42.32 |    0.9882 |    305388.6
+  single_sweep_hybrid       |        0 |     44.59 |    0.9904 |    225593.6
+  single_sweep_audit_best   |        0 |     44.14 |    0.9898 |    226706.1
+  single_sweep_audit_cert   |        0 |     43.61 |    0.9886 |    255478.0
+
+  Paired Single-Sweep Hybrid (0 revisits) vs Baselines (45 held-out frames):
+    vs fixed_uniform       : dPSNR=+2.30 dB | frame CI [+1.71, +2.86] | 3-seq range [+1.56, +3.16] | wins=41/45 | MSE red=+27.8%
+    vs staggered_uniform   : dPSNR=+2.16 dB | frame CI [+1.52, +2.76] | 3-seq range [+0.65, +3.30] | wins=39/45 | MSE red=+22.2%
+    vs random_rows         : dPSNR=+3.74 dB | frame CI [+3.06, +4.41] | 3-seq range [+2.94, +4.16] | wins=44/45 | MSE red=+49.9%
+    vs puglisi_static      : dPSNR=+2.55 dB | frame CI [+1.94, +3.25] | 3-seq range [+2.49, +2.59] | wins=42/45 | MSE red=+47.1%
+    vs prev_frame_adaptive : dPSNR=+0.48 dB | frame CI [+0.15, +0.80] | 3-seq range [+0.35, +0.65] | wins=33/45 | MSE red=+17.8%
+
+  Paired Single-Sweep + 10 Audit Lines (best, 0 revisits, exact budget) vs Baselines:
+    vs fixed_uniform       : dPSNR=+1.84 dB | frame CI [+1.35, +2.26] | 3-seq range [+1.56, +2.38] | wins=42/45 | MSE red=+27.5%
+    vs staggered_uniform   : dPSNR=+1.70 dB | frame CI [+1.16, +2.21] | 3-seq range [+0.65, +2.52] | wins=39/45 | MSE red=+21.8%
+    vs random_rows         : dPSNR=+3.28 dB | frame CI [+2.71, +3.85] | 3-seq range [+2.94, +3.54] | wins=43/45 | MSE red=+49.6%
+    vs puglisi_static      : dPSNR=+2.09 dB | frame CI [+1.53, +2.74] | 3-seq range [+1.71, +2.59] | wins=42/45 | MSE red=+46.9%
+    vs prev_frame_adaptive : dPSNR=+0.02 dB | frame CI [-0.42, +0.47] | 3-seq range [-0.43, +0.65] | wins=20/45 | MSE red=+17.4%
+
+  Self-Certifying Audit Lines (n_audit=10, 0 Val cal used, revisits=0): certified=45/45 | self-cert emp pix_cov=0.957 vs true unmeas pix_cov=0.951 (>=.90: 45/45) | true unmeas line_cov=0.887 | offline Val-cal pix_cov=0.959 (>=.90: 45/45) | width_ratio=0.98x
+
+  Per-Sequence Breakdown (15 causal frames each):
+    seq_2020_06_04  : fix=44.96 | pug=45.63 | prev=47.77 | inf=45.43 | hyb=48.12 | audBest=47.34 | audCert=46.81 | empCov=0.961/truePix=0.954(15/15)/trueLine=0.881/valCal=0.966(15/15)
+    seq_gwy_0xx_2   : fix=38.84 | pug=37.82 | prev=39.76 | inf=39.29 | hyb=40.41 | audBest=40.41 | audCert=39.86 | empCov=0.945/truePix=0.943(15/15)/trueLine=0.893/valCal=0.932(15/15)
+    seq_gwy_xx_256  : fix=43.10 | pug=42.69 | prev=44.82 | inf=42.26 | hyb=45.25 | audBest=44.66 | audCert=44.17 | empCov=0.965/truePix=0.956(15/15)/trueLine=0.888/valCal=0.977(15/15)
+
+====================================================================================
+  HELD-OUT SINGLE-SWEEP + AUDIT LINES + PUGLISI EVALUATION — SKIP 75% (45 frames)
+====================================================================================
+
+  Strategy                  | Revisits | Full PSNR | Full SSIM |    Full MSE
+  --------------------------------------------------------------------------
+  fixed_uniform             |        0 |     38.67 |    0.9749 |    756349.1
+  staggered_uniform         |        0 |     38.82 |    0.9747 |    693378.1
+  random_rows               |        0 |     36.31 |    0.9631 |   1366255.7
+  puglisi_static            |        0 |     38.73 |    0.9725 |    816066.2
+  prev_frame_adaptive       |        0 |     39.50 |    0.9764 |    736748.2
+  single_sweep_inframe      |        0 |     38.60 |    0.9738 |    756294.5
+  single_sweep_hybrid       |        0 |     39.68 |    0.9760 |    628733.1
+  single_sweep_audit_best   |        0 |     39.07 |    0.9737 |    710322.1
+  single_sweep_audit_cert   |        0 |     38.64 |    0.9705 |    789061.1
+
+  Paired Single-Sweep Hybrid (0 revisits) vs Baselines (45 held-out frames):
+    vs fixed_uniform       : dPSNR=+1.01 dB | frame CI [+0.67, +1.38] | 3-seq range [+0.56, +1.32] | wins=39/45 | MSE red=+16.9%
+    vs staggered_uniform   : dPSNR=+0.86 dB | frame CI [+0.45, +1.25] | 3-seq range [+0.44, +1.43] | wins=40/45 | MSE red=+9.3%
+    vs random_rows         : dPSNR=+3.37 dB | frame CI [+2.87, +3.90] | 3-seq range [+3.27, +3.57] | wins=44/45 | MSE red=+54.0%
+    vs puglisi_static      : dPSNR=+0.96 dB | frame CI [+0.57, +1.33] | 3-seq range [+0.37, +1.56] | wins=38/45 | MSE red=+23.0%
+    vs prev_frame_adaptive : dPSNR=+0.18 dB | frame CI [-0.13, +0.55] | 3-seq range [-0.10, +0.34] | wins=22/45 | MSE red=+14.7%
+
+  Paired Single-Sweep + 10 Audit Lines (best, 0 revisits, exact budget) vs Baselines:
+    vs fixed_uniform       : dPSNR=+0.40 dB | frame CI [+0.06, +0.77] | 3-seq range [-0.22, +0.97] | wins=28/45 | MSE red=+6.1%
+    vs staggered_uniform   : dPSNR=+0.25 dB | frame CI [-0.14, +0.63] | 3-seq range [-0.34, +0.72] | wins=26/45 | MSE red=-2.4%
+    vs random_rows         : dPSNR=+2.76 dB | frame CI [+2.31, +3.26] | 3-seq range [+2.50, +2.92] | wins=44/45 | MSE red=+48.0%
+    vs puglisi_static      : dPSNR=+0.34 dB | frame CI [+0.03, +0.68] | 3-seq range [+0.02, +0.78] | wins=31/45 | MSE red=+13.0%
+    vs prev_frame_adaptive : dPSNR=-0.44 dB | frame CI [-0.79, -0.01] | 3-seq range [-0.81, -0.06] | wins= 8/45 | MSE red=+3.6%
+
+  Self-Certifying Audit Lines (n_audit=10, 0 Val cal used, revisits=0): certified=45/45 | self-cert emp pix_cov=0.962 vs true unmeas pix_cov=0.961 (>=.90: 45/45) | true unmeas line_cov=0.933 | offline Val-cal pix_cov=0.968 (>=.90: 45/45) | width_ratio=0.94x
+
+  Per-Sequence Breakdown (15 causal frames each):
+    seq_2020_06_04  : fix=42.01 | pug=42.24 | prev=43.27 | inf=42.05 | hyb=43.17 | audBest=42.46 | audCert=42.11 | empCov=0.969/truePix=0.963(15/15)/trueLine=0.936/valCal=0.978(15/15)
+    seq_gwy_0xx_2   : fix=35.46 | pug=34.46 | prev=35.68 | inf=35.59 | hyb=36.02 | audBest=35.24 | audCert=34.73 | empCov=0.953/truePix=0.957(15/15)/trueLine=0.936/valCal=0.940(15/15)
+    seq_gwy_xx_256  : fix=38.54 | pug=39.48 | prev=39.56 | inf=38.17 | hyb=39.85 | audBest=39.50 | audCert=39.08 | empCov=0.964/truePix=0.963(15/15)/trueLine=0.926/valCal=0.986(15/15)
+
+[eval_single_sweep_heldout] Finished frozen 45-frame evaluation in 144.31s.

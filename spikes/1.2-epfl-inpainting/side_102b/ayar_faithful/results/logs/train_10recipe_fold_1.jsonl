@@ -1,0 +1,18 @@
+{"mode": "10recipe", "fold": 1, "n_fit_imgs": 287, "n_val_imgs": 0, "n_test_imgs": 303, "val_sequences": [], "fit_sequences": ["seq_2020_06_04", "seq_2020_06_05", "seq_2020_06_16_17", "seq_2022-01-25", "seq_2022-02-18", "seq_2022-03-11", "seq_2022-04-12", "seq_2022-04-13", "seq_2022-04-19", "seq_2022-04-20", "seq_2022-04-22", "seq_2022-04-25", "seq_2022-04-26", "seq_gwy_0xx_1", "seq_gwy_0xx_2"], "test_sequences": ["seq_2020_06_09_11", "seq_2022-04-14", "seq_gwy_xx_256"], "n_samples": 2870, "steps_per_epoch": 180, "n_params": 3872769, "init_hash": "f90feaf78d160474c070e0f2f53273dbf1e8181cb27fda52ec0289ff28a15aba", "lr": 0.0005, "batch": 16, "budget_s": 300.0, "test_images_seen": 0, "val_linear_PSNR": null}
+{"timing_steps": 30, "timing_s": 3.54, "ms_per_step": 118.1, "planned_steps_30_epochs": 5400}
+{"step": 180, "epoch": 1.0, "elapsed_s": 20.2, "train_loss": 0.06697527846942346}
+{"step": 360, "epoch": 2.0, "elapsed_s": 40.1, "train_loss": 0.04544954291648335}
+{"step": 540, "epoch": 3.0, "elapsed_s": 60.0, "train_loss": 0.04048845815575785}
+{"step": 720, "epoch": 4.0, "elapsed_s": 80.0, "train_loss": 0.0352676830564936}
+{"step": 900, "epoch": 5.0, "elapsed_s": 100.0, "train_loss": 0.03556395796024137}
+{"step": 1080, "epoch": 6.0, "elapsed_s": 120.0, "train_loss": 0.032546559271092214}
+{"step": 1260, "epoch": 7.0, "elapsed_s": 140.0, "train_loss": 0.031541152536455126}
+{"step": 1440, "epoch": 8.0, "elapsed_s": 160.1, "train_loss": 0.03214789662613637}
+{"step": 1620, "epoch": 9.0, "elapsed_s": 180.2, "train_loss": 0.0321651821076456}
+{"step": 1800, "epoch": 10.0, "elapsed_s": 200.2, "train_loss": 0.031189053572921288}
+{"step": 1980, "epoch": 11.0, "elapsed_s": 220.0, "train_loss": 0.02787844043535491}
+{"step": 2160, "epoch": 12.0, "elapsed_s": 240.1, "train_loss": 0.029418460941976973}
+{"step": 2340, "epoch": 13.0, "elapsed_s": 260.2, "train_loss": 0.02912098343173663}
+{"step": 2520, "epoch": 14.0, "elapsed_s": 280.2, "train_loss": 0.028869835706427694}
+{"step": 2697, "epoch": 14.983, "elapsed_s": 300.0, "train_loss": 0.02969736184419717}
+{"saved": "weights/ayar_faithful_10recipe_fold_1.pt", "final": {"steps_completed": 2697, "epochs_completed": 14.983, "elapsed_s": 300.03}}

@@ -1,0 +1,55 @@
+====================================================================================
+  CHALLENGE 1.2 (EPFL FILL THE GAPS) — ZERO-DEPENDENCY JUDGE REPLAY (PLAIN CPU)
+====================================================================================
+Split verified (0 sequence overlap): train=380 (7 seqs), val=84 (4 seqs), test=126 (7 seqs), total=590 images (Zenodo 24306933, CC-BY-SA-4.0).
+Loaded weights: pconv_unet_unc_best.pt (13.66 MB fp16, 6,805,898 params, version=v2_spectral_balanced, trained on Apple Silicon MPS, pack_sha256=915e2951cda7, test_images_seen=0, conformal=True, tta=True).
+
+[1/3] Running LIVE CPU inference on 160 held-out test cases (32 test imgs x 5 masks)...
+  done all 4 live methods (160 cases x 4 = 640 reconstructions) in 45.02s (10 CPU workers x 1 thread, dynamic chunks) | Bragg router SICM false-routes: 0/160 (max=3.37 < 8.0)
+  Live vs committed CSV assertions PASSED (4 methods x 6 metrics max|diff|=4.16e-06 <= 1e-3, cov90>=0.90 counts identical)
+
+--- HEADLINE HELD-OUT TEST TABLE (160 Cases = 32 Unseen Test Images x 5 Mask Families) ---
+Method            |   PSNR |  FullP |   SSIM | SpecErr |  Unc r | cov90 mean [min/p10/med/max] (>=.90)
+------------------------------------------------------------------------------------------------------
+linear            |  34.72 |  38.02 | 0.9723 |  0.1962 | 0.0591 | 0.999 [0.992/0.997/0.999/1.000] (160/160)
+biharmonic        |  34.98 |  38.28 | 0.9733 |  0.2357 | 0.0593 | 0.999 [0.991/0.997/0.999/1.000] (160/160)
+biharmonic_cal    |  34.98 |  38.28 | 0.9733 |  0.2357 | 0.6334 | 0.894 [0.799/0.865/0.896/0.968] ( 67/160)
+kalman_rts        |  35.02 |  38.32 | 0.9738 |  0.2015 | 0.5908 | 0.953 [0.823/0.910/0.964/0.997] (145/160)
+pconv_v1          |  36.05 |  39.36 | 0.9782 |  0.2125 | 0.6129 | 0.912 [0.668/0.843/0.928/0.986] (117/160)
+pconv_v2_marginal |  36.12 |  39.42 | 0.9786 |  0.1982 | 0.6248 | 0.914 [0.772/0.854/0.925/0.985] ( 98/160)
+pconv_v2_conf     |  36.12 |  39.42 | 0.9786 |  0.1982 | 0.6248 | 0.942 [0.836/0.891/0.951/0.992] (140/160)
+
+--- PAIRED BOOTSTRAP 95% CIs (5,000 resamples, n=160): PConv-UNet-Unc V2 vs Baselines ---
+  vs linear     : dPSNR=+1.40 dB | img-CI [+1.19, +1.59] | seq-CI [+1.22, +1.61] (wins 151/160) | dSpec=+0.0020
+  vs biharmonic : dPSNR=+1.14 dB | img-CI [+0.94, +1.33] | seq-CI [+0.93, +1.35] (wins 148/160) | dSpec=-0.0376
+  vs kalman_rts : dPSNR=+1.10 dB | img-CI [+0.91, +1.28] | seq-CI [+0.94, +1.31] (wins 149/160) | dSpec=-0.0033
+
+--- PER-PATTERN HELD-OUT PSNR & UNCERTAINTY r (32 Unseen Test Images per Pattern) ---
+Pattern          |    Lin |    Bih |    RTS | PConv2 | u_r(P2) | u_r(Bcal) | cov90>=.90
+undersampled_2x  |  35.52 |  35.69 |  35.65 |  36.08 |  0.5694 |    0.5519 | 32/32 (100.0%)
+undersampled_4x  |  34.55 |  34.73 |  34.84 |  36.83 |  0.6985 |    0.7220 | 23/32 (71.9%)
+random_rows_50   |  34.38 |  34.49 |  34.69 |  35.72 |  0.6112 |    0.6272 | 29/32 (90.6%)
+random_rows_75   |  31.69 |  32.45 |  32.24 |  33.37 |  0.5829 |    0.5872 | 24/32 (75.0%)
+line_gaps        |  37.47 |  37.51 |  37.66 |  38.59 |  0.6620 |    0.6785 | 32/32 (100.0%)
+
+[2/3] Verifying Held-Out Causal Adaptive Skipping & CUTE-MRI Precision Stopping (spot-checked live + full CSVs)...
+  Live causal replay verification (seq_2020_06_04 t=1..3, skip 50%): max |diff| vs CSV = 4.89e-05 dB (within 1e-2 dB tolerance)
+  Skip 50% (45 held-out predicted frames across 3 unseen test sequences):
+    Adaptive vs fixed_uniform    : dPSNR=+1.81 dB | frame-CI [+1.24, +2.37] | range across 3 seqs [+0.52, +2.87] (wins 38/45)
+    Adaptive vs staggered_uniform: dPSNR=+2.76 dB | frame-CI [+2.09, +3.41] | range across 3 seqs [+2.13, +3.84] (wins 41/45)
+    Adaptive vs random_rows      : dPSNR=+4.14 dB | frame-CI [+3.38, +4.89] | range across 3 seqs [+3.91, +4.29] (wins 43/45)
+  Skip 75% (45 held-out predicted frames across 3 unseen test sequences):
+    Adaptive vs fixed_uniform    : dPSNR=+0.86 dB | frame-CI [+0.43, +1.27] | range across 3 seqs [+0.15, +1.41] (wins 34/45)
+    Adaptive vs staggered_uniform: dPSNR=+1.65 dB | frame-CI [+1.14, +2.14] | range across 3 seqs [+0.90, +2.26] (wins 41/45)
+    Adaptive vs random_rows      : dPSNR=+3.52 dB | frame-CI [+2.96, +4.05] | range across 3 seqs [+2.76, +4.03] (wins 43/45)
+  CUTE-MRI Precision Stopping (live spot max|diff|=6.23e-06 dB within 1e-2 dB | mean skip=52.9% | cap70=7/45 | cov90=0.955, >=0.90: 44/45):
+    CUTE-MRI vs fixed_uniform    : dPSNR=+3.33 dB | frame-CI [+2.86, +3.82] | range across 3 seqs [+2.20, +4.40] (wins 45/45)
+    CUTE-MRI vs staggered_uniform: dPSNR=+4.53 dB | frame-CI [+3.79, +5.32] | range across 3 seqs [+3.08, +5.74] (wins 45/45)
+    CUTE-MRI vs random_rows      : dPSNR=+6.28 dB | frame-CI [+5.43, +7.15] | range across 3 seqs [+4.90, +7.06] (wins 45/45)
+
+[3/3] Live Synthetic Periodic Hexagonal STEM Sanity Check + Bragg Router:
+  random_rows_50 (Bragg=27.7, route=stem_bragg_pocs) Linear         : PSNR= 25.78 dB | SSIM=0.9667 | spec=0.0892 | u_r=+0.555 | cov90=1.000
+  random_rows_50 (Bragg=27.7, route=stem_bragg_pocs) Biharmonic     : PSNR= 34.84 dB | SSIM=0.9954 | spec=0.0472 | u_r=+0.471 | cov90=1.000
+  random_rows_50 (Bragg=27.7, route=stem_bragg_pocs) Routed (Bragg) : PSNR= 34.82 dB | SSIM=0.9954 | spec=0.0523 | u_r=+0.551 | cov90=0.933
+
+[REPLAY COMPLETE] All checks passed in 48.40s on CPU (enforced budget <= 600s). Exit 0.

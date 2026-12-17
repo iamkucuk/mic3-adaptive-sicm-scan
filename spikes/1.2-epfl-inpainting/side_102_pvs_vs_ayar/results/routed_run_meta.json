@@ -1,0 +1,74 @@
+{
+  "study": "side_102_pvs_vs_ayar_routed_followup",
+  "arm": "pvs_rows__ayar_paper_routed_bih",
+  "max_run_threshold": 3,
+  "threshold_source": "Ayar et al. 2025 SI Table S2; side_102b/ayar_faithful/train_ayar_faithful.py:70-92 paper_row_mask(max_run=3)",
+  "fallback": "biharmonic_2d (skimage.restoration.inpaint_biharmonic, physical [0, dtype_max] clip)",
+  "evidence_level": "development",
+  "blind_looks": 0,
+  "scar_sha256": "039e7e5ac118aa8a37987539084a7bed9f4aef6ba1fa830d7fec3ea0c0e9cf59",
+  "evaluate_sha256": "817eb4631c6b6164a1544a43c4affbf852c2cb39a4c2c53296a83178093c6f09",
+  "split_manifest_sha256": "84d127c3614a97dc750887bfd98a08d37b79acc0af7464a8c7eb20464e980fb3",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "gpu_peak_allocated_mb": 261.79,
+  "workers": 8,
+  "n_primary_rows": 782,
+  "n_stale_rows": 306,
+  "parity_primary": {
+    "n_mask_checked": 782,
+    "n_b50_identity_checked": 391,
+    "max_abs_b50_dPSNR": 0.0,
+    "max_abs_b50_dfull_PSNR": 0.0
+  },
+  "parity_stale": {
+    "n_mask_checked": 306,
+    "n_b50_identity_checked": 153,
+    "max_abs_b50_dPSNR": 0.0,
+    "max_abs_b50_dfull_PSNR": 0.0
+  },
+  "forced_failure": {
+    "routed_all_masked": "raised ValueError: Input mask hides 100% of pixels (all-masked input)",
+    "routed_nan_observed": "raised ValueError: Non-finite observed pixels detected (1 pixel(s))",
+    "routed_zero_variance": "raised ValueError: Zero-variance observed pixels detected (constant input)",
+    "routed_non_whole_row_mask": "raised ValueError: Domain-routed row filler requires a whole-row mask (partial-row missingness rejected)"
+  },
+  "checkpoints": {
+    "paper_fold_0": {
+      "file_sha256": "853cd1b4fe69ab550fe52b03f77f2099ec896fa92969638ec62365770ad071b8",
+      "state_dict_sha256": "2c992572f9f7518a55f105b847b925c39b2dcf5ae3175f3ac8f66c1306719b35",
+      "test_sequences": [
+        "seq_2020_06_04",
+        "seq_2020_06_05",
+        "seq_2022-01-25",
+        "seq_2022-02-18",
+        "seq_2022-03-11",
+        "seq_2022-04-12",
+        "seq_2022-04-13",
+        "seq_2022-04-19",
+        "seq_2022-04-22",
+        "seq_2022-04-25",
+        "seq_2022-04-26",
+        "seq_gwy_0xx_2"
+      ]
+    },
+    "paper_fold_1": {
+      "file_sha256": "191e16bfea3ed37adb2ddc69f0517123e563e8533c08d9f100fa58f5bc17e1d4",
+      "state_dict_sha256": "ba67fbf7062f9bee8182de5b402486e52195cece7efa37245f39e6a38d5bf1b5",
+      "test_sequences": [
+        "seq_2020_06_09_11",
+        "seq_2022-04-14",
+        "seq_gwy_xx_256"
+      ]
+    },
+    "paper_fold_2": {
+      "file_sha256": "42cb29db6803c3dc066bffe664744cde51847d0159a2671ff79cbc66f4abb424",
+      "state_dict_sha256": "06f76f61b70f3769faefb9a632dad68825452493afa07d8d587348797f286cf4",
+      "test_sequences": [
+        "seq_2020_06_16_17",
+        "seq_2022-04-20",
+        "seq_gwy_0xx_1"
+      ]
+    }
+  },
+  "elapsed_s": 162.96
+}

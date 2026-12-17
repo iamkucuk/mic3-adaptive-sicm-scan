@@ -1,0 +1,2 @@
+[09:11:29] fold 0: 447 training images (6 sequences), 2724 precomputed (image, mask) pairs in 77.3s; device mps
+[09:11:31] fold 0: init state hash 6684c8fac9aea883, 6,805,898 params, 170 batches/epoch, warm-up 150

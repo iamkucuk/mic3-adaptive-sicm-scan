@@ -1,0 +1,92 @@
+C1: PASS (1220 files SHA-256 matched across 10 recipes x 2 sizes x 20 seeds)
+C2/C3/C4: PASS (8 Tier A cases, 0 skipped rows, metrics_utils max diff=0.00e+00)
+C5: PASS (6 hardware violations caught)
+C6/K10: PASS (deterministic digests verified; 0/10 future-scramble violations)
+
+--- verbatim evaluate.py stdout (raster_all) ---
+Evaluated 4 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                2.825e+05        1.579e+05
+  PSNR                                   41.83            44.36
+  SSIM                                  0.9772           0.9778
+  Pearson                               0.9989           0.9994
+  MAE                                    422.2
+  NRMSE                               0.008106
+  max error                               2355
+  gradient correlation                  0.6139
+  distribution distance              0.0004398
+  spectrum error (whole image)         0.04627
+  uncertainty vs error                 0.01076
+  coverage 90 % (ideal 0.90)            0.9501
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_compliance_l79j4zc2/c234_raster/eval_all.csv
+
+--- verbatim evaluate.py stdout (raster_norow0) ---
+Evaluated 4 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                2.825e+05        1.579e+05
+  PSNR                                   41.83            44.36
+  SSIM                                  0.9772           0.9778
+  Pearson                               0.9989           0.9994
+  MAE                                    422.2
+  NRMSE                               0.008106
+  max error                               2355
+  gradient correlation                  0.6139
+  distribution distance              0.0004398
+  spectrum error (whole image)         0.04627
+  uncertainty vs error                 0.01076
+  coverage 90 % (ideal 0.90)            0.9501
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_compliance_l79j4zc2/c234_raster/eval_norow0.csv
+
+--- verbatim evaluate.py stdout (hopping_all) ---
+Evaluated 4 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                2.202e+05        1.135e+05
+  PSNR                                   43.01            45.88
+  SSIM                                  0.9828           0.9839
+  Pearson                               0.9991           0.9996
+  MAE                                    360.6
+  NRMSE                               0.007116
+  max error                               2126
+  gradient correlation                  0.7847
+  distribution distance              0.0003948
+  spectrum error (whole image)         0.03756
+  uncertainty vs error                0.002279
+  coverage 90 % (ideal 0.90)            0.9417
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_compliance_l79j4zc2/c234_hopping/eval_all.csv
+
+--- verbatim evaluate.py stdout (hopping_norow0) ---
+Evaluated 4 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                2.204e+05        1.135e+05
+  PSNR                                   43.01            45.88
+  SSIM                                  0.9828           0.9839
+  Pearson                               0.9991           0.9996
+  MAE                                    360.8
+  NRMSE                               0.007119
+  max error                               2126
+  gradient correlation                   0.785
+  distribution distance              0.0003939
+  spectrum error (whole image)         0.03756
+  uncertainty vs error                0.002973
+  coverage 90 % (ideal 0.90)            0.9416
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> /tmp/pvs_hw_compliance_l79j4zc2/c234_hopping/eval_norow0.csv
