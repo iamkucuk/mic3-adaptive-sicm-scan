@@ -163,11 +163,11 @@ I split the 18 sequences into 3 sequence-disjoint folds (143, 303, and 144 image
 
 ## Citation
 
-Prepared for Machine Learning for Microscopy Hackathon 3, challenge 1.2.
+Prepared by Furkan Küçük for Machine Learning for Microscopy Hackathon 3, challenge 1.2.
 
 ```bibtex
-@software{mic3_2026_adaptivesicm,
-  author  = {{MIC Hackathon Team}},
+@software{kucuk2026adaptivesicm,
+  author  = {K{\"u}{\c{c}}{\"u}k, Furkan},
   title   = {Adaptive row scanning and routed fill for live-cell SICM},
   year    = {2026},
   url     = {https://github.com/iamkucuk/mic3-adaptive-sicm-scan},
