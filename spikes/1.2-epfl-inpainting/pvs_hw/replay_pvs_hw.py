@@ -1086,6 +1086,9 @@ def verify_judge_facing_docs(loso_info: dict, k3_info: dict, routed_info: dict) 
     fac_ba = routed_info["by_ba"]
     fac_stale_ba = routed_info["stale_ba"]
     n_asserts = 0
+    # Every token asserted below is recomputed from raw logs (or is a fixed protocol constant); the root README
+    # number scan at the end of this function only accepts numbers that occur in one of these tokens.
+    recomputed_tokens: set = set()
 
     def _fac_m4(btag: str, arm: str, col: str) -> float:
         rs = fac_ba[(btag, arm)]
@@ -1129,8 +1132,9 @@ def verify_judge_facing_docs(loso_info: dict, k3_info: dict, routed_info: dict) 
 
     def _assert_token_in(doc_name: str, text: str, token: str) -> None:
         nonlocal n_asserts
+        recomputed_tokens.add(token)
         if token in ("DRAFT — NOT YET DUAL-GATED", "<repo link>") and token not in text and doc_name in (
-            "README.md", "SUMMARY_2PAGE.md", "VIDEO_SCRIPT_120S.md", "FORM_BLURB.md", "CONTROLLER_EXPLAINED.md"
+            "README.md", "docs/results.md", "SUMMARY_2PAGE.md", "VIDEO_SCRIPT_120S.md", "FORM_BLURB.md", "CONTROLLER_EXPLAINED.md"
         ):
             # A submission export made with tools/make_export.sh --finalize-url drops the DRAFT banner and fills the
             # repo link in exactly these docs. Accept that only when the form blurb carries the filled repo URL.
@@ -1175,6 +1179,7 @@ def verify_judge_facing_docs(loso_info: dict, k3_info: dict, routed_info: dict) 
             _check(parts[7] == exp_pl, f"SR_RT/{cur_btag}/{arm_k}/dpool mismatch: got {parts[7]!r}, exp {exp_pl!r}")
         check_close(f"SR_RT/{cur_btag}/{arm_k}/fill_ms", float(parts[8]), round(median_fin([parse_float(x["fill_ms"]) for x in rs_a]), 1), tol=1e-6)
         check_close(f"SR_RT/{cur_btag}/{arm_k}/meas_max_diff", float(parts[9]), 0.0, tol=1e-9)
+        recomputed_tokens.update(parts)  # every numeric cell of this row was checked against raw logs above
         n_asserts += 8
 
     m0_cfg = re.search(
@@ -1223,6 +1228,7 @@ def verify_judge_facing_docs(loso_info: dict, k3_info: dict, routed_info: dict) 
         mfs = [parse_float(x["missing_fraction"]) for x in prs]
         _check(parts[4] == f"{min(mfs):.3f}-{max(mfs):.3f}", f"SR_PL/{pf}/mf range mismatch: {parts[4]!r}")
         check_close(f"SR_PL/{pf}/meas_max_diff", float(parts[9]), 0.0, tol=1e-9)
+        recomputed_tokens.update(parts)  # every numeric cell of this row was checked against raw logs above
         n_asserts += 5
 
     m1 = re.search(
@@ -1298,10 +1304,14 @@ def verify_judge_facing_docs(loso_info: dict, k3_info: dict, routed_info: dict) 
         check_close(f"SR_T2/{reg}/{filler}/meas_max_diff", float(parts[10]), 0.0, tol=1e-9)
         exp_prov = "4970ba9" if filler == A2_FILLER else ("cc7c5ac" if filler == A1_FILLER else ("fb0f080" if filler.startswith("ayar2025_pcnn_") else "a8f8bbb"))
         _check(exp_prov in parts[11] and ".csv.gz" in parts[11], f"SR_T2/{reg}/{filler}/provenance missing: {parts[11]!r}")
+        recomputed_tokens.update(parts[2:9])  # numeric cells checked against raw logs above
         n_asserts += 10
 
     # 2. Verify key judge-facing tokens & DRAFT banner in all 6 judge docs
     root_readme = (REPO / "README.md").read_text()
+    # The full tables and disclosures moved from the root README to docs/results.md; the root README keeps
+    # the summary Table 1 (checked cell by cell below) and every number in it is scanned against raw logs.
+    results_doc = (REPO / "docs" / "results.md").read_text()
     results_md = (HERE / "RESULTS.md").read_text()
     summary_2p = (SPIKE / "submission_pack" / "SUMMARY_2PAGE.md").read_text()
     video_script = (SPIKE / "submission_pack" / "VIDEO_SCRIPT_120S.md").read_text()
@@ -1405,9 +1415,13 @@ def verify_judge_facing_docs(loso_info: dict, k3_info: dict, routed_info: dict) 
     pl_a2_m = f"{mean_fin([parse_float(x['PSNR']) for x in pl_by[A2_FILLER]]):.3f}"
     a2_10r_a0 = _cluster_boot_nseq(by_rf[("ungated", A2_FILLER)], by_rf[("ungated", "ayar2025_pcnn_paper")], "PSNR", expected_n_seqs=6)
     a2_pl_a0 = _cluster_boot_nseq(pl_by[A2_FILLER], pl_by["ayar2025_pcnn_paper"], "full_PSNR", expected_n_seqs=6)
+    # Label of the partial rot8 row: the generated pvs_hw/RESULTS.md (hash-pinned) and the spike README keep A2_LABEL;
+    # docs/results.md states the same facts (2 of 3 folds run, fold 0 not run) as A2_LABEL_DOCS.
+    A2_LABEL = "A2 author + rot8, row mask drawn after rotation, 2 of 3 folds (6 of 18 sequences), partial, fold 0 running after the freeze"
+    A2_LABEL_DOCS = "A2: Ayar et al. (2025) network + 8-way rotation, row mask drawn after rotation, 2 of 3 folds (6 of 18 sequences), partial; fold 0 not run"
     a2_core_tokens = (
         A2_FILLER,
-        "A2 author + rot8, row mask drawn after rotation, 2 of 3 folds (6 of 18 sequences), partial, fold 0 running after the freeze",
+        A2_LABEL,
         a2_u, a2_uf, pl_a2_f, pl_a2_m,
         f"{a2_10r_a0[0]:+.3f}", f"[{a2_10r_a0[1]:+.3f}, {a2_10r_a0[2]:+.3f}]",
         f"{a2_pl_a0[0]:+.3f}", f"[{a2_pl_a0[1]:+.3f}, {a2_pl_a0[2]:+.3f}]",
@@ -1542,32 +1556,50 @@ def verify_judge_facing_docs(loso_info: dict, k3_info: dict, routed_info: dict) 
     org_b25_t_tok = f"{org_b25_t:.2f}"
     org_b25_over_tok = f"+{org_b25_over:.1f}%"
 
-    # Verify every row of root README.md equal-footing line-skipping table directly against raw logs
-    rm_tbl = re.search(
-        r"### Equal-footing line-skipping comparison[^\n]*\n\n[^\n]*\n\n(\| Budget \|[^\n]*\n(?:\|[^\n]*\n)+)",
-        root_readme,
-    )
-    _check(rm_tbl is not None, "Missing equal-footing line-skipping comparison table in root README.md")
-    rm_rows = [ln for ln in rm_tbl.group(1).splitlines() if ln.startswith("|")][2:]
-    _check(len(rm_rows) == 22, f"Expected 22 rows in root README.md line-skipping table, got {len(rm_rows)}")
-    cur_rb = None
-    for ln in rm_rows:
-        parts = [_strip_md(p) for p in ln.strip().strip("|").split("|")]
-        if parts[0]:
-            cur_rb = "B50" if "50%" in parts[0] else ("B25" if "25%" in parts[0] else None)
-        _check(cur_rb in ("B50", "B25"), f"Root README table row missing budget: {parts[0]!r}")
-        arm_k = parts[1].split()[0]
-        rs_a = fac_ba[(cur_rb, arm_k)]
-        check_close(f"RM_RT/{cur_rb}/{arm_k}/PSNR", float(parts[2]), round(_fac_m4(cur_rb, arm_k, "PSNR"), 3), tol=1e-6)
-        check_close(f"RM_RT/{cur_rb}/{arm_k}/full_PSNR", float(parts[3]), round(_fac_m4(cur_rb, arm_k, "full_PSNR"), 3), tol=1e-6)
-        if arm_k != "pvs_shipped":
-            st = _routed_boot_pair(rs_a, fac_ba[(cur_rb, "pvs_shipped")], "PSNR")
-            exp_eq = f"{st['pt_eq']:+.3f} [{st['lo_eq']:+.3f}, {st['hi_eq']:+.3f}] ({st['seqs_pos']}/4)"
-            exp_pl = f"{st['pt_pool']:+.3f} [{st['lo_pool']:+.3f}, {st['hi_pool']:+.3f}]"
-            _check(parts[4] == exp_eq, f"RM_RT/{cur_rb}/{arm_k}/d4 mismatch: got {parts[4]!r}, exp {exp_eq!r}")
-            _check(parts[5] == exp_pl, f"RM_RT/{cur_rb}/{arm_k}/dpool mismatch: got {parts[5]!r}, exp {exp_pl!r}")
-        check_close(f"RM_RT/{cur_rb}/{arm_k}/fill_ms", float(parts[6]), round(median_fin([parse_float(x["fill_ms"]) for x in rs_a]), 1), tol=1e-6)
-        n_asserts += 5
+    # Verify every cell of the two docs/results.md line-skipping tables (50% and 25%) directly against raw logs.
+    # Rows use plain method names; this map is the one docs/results.md prints in its code block.
+    RESULTS_DOC_ARMS = {
+        "Adaptive rows + routed weighted ensemble (headline)": HEADLINE_ARM,
+        "Adaptive rows + routed no-flip network": PREV_ROUTED_ARM,
+        "Adaptive rows + spatial filler (baseline)": "pvs_shipped",
+        "Adaptive rows + biharmonic fill": "pvs_rows__biharmonic",
+        "Adaptive rows + Ayar et al. (2025) paper-mask network (unrouted)": "pvs_rows__ayar_paper",
+        "Adaptive rows + Ayar et al. (2025) 10-recipe network": "pvs_rows__ayar_10recipe",
+        "Closed-loop adaptive rows + Ayar et al. (2025) paper-mask network": "pvs_closedloop__ayar_paper",
+        "Uniform rows + Ayar et al. (2025) paper-mask network": "uniform__ayar_paper",
+        "Uniform rows + Ayar et al. (2025) paper-mask network (unrouted; 31 of 42 gaps have width 4 > 3)": "uniform__ayar_paper",
+        "Uniform rows + Ayar et al. (2025) 10-recipe network": "uniform__ayar_10recipe",
+        "Uniform rows + biharmonic fill": "uniform__biharmonic",
+        "Uniform rows + spatial bridge": "uniform__bridge",
+    }
+    for arm_k in set(RESULTS_DOC_ARMS.values()):
+        _check(f"-> {arm_k}" in results_doc, f"docs/results.md arm map does not list {arm_k}")
+    n_rm_rows = 0
+    for cur_rb, head in (("B50", "### 50% scan-time budget (100.0 of 200 line-times)"), ("B25", "### 25% scan-time budget (50.0 of 200 line-times)")):
+        rm_tbl = re.search(re.escape(head) + r"\n\n\| Method \|[^\n]*\n\|[-:| ]+\|\n((?:\|[^\n]*\n)+)", results_doc)
+        _check(rm_tbl is not None, f"Missing {cur_rb} line-skipping table in docs/results.md")
+        rm_rows = rm_tbl.group(1).splitlines()
+        _check(len(rm_rows) == 11, f"Expected 11 rows in docs/results.md {cur_rb} table, got {len(rm_rows)}")
+        for ln in rm_rows:
+            parts = [_strip_md(p) for p in ln.strip().strip("|").split("|")]
+            _check(len(parts) == 6 and parts[0] in RESULTS_DOC_ARMS, f"docs/results.md {cur_rb} row not recognised: {ln[:90]!r}")
+            arm_k = RESULTS_DOC_ARMS[parts[0]]
+            rs_a = fac_ba[(cur_rb, arm_k)]
+            check_close(f"RM_RT/{cur_rb}/{arm_k}/PSNR", float(parts[1]), round(_fac_m4(cur_rb, arm_k, "PSNR"), 3), tol=1e-6)
+            check_close(f"RM_RT/{cur_rb}/{arm_k}/full_PSNR", float(parts[2]), round(_fac_m4(cur_rb, arm_k, "full_PSNR"), 3), tol=1e-6)
+            if arm_k != "pvs_shipped":
+                st = _routed_boot_pair(rs_a, fac_ba[(cur_rb, "pvs_shipped")], "PSNR")
+                exp_eq = f"{st['pt_eq']:+.3f} [{st['lo_eq']:+.3f}, {st['hi_eq']:+.3f}] ({st['seqs_pos']} of 4)"
+                exp_pl = f"{st['pt_pool']:+.3f} [{st['lo_pool']:+.3f}, {st['hi_pool']:+.3f}]"
+                _check(parts[3] == exp_eq, f"RM_RT/{cur_rb}/{arm_k}/d4 mismatch: got {parts[3]!r}, exp {exp_eq!r}")
+                _check(parts[4] == exp_pl, f"RM_RT/{cur_rb}/{arm_k}/dpool mismatch: got {parts[4]!r}, exp {exp_pl!r}")
+            else:
+                _check(parts[3] == "0.000 (baseline)" and parts[4] == "0.000 (baseline)", f"RM_RT/{cur_rb}/pvs_shipped baseline cells: {parts[3:5]}")
+            check_close(f"RM_RT/{cur_rb}/{arm_k}/fill_ms", float(parts[5]), round(median_fin([parse_float(x["fill_ms"]) for x in rs_a]), 1), tol=1e-6)
+            recomputed_tokens.update(parts[1:5])
+            n_rm_rows += 1
+            n_asserts += 5
+    _check(n_rm_rows == 22, f"docs/results.md line-skipping tables have {n_rm_rows} rows, expected 22")
 
     routed_a1_disclosure = (
         "the Ayar et al. (2025) Partial-CNN component uses flip-trained weights (the same flips as `pconv_k3` and `drunet_ft`), "
@@ -1588,13 +1620,39 @@ def verify_judge_facing_docs(loso_info: dict, k3_info: dict, routed_info: dict) 
         "44.444", "256", routed_a1_disclosure,
     )
 
+    # Tokens the old root README carried now live in README.md + docs/results.md (plain-language rewrite).
+    # Wording-only tokens (verbatim config rows, the selection sentence, labels, provenance hashes) stay
+    # asserted in spikes/README.md and pvs_hw/RESULTS.md; numeric tokens must appear in README.md or docs/results.md.
+    root_docs_text = root_readme + "\n" + results_doc
+    ROOT_DOC_WORDING_TOKENS = {
+        routed_a1_disclosure, A2_LABEL, "DRAFT — NOT YET DUAL-GATED", "ayar2025_pcnn_paper_rot8", "4970ba9",
+        "Ayar et al. 2025 network, trained with the same random flips as `pconv_k3` and `drunet_ft`; development, K=3",
+    }
+
+    def _assert_root_doc_token(tok: str) -> None:
+        nonlocal n_asserts
+        if tok in ROOT_DOC_WORDING_TOKENS:
+            recomputed_tokens.add(tok)
+            return
+        if "`" in tok:
+            m_num = re.match(r"[+-]?\d+\.\d+", tok)
+            _check(m_num is not None, f"unexpected formatted token {tok!r}")
+            tok = m_num.group(0)
+        if re.fullmatch(r"\d+/\d+", tok):
+            recomputed_tokens.add(tok)
+            _check(tok in root_docs_text or tok.replace("/", " of ") in root_docs_text,
+                   f"README.md + docs/results.md: {tok!r} not found")
+            n_asserts += 1
+            return
+        _assert_token_in("README.md + docs/results.md", root_docs_text, tok)
+
     for tok in (r50_p, r50_pf, r50_pool, r50_du, r50_dr, r50_ds, r25_p, r25_pf, h50_p, h50_pf, h50_s, h50_sf,
                 h25_p, h25_pf, h25_s, h25_sf, h50_s_st, h25_s_st, h25_p_ov, h25_p_st, gmax_r50, gmax_h50,
                 bih_u, bih_uf, dru_u, dru_uf, pc_u, pc_uf, ayp_u, ayp_uf, ay10_u, ay10_uf,
                 pl_ayp_f, pl_ayp_m, pl_ay10_f, pl_bih_f, pl_lin_f,
                 f"{rt_b50_m} dB` missing", f"{rt_b25_m} dB` missing",
                 "38.751", "development", "DRAFT — NOT YET DUAL-GATED", k2_fix_g) + routed_core_tokens + a1_core_tokens + a2_core_tokens:
-        _assert_token_in("README.md", root_readme, tok)
+        _assert_root_doc_token(tok)
     for tok in (pl_ayp_f, pl_ayp_m, pl_ay10_f, pl_bih_f, pl_lin_f,
                 f"{rt_b50_m} dB` missing", f"{rt_b25_m} dB` missing",
                 "development") + routed_core_tokens + a1_core_tokens + a2_core_tokens:
@@ -1632,7 +1690,7 @@ def verify_judge_facing_docs(loso_info: dict, k3_info: dict, routed_info: dict) 
                 f"{st_b50_ubrg['pt_eq']:+.3f}", f"[{st_b50_ubrg['lo_eq']:+.3f}, {st_b50_ubrg['hi_eq']:+.3f}]",
                 pl_a1_f, pl_bih_f, pl_lin_f, f"{a1_pl_lin[0]:+.3f}", k8_creep1_g, k8_creep2_g,
                 f"{_fac_m4('B25', 'pvs_rows__ayar_paper', 'PSNR'):.3f}"):
-        _assert_token_in("README.md", root_readme, tok)
+        _assert_root_doc_token(tok)
     for tok in (pl_bih_m, pl_lin_m):
         _assert_token_in("spikes/README.md", sr_text, tok)
     _assert_token_in("pvs_hw/RESULTS.md", results_md, f"[{st_b50_uay_f['lo_eq']:+.3f}, {st_b50_uay_f['hi_eq']:+.3f}]")
@@ -1670,7 +1728,7 @@ def verify_judge_facing_docs(loso_info: dict, k3_info: dict, routed_info: dict) 
     _check(_st_u10["lo_eq"] <= 0.0 <= _st_u10["hi_eq"], "25% uniform 10-recipe gain no longer a tie; fix the video's s3b_b25_gain2 line")
     video_vals |= {f"{abs(_st_u10[k]):.3f}" for k in ("pt_eq", "lo_eq", "hi_eq")}
     video_vals.add("95")  # level of the 95% 4-sequence bootstrap interval stated on that line
-    n_replay_cmds = sum(1 for ln in root_readme.splitlines() if ln.startswith("python3 -I -O spikes/1.2-epfl-inpainting/"))
+    n_replay_cmds = len(re.findall(r"`python3 -I -O spikes/1\.2-epfl-inpainting/[^`]+\.py[^`]*`", root_readme))
     _check(n_replay_cmds == 10, f"README.md lists {n_replay_cmds} replay commands, expected 10")
     budget_tags = sorted({b for (b, _a) in fac_ba})
     _check(budget_tags == ["B25", "B50"], f"headline budget tags {budget_tags}")
@@ -1766,15 +1824,8 @@ def verify_judge_facing_docs(loso_info: dict, k3_info: dict, routed_info: dict) 
         ("B25", "uniform__biharmonic"), ("B25", "uniform__bridge"),
     )
     parity_required_per_doc = {
-        "README.md": [
-            "### Learned-filler training parity (data, masks, initialisation, augmentation & steps)",
-            "| `drunet_ft` | Zenodo 24306933 K=3 OOF (`143/303/144`); 6 fixed row-skipping masks/img | Pretrained `drunet_gray.pth` (`deepinv/drunet`, DPIR natural-image weights, 32.6M params) | Random h-flip (`p=0.5`) + v-flip (`p=0.5`) per batch; random `128x128` crop; 6 fixed precomputed row-skipping masks/img (no redraw) | 15 epochs (900 s nominal/fold; 237.9 / 154.3 / 240.3 s) | `drunet_fwsp_k3/colab_drunet_fwsp_k3.py:59,136-137,172,174,212,231-235,250-255,411-416,514` |",
-            "| `pconv_k3` (my variant) | Zenodo 24306933 K=3 OOF (`143/303/144`); 5/9/18 fixed row/band/run masks/img | From scratch (PyTorch default random init, seed 102, ~6.8M params) | Random h-flip (`p=0.5`) + v-flip (`p=0.5`) per sample; random `160x192` crop (reflect-pad if smaller); 5/9/18 fixed precomputed row/band/run masks/img (no redraw) | Fixed 12+3 epochs/fold | `fairness_k3_pconv/run_k3_pconv.py:50,54,173-190`; `pvs_hw/train_pconv_k3_cuda.py:39,43,99-114`; `train_pconv_colab.py:110-120,185-221` |",
-            "| `ayar2025_pcnn_paper` (row a, Ayar et al. 2025 network, no flips) | Zenodo 24306933 K=3 OOF (`143/303/144`, 80/20 inner val); fresh 30–35% row masks (`<=3` consec)/step | From scratch (`xavier_uniform_` / Glorot-uniform, zero bias, seed 102, 3,872,769 params) | **No flips** (paper states no augmentation); full frame if ÷8, random `192x288` crop only on `200x300`; **fresh 30–35% random row mask (`<=3` consec) redrawn/step** | `10449 / 12199 / 11937` steps (hard 1,500 s/fold) | `side_102b/ayar_faithful/model_ayar_faithful.py:56-60`; `train_ayar_faithful.py:21,57,70-92,172-178,475` |",
-            f"| `ayar2025_pcnn_paper_flips` (Ayar et al. 2025 network, trained with the same random flips as `pconv_k3` and `drunet_ft`; development, K=3) | Zenodo 24306933 K=3 OOF (`143/303/144`, identical fit/val/test seqs to row a); fresh 30–35% row masks (`<=3` consec)/step | From scratch (`xavier_uniform_` / Glorot-uniform, zero bias, seed 102, 3,872,769 params; identical init hash to row a) | **Random h-flip (`p=0.5`) + v-flip (`p=0.5`) per sample** (same flips as `pconv_k3` and `drunet_ft`); full frame if ÷8, random `192x288` crop only on `200x300`; **fresh 30–35% random row mask (`<=3` consec) redrawn/step** | `{a1_steps_str}` steps (= row a; 1,265 / 1,518 / 1,473 s) | `side_102_aug/aug_flips/logs/train_paper_fold_{{0,1,2}}.jsonl` (`cc7c5ac`); `side_102b/ayar_faithful/model_ayar_faithful.py:56-60` |",
-            "| `ayar2025_pcnn_10recipe` (row b, author network, no flips) | Zenodo 24306933 K=3 OOF (`143/303/144`, full train fold); 10 fixed official `scar.py` masks/img | From scratch (`xavier_uniform_` / Glorot-uniform, zero bias, seed 102, 3,872,769 params) | **No flips** (paper states no augmentation); full frame if ÷8, random `192x288` crop only on `200x300`; **10 fixed official-recipe masks/img** (no redraw) | `2714 / 2697 / 2617` steps (hard 300 s/fold) | `side_102b/ayar_faithful/model_ayar_faithful.py:56-60`; `train_ayar_faithful.py:21,57,123-132,186,194-200,475` |",
-            "`drunet_ft` uses pretrained `drunet_gray.pth` weights and `p=0.5` horizontal/vertical flips + `128x128` random crops",
-            "(no flips; random `192x288` crop only for `200x300` frames)",
+        "docs/results.md": [
+            " / ".join(f"{x:,}" for x in k3_info["a1_steps"]) + " steps",
         ],
         "spikes/README.md": [
             "Pretrained `drunet_gray.pth`",
@@ -1821,7 +1872,7 @@ def verify_judge_facing_docs(loso_info: dict, k3_info: dict, routed_info: dict) 
     # pooled 391-frame scores left the summary's Table 1 ("pooled scores are in the README"); still asserted there
     parity_required_per_doc["spikes/README.md"] += [f"{_fac_pool(b, a, 'PSNR'):.3f}" for b, a in SUMMARY_T1_ROWS]
     doc_map = {
-        "README.md": root_readme,
+        "docs/results.md": results_doc,
         "spikes/README.md": sr_text,
         "pvs_hw/RESULTS.md": results_md,
         "SUMMARY_2PAGE.md": summary_2p,
@@ -1832,7 +1883,7 @@ def verify_judge_facing_docs(loso_info: dict, k3_info: dict, routed_info: dict) 
 
     # Assert forbidden stale tokens do NOT appear in judge-facing docs (incl. M6e multi-look "held-out"/"unseen" & unequal-wrapper B25 +10.583)
     unseen_re = re.compile(r"\bunseen\b", re.IGNORECASE)
-    for name, txt in (("README.md", root_readme), ("spikes/README.md", sr_text), ("pvs_hw/RESULTS.md", results_md), ("SUMMARY_2PAGE.md", summary_2p), ("VIDEO_SCRIPT_120S.md", video_script), ("FORM_BLURB.md", form_blurb)):
+    for name, txt in (("README.md", root_readme), ("docs/results.md", results_doc), ("spikes/README.md", sr_text), ("pvs_hw/RESULTS.md", results_md), ("SUMMARY_2PAGE.md", summary_2p), ("VIDEO_SCRIPT_120S.md", video_script), ("FORM_BLURB.md", form_blurb)):
         for bad in ("205–218 s", "255–259 s", "positive on all 4 sequences)", "~43 dB` on 815", "on their 815-image dataset",
                     "wins all 5 non-row", "pconv_k3` wins all 3", "45 held-out", "3 held-out", "+10.583"):
             if bad in txt:
@@ -1842,6 +1893,76 @@ def verify_judge_facing_docs(loso_info: dict, k3_info: dict, routed_info: dict) 
         if m_u is not None:
             raise AssertionError(f"Forbidden multi-look token {m_u.group(0)!r} still present in {name}")
         n_asserts += 1
+
+    # Root README Table 1: print_table1.py recomputes it from the raw per-frame logs. The README's
+    # "Expected output" block must equal that stdout exactly, and every cell of the README's Markdown
+    # Table 1 must equal the matching stdout row (rows %, missing, whole, gain, interval, sequences won).
+    import subprocess
+    pt1 = subprocess.run([sys.executable, "-I", str(SPIKE / "print_table1.py")], capture_output=True, text=True, check=False)
+    _check(pt1.returncode == 0, f"print_table1.py failed: {pt1.stderr[-300:]!r}")
+    pt1_out = pt1.stdout.rstrip("\n")
+    _check(("```text\n" + pt1_out + "\n```") in root_readme, "README.md expected-output block differs from print_table1.py stdout")
+    row_re = re.compile(r"^  (.+?)\s{2,}(\d+\.\d)\s+(\d+\.\d{3})\s+(\d+\.\d{3})\s+(reference|([+-]\d+\.\d{3}) dB \[([+-]\d+\.\d{3}), ([+-]\d+\.\d{3})\] \((\d)/4\))$")
+    pt1_rows = [m for m in (row_re.match(ln) for ln in pt1_out.splitlines()) if m]
+    _check(len(pt1_rows) == 11, f"print_table1.py printed {len(pt1_rows)} method rows, expected 11")
+    md_t1 = re.search(r"\| Method \(development, 4 sequences, 391 frames\) \|[^\n]*\n\|[-:| ]+\|\n((?:\|[^\n]*\n)+)", root_readme)
+    _check(md_t1 is not None, "README.md Table 1 (Markdown) not found")
+    md_rows = [[_strip_md(c) for c in ln.strip().strip("|").split("|")] for ln in md_t1.group(1).splitlines()]
+    md_rows = [r for r in md_rows if len(r) == 5 and r[1]]
+    _check(len(md_rows) == 11, f"README.md Table 1 has {len(md_rows)} method rows, expected 11")
+    for r, m in zip(md_rows, pt1_rows):
+        _check(r[0] == m.group(1).strip(), f"README.md Table 1 row label {r[0]!r} != print_table1 {m.group(1).strip()!r}")
+        _check((r[1], r[2], r[3]) == (m.group(2), m.group(3), m.group(4)), f"README.md Table 1 row {r[0]!r}: {r[1:4]} != {m.group(2, 3, 4)}")
+        if m.group(5) == "reference":
+            _check(r[4] == "Reference", f"README.md Table 1 row {r[0]!r}: gain cell {r[4]!r}, expected Reference")
+        else:
+            gm = re.fullmatch(r"([+-]\d+\.\d{3}) \[([+-]\d+\.\d{3}), ([+-]\d+\.\d{3})\] \((\d) of 4(?:, tie)?\)", r[4])
+            _check(gm is not None and gm.groups() == m.group(6, 7, 8, 9), f"README.md Table 1 row {r[0]!r}: gain cell {r[4]!r} != {m.group(5)!r}")
+            _check(("tie" in r[4]) == (float(m.group(7)) <= 0.0 <= float(m.group(8))), f"README.md Table 1 row {r[0]!r}: tie label does not match the interval")
+        recomputed_tokens.update(g for g in m.groups()[1:] if g)
+        n_asserts += 6
+    # Further README values, recomputed here from the same raw logs
+    org_b25_rs = org_ba[("B25", "org_default__ayar_paper")]
+    seq_long = "seq_2020_06_09_11"
+    hb25 = {int(x["frame_index"]): parse_float(x["PSNR"]) for x in fac_ba[("B25", HEADLINE_ARM)] if x["sequence"] == seq_long}
+    pb25 = {int(x["frame_index"]): parse_float(x["PSNR"]) for x in fac_ba[("B25", "pvs_shipped")] if x["sequence"] == seq_long}
+    _check(len(hb25) == 270 and hb25.keys() == pb25.keys(), "longest-sequence frames do not pair")
+    recomputed_tokens.update({
+        f"{_fac_pool('B50', HEADLINE_ARM, 'full_PSNR'):.3f}", f"{_fac_pool('B25', HEADLINE_ARM, 'full_PSNR'):.3f}",
+        f"{_fac_m4('B50', 'pvs_rows__ayar_paper', 'PSNR') - _fac_m4('B50', 'uniform__ayar_paper', 'PSNR'):+.3f}",
+        f"{_fac_stale3('B50', 'uniform__ayar_paper', 'PSNR'):.3f}",
+        f"{mean_fin([mean_fin([parse_float(x['PSNR']) for x in org_b25_rs if x['sequence'] == s]) for s in SCORED_SEQS]):.3f}",
+        f"{mean_fin([mean_fin([parse_float(x['full_PSNR']) for x in org_b25_rs if x['sequence'] == s]) for s in SCORED_SEQS]):.3f}",
+        f"{mean_fin([hb25[k] - pb25[k] for k in hb25]):+.3f}",
+    })
+
+    # Root README number scan: a token check only proves a number occurs somewhere, so a one-digit edit to a
+    # repeated number would pass. Every 3-decimal number in the root README must therefore equal (up to sign)
+    # a number inside a token recomputed above from raw logs; numbers with another source are listed here.
+    # docs/results.md also quotes numbers that other replays verify (static 3-fold benchmarks, stress tests, the
+    # scanner redesign, the full factorial). Each one is pinned here to a sub-report that states it, and that
+    # sub-report must still state it; a changed digit gives a value outside this set and fails.
+    RESULTS_DOC_SUBREPORT_NUMS = {  # number -> replay-verified sub-report (under spikes/1.2-epfl-inpainting/) that states it
+        **{n: 'side_102_pvs_vs_ayar/RESULTS.md' for n in ('0.008', '0.024', '0.041', '0.877', '1.026', '1.318', '33.745', '33.908', '34.087', '35.036', '37.706', '37.912', '38.676', '39.500')},
+        **{n: 'pvs_hw/RESULTS.md' for n in ('0.063', '0.079', '0.089', '0.117', '0.153', '0.343', '0.554', '0.571', '0.887', '0.894', '0.909', '1.135', '1.295', '1.333', '1.549', '10.927', '11.315', '11.484', '3.790', '35.158', '39.323', '42.984', '43.886', '43.894', '48.929', '48.973', '5.143', '6.569', '9.235', '9.525')},
+        **{n: 'fairness_k3_pconv/RESULTS.md' for n in ('0.263', '0.328')},
+        **{n: 'drunet_fwsp_k3/RESULTS_K3.md' for n in ('0.339', '0.342', '36.706', '37.290', '37.439', '37.652', '37.914')},
+        **{n: 'side_102b/RESULTS_AYAR_FAITHFUL.md' for n in ('0.630',)},
+    }
+    for n_val, rel in RESULTS_DOC_SUBREPORT_NUMS.items():
+        _check(re.search(r"(?<![\w.])[+\-\u2212]?" + re.escape(n_val) + r"(?![\w.])", (SPIKE / rel).read_text(encoding="utf-8")) is not None,
+               f"{rel} no longer states {n_val}")
+    num_re = re.compile(r"(?<![\w.])[+\-\u2212]?(\d+\.\d{3})(?![\w.])")
+    allowed_nums = {m.group(1) for tok in recomputed_tokens for m in num_re.finditer(tok)}
+    for scan_name, scan_txt in (("README.md", root_readme), ("docs/results.md", results_doc)):
+        n_root_nums = 0
+        for m in num_re.finditer(scan_txt):
+            _check(m.group(1) in allowed_nums or (scan_name == "docs/results.md" and m.group(1) in RESULTS_DOC_SUBREPORT_NUMS),
+                   f"{scan_name} number {m.group(0)!r} is not a replay-recomputed value "
+                   f"(context: {scan_txt[max(0, m.start() - 60):m.end() + 20]!r})")
+            n_root_nums += 1
+        _check(n_root_nums >= 20, f"only {n_root_nums} 3-decimal numbers found in {scan_name}")
+        n_asserts += n_root_nums
 
     # Assert multi-look Judge Package sub-reports, BLIND_LOOKS.md & THIRD_PARTY.md do NOT claim "held-out", "strictly untouched", or "unseen"
     subreport_forbidden_re = re.compile(r"\bheld[- ]out\b|\bstrictly untouched\b|\bunseen\b", re.IGNORECASE)
@@ -1880,6 +2001,7 @@ def verify_judge_facing_docs(loso_info: dict, k3_info: dict, routed_info: dict) 
     results_md_txt = (HERE / "RESULTS.md").read_text()
     for name, txt, n_expected in (
         ("README.md", (REPO / "README.md").read_text(), 2),
+        ("docs/results.md", (REPO / "docs" / "results.md").read_text(), 2),
         ("spikes/README.md", (SPIKE / "README.md").read_text(), 3),
         ("pvs_hw/RESULTS.md", results_md_txt, 2),
     ):

@@ -283,7 +283,7 @@ def check_summary(computed: dict, summary: dict) -> None:
 
 def report(summary: dict, all_rows: dict) -> None:
     for kp in KEEPS:
-        print(f"\n=== Keep {kp}% (45 held-out frames; PSNR in dB: mean / median / pooled-MSE; mean MSE) ===")
+        print(f"\n=== Keep {kp}% (45 development frames; PSNR in dB: mean / median / pooled-MSE; mean MSE) ===")
         for dx in SHIFTS:
             ref = summary["results"][f"keep_{kp}/dx_{dx}"]
             note = " (drift-free reference row)" if dx == 0 else ""

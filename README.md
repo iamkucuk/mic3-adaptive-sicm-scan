@@ -1,151 +1,205 @@
-# MIC Hackathon 3 — Challenge 1.2 (EPFL): Fill the Gaps
+# Adaptive row scanning and routed fill for live-cell SICM
 
-**Hardware-faithful live-cell scanning ion conductance microscopy (SICM): decide which lines or hops to skip at equal simulated scan time, route missing-row fills between a 4-flip-averaged weighted ensemble (2/3 flip-trained A1 + 1/3 no-flip A0) of my re-implementation of the Ayar et al. (2025) Partial-CNN with damped observed-row bias correction (`L <= 3` rows, SI Table S2 threshold) and starter biharmonic (`L >= 4` rows), and evaluate calibrated per-pixel intervals on equal footing across every baseline.**
-Input: a partially scanned live-cell SICM frame (or causal time-lapse stream) and its mask. Output: the reconstructed frame, a per-pixel calibrated uncertainty map (`pvs_shipped` online 3-group audit), and the next-line / next-hop scan decision.
+Partially scanned live-cell SICM frame (plus prior frame and mask) -> reconstructed topography, next-line scan decision, and per-pixel 90% error bounds.
 
-![Challenge 1.2 summary: routed PVS + author-network headline at 50% and 25% line budget, paired 4-sequence and frame-pooled CIs, hopping loss to SLADS-style ERD, equal-footing 3-group coverage, stress tests, and equal-footing K=3 across all 10 official scar.py recipes (8 fillers)](spikes/1.2-epfl-inpainting/submission_pack/figures/hero_102_summary.png)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.12 | 3.13](https://img.shields.io/badge/Python-3.12%20%7C%203.13-blue.svg)](spikes/1.2-epfl-inpainting/requirements.txt)
+[![Runs on CPU](https://img.shields.io/badge/Hardware-CPU%20only-brightgreen.svg)](#reproduce)
+[![2-Page Summary PDF](https://img.shields.io/badge/Summary-2--page%20PDF-red.svg)](SUMMARY.pdf)
 
-Print the summary's Table 1 from the committed per-frame logs (standard library, under 1 s): `python3 -I spikes/1.2-epfl-inpainting/print_table1.py` (headline 44.643 / 47.259 dB at 50% and 39.854 / 40.892 dB at 25%, +2.053 dB over uniform rows + Ayar et al. (2025) network at 50%).
+Scanning ion conductance microscopy (SICM) maps live cell membranes without physical contact, yet full mechanical scans take minutes and blur moving cells. Across 45 live-cell frames from the EPFL dataset, 63.0% of pixels sit on flat glass, so uniform row skipping spends half of the scan time on empty background. Prior reconstruction work (Ayar et al., 2025) fills fixed row masks with one partial-convolution network trained on gaps up to 3 rows, without online adaptation or error bounds.
 
-Preparation before the hackathon start (15 Dec 2026, 15:00 CET): 6 commits between 14 Dec 16:11 and 15 Dec 12:31 CET touched these files (repository skeleton and an early Track 1.2 spike: probabilistic inpainting, conformal uncertainty, an adaptive scan-line baseline, Kalman-RTS and partial-convolution baselines, a sequence-disjoint benchmark). The adaptive scanner (`pvs_hw/`, first commit 16 Dec), the routed ensemble and the Ayar et al. (2025) re-implementation (`side_102_pvs_vs_ayar/`, `side_102b/`, first commits 17 Dec) and every Table 1 number were committed during the event.
+At 50% modeled scan time (391 development frames, 4 live-cell sequences), my adaptive row scanner and routed ensemble reach 44.643 dB missing-pixel PSNR (47.259 dB whole-image), beating equal-time uniform skipping with my scratch-trained Ayar et al. (2025) network by +2.053 dB (95% interval [+1.714, +2.530] dB; 4 of 4 sequences). At 25% scan time, it reaches 39.854 dB missing-pixel PSNR (40.892 dB whole-image), beating uniform biharmonic fill by +1.139 dB (4 of 4 sequences) while tying the equal-time uniform 10-recipe Ayar et al. (2025) network (+0.444 dB, [-0.639, +1.528] dB; 2 of 4 sequences).
 
-## Candidate headline & results in one table
+![Overview of adaptive row scanning, gap-width routing, and spatial-filler error bounds compared with Ayar et al. (2025)](spikes/1.2-epfl-inpainting/submission_pack/figures/fig1_system_diagram.png)
 
-All primary headline PSNR numbers below are **missing-pixel PSNR** (error over skipped/masked pixels only) scored through unmodified `starter_kit/evaluate.py --manifest` (starter-kit commit `1f534a2`, Kalinin Group 2026, SHA-256 pinned), reported first; **whole-image PSNR** (`evaluate.py` `full_PSNR`, Eq. 4 of Ayar et al., 2025, error over all pixels including measured ones) is reported second for every method. Every method pastes measured pixels back unchanged (`max |recon[~mask] - gt[~mask]| = 0.0` counts), so `full_PSNR = PSNR - 10*log10(missing_fraction)` exactly up to `.6g` formatting precision. All results are **`development` (4 timestamped sequences, earlier looks per `BLIND_LOOKS.md`; 0 blind server looks; 4-sequence bootstrap disclosed: `N_seq = 4` draws from `4^4 = 256` ordered draws, 35 distinct multisets; `10,000` resamples, seed `20261217`)**. For the candidate headline `pvs_rows__ayar_paper_a1a0w_flip4_obsres_routed_bih`, the Ayar et al. (2025) Partial-CNN component uses flip-trained weights (the same flips as `pconv_k3` and `drunet_ft`), which I chose after comparing both versions on these same 4 development sequences under a pre-registered bar; the no-flip version is shown beside it. On top of that flip-trained stage, I also chose two further additions on these same 4 development sequences (sequence-grouped K=3 folds) under pre-registered keep bars (`PREREG_NEXT.md`, `PREREG_NEXT6.md`): 4-flip test-time averaging and a 2/3 A1 + 1/3 A0 weighted ensemble with damped observed-row bias correction (Gaussian smoothing along the fast axis, `sigma_x = 8.0` px, `gamma = 0.50`). Every judge-facing table and number is asserted directly against raw `.csv.gz` logs by `pvs_hw/replay_pvs_hw.py`, `side_102_pvs_vs_ayar/routed_next6/replay_routed_next6.py`, `side_102_pvs_vs_ayar/routed_next/replay_routed_next.py`, `side_102_pvs_vs_ayar/replay_routed_a1.py`, `side_102_pvs_vs_ayar/replay_pvs_vs_ayar.py`, and `side_102b/ayar_faithful/replay_ayar_faithful.py` (exit non-zero on mismatch).
+*Figure 1. Method overview on live-cell frame 12 (prior: frame 11). (a) Adaptive row planning focuses lines on the cell; gaps of 1 to 3 rows route to the flip-averaged network ensemble and bands of 4 or more rows route to biharmonic fill (25% mask shown; 50% scans have 0.00% wide bands). Calibration on a separate classical spatial filler yields per-pixel 90% error bounds from verification lines. (b) Baseline Ayar et al. (2025) applies one unrouted network to a fixed mask without adaptation or error bounds.*
 
-| Question | Evidence | Headline (`development`, missing-pixel first / whole-image second) |
-|---|---|---|
-| **Candidate headline:** Routed PVS + 4-flip 2/3 A1 + 1/3 A0 author-network ensemble with damped observed-row bias correction (`pvs_rows__ayar_paper_a1a0w_flip4_obsres_routed_bih`) at equal line-skipping hardware time? | 391 frames across 4 timestamped sequences (`development`, earlier looks; `PREREG_ROUTED_A1.md` @ `1f2d052`, `PREREG_NEXT.md`, `PREREG_NEXT6.md`; `MAX_RUN = 3` from Ayar et al. 2025 SI Table S2, zero tuning; 0 overshoots, `Meas. max \|Δ\| = 0.0`) | **50% line budget (`B50`, `T=100.0`):** **`44.643 dB` missing** (pooled 391-frame stdout `44.032 dB`) / **`47.259 dB` whole-image** (pooled `46.631 dB`), beating the previous no-flip routed headline (`pvs_rows__ayar_paper_routed_bih` `44.452 / 47.068`) by **`+0.191 dB` `[+0.129, +0.249]`** (`4/4` seqs, `353/391` frames), previous PVS (`pvs_shipped` `43.242 / 45.858`) by **`+1.401 dB` `[+1.172, +1.657]`** (`4/4` seqs, `390/391` frames; pooled `+1.402 [+1.156, +1.624]`), `uniform__ayar_paper` (`42.590 / 45.306`) by **`+2.053 dB` `[+1.714, +2.530]`** (`4/4` seqs), `pvs_rows__biharmonic` (`43.307 / 45.923`) by **`+1.336 dB` `[+1.132, +1.504]`** (`4/4` seqs), and `uniform__bridge` (`40.690 / 43.406`) by **`+3.954 dB` `[+3.402, +4.411]`** (`4/4` seqs). **25% line budget (`B25`, `T=50.0`):** **`39.854 dB` missing** (pooled `39.178 dB`) / **`40.892 dB` whole-image** (pooled `40.210 dB`), beating no-flip routed (`39.833 / 40.871`) by **`+0.021 dB` `[+0.010, +0.027]`** (`4/4` seqs, `298/391` frames) and `pvs_shipped` (`39.440 / 40.477`) on the equal-sequence mean by **`+0.415 dB`**, 95% 4-seq bootstrap CI **`[+0.095, +0.718]`** (`3/4` seqs, `311/391` frames), **while the frame-pooled cluster-bootstrap CI spans 0 (`+0.121 dB`, `[-0.043, +0.764]`)** due to 270-frame `seq_2020_06_09_11` (`-0.067 dB`); beats `pvs_rows__biharmonic` (`39.615 / 40.653`) by **`+0.239 dB` `[+0.169, +0.302]`** (`4/4` seqs) and `uniform__biharmonic` (`38.715 / 39.767`) by **`+1.139 dB` `[+0.349, +1.929]`** (`4/4` seqs), **ties** the strongest equal-time uniform arm `uniform__ayar_10recipe` (`39.410 / 40.461`) at **`+0.444 dB` `[-0.639, +1.528]`** missing / **`+0.431 dB` `[-0.644, +1.506]`** whole-image (`2/4` seqs; `uniform__ayar_paper` `29.261 / 30.312` runs unrouted at B25 where 31/42 gaps have `L=4 > 3`, so routed-vs-unrouted is not an equal-wrapper contrast; routed-uniform was not run), and **loses** to the starter-kit `undersampled_4x` mask with the Ayar et al. (2025) Partial-CNN (`org_default__ayar_paper` `41.441 / 42.690`, which uses `56.37` line-times = `+12.7%` more time than `T=50.0` under assumed `TimeModel(k_y=0.01, k_s=0.05)`) by **`-1.586 dB` `[-1.893, -1.027]`** missing / **`-1.798 dB` `[-2.103, -1.241]`** whole-image (`0/4` seqs). On the 3 development stale-prior sequences (153 frames, scored 8 times), leads `3/3` over `pvs_shipped` at B50 (`38.941`) and B25 (`34.059 dB`; no-flip `38.676 / 34.087 dB`), and wins `3/3` over `uniform__ayar_paper` at B50 (`37.605`; wins `seq_gwy_0xx_2` `35.158` vs `35.036`, `+0.123 dB`; earlier no-flip routed A0 led `2/3`, losing `seq_gwy_0xx_2` by `-0.094 dB`). |
-| How does online PVS compare on **all 4 LOSO profiles** (including **Hopping SICM**)? | Same 391 frames, 4 timestamped sequences (`development`, earlier looks; LOSO; 0 overshoots, 0 fixed-hop crashes; `Meas. max \|Δ\| = 0.0`) | **Line-skipping (previous PVS bridge fill `pvs_shipped`):** **50%** `43.24 dB` missing / `45.86 dB` whole-image (pooled `42.63 dB`; `+2.55 dB` vs Uniform `40.69 / 43.41`, `+2.24 dB` vs Rot+Fused `41.00 / 43.75`, `+0.97 dB` vs SLADS-style ERD `42.28 / 44.91`, `+2.51 dB` vs GP/Kriging `40.74 / 43.45`, `4/4` seqs); **25%** `39.44 / 40.48 dB` (`+1.38 dB` vs Uniform `4/4` seqs; `+0.12 dB` vs Rot+Fused `3/4` seqs [post-V1→V2 redesign, seq-CI spans 0]; `+0.40 dB` vs SLADS-style `2/4` seqs). **Hopping SICM:** **50%** `48.93 / 49.41 nr0 dB` missing / `51.75 dB` whole-image (`+5.28 dB` vs Uniform, `+4.40 dB` vs Rot+Fused, `+5.24 dB` vs GP/Kriging); **25%** `43.89 / 44.08 nr0 dB` missing / `45.04 dB` whole-image (`+2.64 dB` vs Uniform, `+1.55 dB` vs Rot+Fused). **Hopping loss:** `slads_erd` (SLADS-style heuristic ERD, no trained regression) beats PVS on hopping across `4/4` sequences (`53.30 dB` missing / `56.07 dB` whole-image [`+4.37 dB`] at 50%; `45.21 / 46.35 dB` [`+1.32 dB`] at 25%). |
-| Can skipped pixels be calibrated on **steep cell edges** under **equal-footing UQ**? | 3-group reconstruction-gradient split-conformal calibration (zero GT for stratification) applied to **both** `pvs_shipped` (online audit) and **every** scan baseline (offline LOSO on 3 other seqs), 391 frames | **Pre-registered two-part bar (`PREREG_V2.md`: overall `0.90 ± 0.01` AND steep-10% `>= 0.85`):** PVS passes 3 of 4 profiles and **misses the overall half at Hopping 25%** — Line-skip 50% `0.902` (PASS) / `0.892` (PASS, global max single-px err `98.1%`); Line-skip 25% `0.899` (PASS) / `0.863` (PASS, global max `98.2%`); Hopping 50% `0.899` (PASS) / `0.877` (PASS, global max `75.8%`); Hopping 25% **`0.886` (FAIL, `< 0.89`)** / `0.862` (PASS, global max `97.7%`). With equal-footing offline 3-group LOSO calibration, `slads_erd` passes both halves on Hopping 50% (`0.894 / 0.855`) and Hopping 25% (`0.909 / 0.863`), while offline baselines drift slightly below `0.89` overall on Line-skip 50% (`0.887`). *(Conformal UQ intervals were not recomputed for the routed filler arm.)* |
-| Does PVS survive **retract-height hop time (`phi_z > 0`), non-rigid motion, creep, scars & emerging bumps**? | Tier B stress suite (every table backed by raw `.csv.gz` logs) | Equal retract-weighted time (`phi_z = 0.6`, 48 frames): **`+4.07 dB`** fixed safe retract (`0` crashes) and **`+3.33 to +4.43 dB`** adaptive retract (`5×–14×` fewer crashes than Uniform, but adaptive PVS still crashes `112–1,372` times in 48 frames = `2.3–28.6` crashes/frame; only fixed safe retract `255.1–260.2 s` at 50% is 0-crash). Line-skip 50% under edge scars/drops: **`+1.09 dB`** (0 exceptions); piezo creep + offsets: **`+2.65 to +2.73 dB`**; injected 10%/12 px flat-area bumps flagged **`82.3%`** (`195/237`); single-core decision latency (median of frame medians): **`0.074 ms/line`**, **`2.20 µs/hop`**. |
-| Best static filler on **ALL 10 official `scar.py` CLI recipes**? | 5,900 cases (590 images × 10 official recipes, `--seed 2026`), exact equal-footing `ungated` & `gated`, `clip_to_obs=False`, `tta=False`, sequence-grouped K=3 (`development`; `Meas. max \|Δ\| = 0.0`) | Starter **`biharmonic`** wins overall (**`35.384 dB` missing / `41.306 dB` whole-image ungated**; `35.655 / 41.577 dB` gated; `36.117 / 36.397 nr0`) over **all three scratch-trained re-implementations of the Ayar et al. (2025) Partial-CNN** (Fig. S2b, trained from scratch here; not the paper's own weights/numbers; no comparison changes sign or turns into a tie when flips are added): **`ayar2025_pcnn_10recipe` (row b, no flips, hard 300 s stop)** `34.830 / 40.752 dB` ungated (`-0.554 dB` `[-1.333, -0.079]` loss vs `biharmonic`; `34.848 / 40.771 dB` gated), **`ayar2025_pcnn_paper` (row a, paper row masks, no flips, hard 1,500 s stop, no plateau on 0/3 folds)** `24.456 / 30.379 dB` ungated (`-10.927 dB` `[-11.484, -9.525]` loss vs `biharmonic`; `24.361 / 30.284 dB` gated), and **`ayar2025_pcnn_paper_flips` (Ayar et al., 2025 network, trained with the same random flips as `pconv_k3` and `drunet_ft`; development, K=3; equal steps `10,449 / 12,199 / 11,937`, primary `ungated` only)** `24.703 / 30.626 dB` ungated (`-10.680 dB` `[-11.315, -9.235]` loss vs `biharmonic`; `+0.247 dB` `[+0.089, +0.343]` win vs no-flip row a, 3/3 folds), as well as `drunet_ft` (`34.288 / 40.210` ungated; `34.509 / 40.431` gated), `kalman_rts` (`33.715 / 39.637`), my variant `pconv_k3` (`33.046 / 38.968` ungated; `33.254 / 39.177` gated), and `linear` (`32.097 / 38.020`). **Paper-like whole-image & missing-pixel test (590 images, 30–35% random rows, ≤3 consecutive, `development`):** no-flip row a reaches **`43.919 dB` whole-image** (`39.036 dB` missing; `+1.295 dB` `[+1.026, +1.504]` win vs `biharmonic` `42.624 dB`, `+1.318 dB` vs `linear` `42.601 dB`), equal-flip `ayar2025_pcnn_paper_flips` reaches **`44.022 dB` whole-image** (`39.139 dB` missing; `+1.398 dB` `[+1.135, +1.549]` win vs `biharmonic`, `+1.421 dB` vs `linear`) and **ties no-flip row a (`+0.103 dB`, 95% CI `[-0.030, +0.217]`, 3/3 folds positive)**, and row b reaches `43.255 dB` (`+0.630 dB` vs `biharmonic`). All OOF `cov90` hit `0.896–0.905`. *(Paper-reported reference, Ayar et al. 2025, PMC12716206 Eq. 4–5 whole-image PSNR on their unreleased 815-image `256×256` corpus, not comparable to Zenodo 24306933: `43 dB` / MSE `1.5e-4` / SSIM `0.99` on one real fixed-cell SH-SY5Y 30%-masked partial-scan vs full-scan pair [Results 2.3, Fig. 3c–d]; `39.30 dB` / MSE `8e-5` / SSIM `0.9919` on fixed-cell Partial-Scan vs full-scan [Fig. 3f].)* |
-| Best static filler on **5 row-skipping masks**? | 2,950 out-of-fold cases (590 images × 5 row-skipping masks: 2 `scar.py` recipes by name, 1 by content, 2 row fractions I chose), K=3 sequence-grouped (`development`) | Retrained **`pconv_k3` (my variant, inspired by Ayar et al., 2025)**: **`37.914 dB`** (`+0.263 dB` over `drunet_ft` `37.652`, 95% seq-CI `[+0.153, +0.328]`; `kalman_rts 37.290`, `biharmonic 36.706`). `drunet_ft`: best SSIM `0.9807` & spectrum error `0.104`. CRPS tie (`0.339` vs `0.342%` of range). |
-| Reference hopping-only upper bound (fixed-pixel budget, whole-image PSNR)? | 45 development frames (3 sequences, 3 local looks per `BLIND_LOOKS.md` §4.2), matched pixel count (`predict_to_omit/`, clearly separated appendix) | One-pass Mode 1: `+8.50 dB` mean (`53.10` vs `44.59` whole-image dB, 43/45 vs each baseline, 42/45 vs per-frame best); two-pass Mode 2: `+19.56 dB` (`64.15`). Drift control: naive Mode 2 degrades at `>= 2 px`; rigid registration recovers 4–8 px at the cost of false shifts at 0 px (`-8.71 dB` at 50%, `-3.35 dB` at 25%). |
+[Summary PDF](SUMMARY.pdf) · [2-minute video](https://github.com/iamkucuk/mic3-adaptive-sicm-scan/releases/download/v1.0-submission/track-1.2-video.mp4) · [75 s demo clip](spikes/1.2-epfl-inpainting/submission_pack/demo_capture_75s.mp4) · [EPFL SICM data (Zenodo 24306933)](https://zenodo.org/records/24306933) · [Full results](docs/results.md)
 
-### Equal-footing line-skipping comparison (`development`, 4 sequences, 391 frames, earlier looks)
+---
 
-All arms share identical equal-hardware-time line-skipping budgets (assumed `TimeModel(k_y=0.01, k_s=0.05)` line-time stride costs, `0` overshoots, `Meas. max |Δ| = 0.0`, unmodified `evaluate.py`). Full 11-arm factorial + per-method config table (budget, row choice, filler, training data, wall-clock): [spikes/1.2-epfl-inpainting/README.md](spikes/1.2-epfl-inpainting/README.md) §1 and [pvs_hw/RESULTS.md](spikes/1.2-epfl-inpainting/pvs_hw/RESULTS.md) §0.
+## Results
 
-| Budget | Arm (`development`, 4 seqs / 391 frames) | Missing PSNR mean4 (dB) | Whole-img PSNR mean4 (dB) | Δ vs `pvs_shipped` [95% 4-seq CI] (Seqs) | Frame-Pooled Δ [95% CI] | Fill med ms |
-|---|---|---:|---:|---|---|---:|
-| **50%** (`T=100`) | **`pvs_rows__ayar_paper_a1a0w_flip4_obsres_routed_bih` (headline: 2/3 A1 + 1/3 A0 4-flip + obs-row bias corr.)** | **44.643** | **47.259** | **`+1.401 [+1.172, +1.657]` (4/4)** | `+1.402 [+1.156, +1.624]` | 57.0 |
-|  | `pvs_rows__ayar_paper_routed_bih` (previous headline, no-flip A0) | 44.452 | 47.068 | `+1.210 [+1.037, +1.438]` (4/4) | `+1.168 [+1.040, +1.412]` | 22.1 |
-|  | `pvs_shipped` (previous PVS fill) | 43.242 | 45.858 | baseline (`0.000`) | baseline (`0.000`) | 42.6 |
-|  | `pvs_rows__biharmonic` | 43.307 | 45.923 | `+0.065 [-0.003, +0.154]` (3/4) | `+0.015 [-0.021, +0.155]` | 98.4 |
-|  | `pvs_rows__ayar_paper` (author row a, unrouted) | 44.452 | 47.068 | `+1.210 [+1.037, +1.438]` (4/4) | `+1.168 [+1.040, +1.412]` | 5.4 |
-|  | `pvs_rows__ayar_10recipe` (author row b) | 43.883 | 46.499 | `+0.641 [+0.207, +1.074]` (3/4) | `+0.477 [+0.227, +1.115]` | 5.4 |
-|  | `pvs_closedloop__ayar_paper` (closed-loop prior) | 44.444 | 47.061 | `+1.202 [+1.024, +1.451]` (4/4) | `+1.176 [+1.011, +1.414]` | 5.7 |
-|  | `uniform__ayar_paper` (uniform + author row a) | 42.590 | 45.306 | `-0.652 [-0.965, -0.340]` (0/4) | `-0.434 [-0.957, -0.254]` | 5.4 |
-|  | `uniform__ayar_10recipe` (uniform + author row b) | 42.025 | 44.741 | `-1.218 [-1.454, -0.819]` (0/4) | `-1.364 [-1.431, -0.974]` | 5.4 |
-|  | `uniform__biharmonic` | 40.895 | 43.611 | `-2.348 [-2.786, -1.824]` (0/4) | `-2.439 [-2.772, -2.187]` | 226.6 |
-|  | `uniform__bridge` | 40.690 | 43.406 | `-2.553 [-3.060, -1.997]` (0/4) | `-2.584 [-3.087, -2.349]` | 15.1 |
-| **25%** (`T=50`) | **`pvs_rows__ayar_paper_a1a0w_flip4_obsres_routed_bih` (headline: 2/3 A1 + 1/3 A0 4-flip + obs-row bias corr.)** | **39.854** | **40.892** | **`+0.415 [+0.095, +0.718]` (3/4)** | **`+0.121 [-0.043, +0.764]`** | 324.4 |
-|  | `pvs_rows__ayar_paper_routed_bih` (previous headline, no-flip A0) | 39.833 | 40.871 | `+0.394 [+0.074, +0.703]` (3/4) | `+0.096 [-0.070, +0.746]` | 416.2 |
-|  | `pvs_shipped` (previous PVS fill) | 39.440 | 40.477 | baseline (`0.000`) | baseline (`0.000`) | 37.1 |
-|  | `pvs_rows__biharmonic` | 39.615 | 40.653 | `+0.176 [-0.187, +0.453]` (3/4) | `-0.151 [-0.333, +0.486]` | 264.6 |
-|  | `pvs_rows__ayar_paper` (author row a, unrouted) | 22.953 | 23.991 | `-16.487 [-19.860, -12.736]` (0/4) | `-17.789 [-19.745, -12.360]` | 5.3 |
-|  | `pvs_rows__ayar_10recipe` (author row b) | 39.484 | 40.522 | `+0.045 [-0.995, +1.084]` (2/4) | `-0.617 [-0.954, +1.109]` | 5.2 |
-|  | `pvs_closedloop__ayar_paper` (closed-loop prior) | 24.472 | 25.490 | `-14.968 [-18.204, -11.731]` (0/4) | `-16.402 [-17.935, -11.188]` | 5.7 |
-|  | `uniform__ayar_paper` (unrouted; 31/42 gaps `L=4 > 3` — unequal wrapper) | 29.261 | 30.312 | `-10.179 [-12.881, -7.477]` (0/4) | `-11.721 [-12.766, -6.955]` | 5.3 |
-|  | `uniform__ayar_10recipe` (uniform + author row b) | 39.410 | 40.461 | `-0.029 [-1.416, +1.357]` (2/4) | `-0.793 [-1.347, +1.370]` | 5.3 |
-|  | `uniform__biharmonic` | 38.715 | 39.767 | `-0.724 [-1.816, +0.368]` (2/4) | `-1.358 [-1.739, +0.308]` | 521.9 |
-|  | `uniform__bridge` | 38.057 | 39.109 | `-1.382 [-2.532, -0.232]` (0/4) | `-1.811 [-2.639, -0.309]` | 12.9 |
+All numbers below are `development` (391 frames across 4 timestamped live-cell sequences of 43, 21, 270, and 57 frames, scored 8 times during method selection; 0 blind server looks; see [BLIND_LOOKS.md](BLIND_LOOKS.md)). Every method runs through the unmodified evaluation script with zero budget overshoots and measured pixels copied back unchanged. Missing-pixel PSNR scores only skipped pixels; whole-image PSNR scores all pixels (Eq. 4 of Ayar et al., 2025). Table values are equal means over the 4 sequences, paired with 95% four-sequence cluster-bootstrap intervals (10,000 resamples from 256 ordered draws, seed 20261217). All Ayar et al. (2025) network rows use my scratch-trained re-implementation rather than the authors' released weights.
 
-### Learned-filler training parity (data, masks, initialisation, augmentation & steps)
+Command to print this table from committed per-frame logs (CPU only, standard-library Python 3, 0.22 s): `python3 -I spikes/1.2-epfl-inpainting/print_table1.py`
 
-| Learned Filler | Data & Masks | Initialisation | Training Augmentation (Flips, Crops, Mask Redraw) | Steps / Budget | Source (`file:line`) |
-|---|---|---|---|---|---|
-| `drunet_ft` | Zenodo 24306933 K=3 OOF (`143/303/144`); 6 fixed row-skipping masks/img | Pretrained `drunet_gray.pth` (`deepinv/drunet`, DPIR natural-image weights, 32.6M params) | Random h-flip (`p=0.5`) + v-flip (`p=0.5`) per batch; random `128x128` crop; 6 fixed precomputed row-skipping masks/img (no redraw) | 15 epochs (900 s nominal/fold; 237.9 / 154.3 / 240.3 s) | `drunet_fwsp_k3/colab_drunet_fwsp_k3.py:59,136-137,172,174,212,231-235,250-255,411-416,514` |
-| `pconv_k3` (my variant) | Zenodo 24306933 K=3 OOF (`143/303/144`); 5/9/18 fixed row/band/run masks/img | From scratch (PyTorch default random init, seed 102, ~6.8M params) | Random h-flip (`p=0.5`) + v-flip (`p=0.5`) per sample; random `160x192` crop (reflect-pad if smaller); 5/9/18 fixed precomputed row/band/run masks/img (no redraw) | Fixed 12+3 epochs/fold | `fairness_k3_pconv/run_k3_pconv.py:50,54,173-190`; `pvs_hw/train_pconv_k3_cuda.py:39,43,99-114`; `train_pconv_colab.py:110-120,185-221` |
-| `ayar2025_pcnn_paper` (row a, Ayar et al. 2025 network, no flips) | Zenodo 24306933 K=3 OOF (`143/303/144`, 80/20 inner val); fresh 30–35% row masks (`<=3` consec)/step | From scratch (`xavier_uniform_` / Glorot-uniform, zero bias, seed 102, 3,872,769 params) | **No flips** (paper states no augmentation); full frame if ÷8, random `192x288` crop only on `200x300`; **fresh 30–35% random row mask (`<=3` consec) redrawn/step** | `10449 / 12199 / 11937` steps (hard 1,500 s/fold) | `side_102b/ayar_faithful/model_ayar_faithful.py:56-60`; `train_ayar_faithful.py:21,57,70-92,172-178,475` |
-| `ayar2025_pcnn_paper_flips` (Ayar et al. 2025 network, trained with the same random flips as `pconv_k3` and `drunet_ft`; development, K=3) | Zenodo 24306933 K=3 OOF (`143/303/144`, identical fit/val/test seqs to row a); fresh 30–35% row masks (`<=3` consec)/step | From scratch (`xavier_uniform_` / Glorot-uniform, zero bias, seed 102, 3,872,769 params; identical init hash to row a) | **Random h-flip (`p=0.5`) + v-flip (`p=0.5`) per sample** (same flips as `pconv_k3` and `drunet_ft`); full frame if ÷8, random `192x288` crop only on `200x300`; **fresh 30–35% random row mask (`<=3` consec) redrawn/step** | `10449 / 12199 / 11937` steps (= row a; 1,265 / 1,518 / 1,473 s) | `side_102_aug/aug_flips/logs/train_paper_fold_{0,1,2}.jsonl` (`cc7c5ac`); `side_102b/ayar_faithful/model_ayar_faithful.py:56-60` |
-| `ayar2025_pcnn_paper_rot8` (A2 author + rot8, row mask drawn after rotation, 2 of 3 folds (6 of 18 sequences), partial, fold 0 running after the freeze) | Zenodo 24306933 K=3 OOF **folds 1 & 2 only** (`303/144`, 6 of 18 seqs; 447 paper-like / 4,470 10-recipe cases; pre-registered bar not met) | From scratch (`xavier_uniform_` / Glorot-uniform, zero bias, seed 102, 3,872,769 params; identical init hash to row a) | **8-mode dihedral rotation/flip (`--aug rot8`)** on full image, crop (`192x288` on `200x300`), then **fresh 30–35% row mask (`<=3` consec) drawn after rotation** (paper-like `44.888 / 40.001 dB`, same-6-seq A2−A0 `+0.100 [-0.116, +0.454]`; 10-rec `25.349 / 31.281 dB`, A2−A0 `+0.423 [+0.152, +0.559]`) | `n/a / 12199 / 11937` steps (folds 1 & 2 on Colab L4; fold 0 not run) | `side_102_aug/aug_rot8/logs/train_paper_fold_{1,2}.jsonl` (`4970ba9`); `side_102b/ayar_faithful/model_ayar_faithful.py:56-60` |
-| `ayar2025_pcnn_10recipe` (row b, author network, no flips) | Zenodo 24306933 K=3 OOF (`143/303/144`, full train fold); 10 fixed official `scar.py` masks/img | From scratch (`xavier_uniform_` / Glorot-uniform, zero bias, seed 102, 3,872,769 params) | **No flips** (paper states no augmentation); full frame if ÷8, random `192x288` crop only on `200x300`; **10 fixed official-recipe masks/img** (no redraw) | `2714 / 2697 / 2617` steps (hard 300 s/fold) | `side_102b/ayar_faithful/model_ayar_faithful.py:56-60`; `train_ayar_faithful.py:21,57,123-132,186,194-200,475` |
+| Method (development, 4 sequences, 391 frames) | Scanned rows (%) | Missing PSNR (dB, higher is better) | Whole PSNR (dB, higher is better) | Routed ensemble gain (dB, 95% interval, sequences won) |
+|---|---:|---:|---:|---|
+| **50% scan-time budget (100.0 of 200 line-times)** | | | | |
+| **Adaptive scanner + routed network ensemble** | **45.0** | **44.643** | **47.259** | Reference |
+| Adaptive scanner + biharmonic fill | 45.0 | 43.307 | 45.923 | +1.336 [+1.132, +1.504] (4 of 4) |
+| Adaptive scanner + spatial filler | 45.0 | 43.242 | 45.858 | +1.401 [+1.172, +1.657] (4 of 4) |
+| Uniform row skipping + Ayar et al. (2025) network | 46.5 | 42.590 | 45.306 | +2.053 [+1.714, +2.530] (4 of 4) |
+| Uniform row skipping + biharmonic fill | 46.5 | 40.895 | 43.611 | +3.749 [+3.208, +4.129] (4 of 4) |
+| **25% scan-time budget (50.0 of 200 line-times)** | | | | |
+| **Adaptive scanner + routed network ensemble** | **21.1** | **39.854** | **40.892** | Reference |
+| Adaptive scanner + biharmonic fill | 21.1 | 39.615 | 40.653 | +0.239 [+0.169, +0.302] (4 of 4) |
+| Adaptive scanner + spatial filler | 21.1 | 39.440 | 40.477 | +0.415 [+0.095, +0.718] (3 of 4) |
+| Uniform row skipping + Ayar et al. (2025) network (10-recipe) | 21.5 | 39.410 | 40.461 | +0.444 [-0.639, +1.528] (2 of 4, tie) |
+| Uniform row skipping + biharmonic fill | 21.5 | 38.715 | 39.767 | +1.139 [+0.349, +1.929] (4 of 4) |
+| Uniform row skipping + spatial filler | 21.5 | 38.057 | 39.109 | +1.797 [+0.896, +2.937] (4 of 4) |
 
-*(Classical baselines `linear`, `biharmonic`, `kalman_rts`, `pvs_shipped`, and `slads_erd` have no learned weights or training augmentation.)*
+![Headline missing and whole PSNR comparison and 95% bootstrap gain intervals at 50% and 25% scan time](spikes/1.2-epfl-inpainting/submission_pack/figures/fig3_headline_comparison.png)
 
-## Explicit limits, redesign disclosures, units & modality scope
+*Figure 2. Equal-time accuracy across 391 development frames (4 sequences). (a) Missing-pixel and whole-image PSNR at 50% and 25% scan-time budgets. (b) Paired missing-pixel gains of the adaptive routed ensemble with 95% four-sequence cluster-bootstrap intervals (open circle marks a tie).*
 
-- **4-sequence bootstrap, development selection & 25% frame-pooled sensitivity (`development`, earlier looks):** All primary headline numbers come from `N_seq = 4` timestamped sequences (`43, 21, 270, 57` frames; earlier looks per `BLIND_LOOKS.md`). A 4-sequence cluster bootstrap (`10,000` resamples, seed `20261217`) draws from `4^4 = 256` ordered draws (`35` distinct multisets). At 25% line budget, `pvs_rows__ayar_paper_a1a0w_flip4_obsres_routed_bih` beats `pvs_shipped` on the equal-sequence mean (`+0.415 dB`, 95% 4-seq CI `[+0.095, +0.718]`, `3/4` seqs, `311/391` frames; previous no-flip routed `+0.394 [+0.074, +0.703]`), **while the frame-pooled cluster-bootstrap CI spans 0 (`+0.121 dB`, `[-0.043, +0.764]`)** because 270-frame `seq_2020_06_09_11` (69% of frames) is `-0.067 dB`. For the routed headline, the Ayar et al. (2025) Partial-CNN component uses flip-trained weights (the same flips as `pconv_k3` and `drunet_ft`), which I chose after comparing both versions on these same 4 development sequences under a pre-registered bar; the no-flip version is shown beside it. I also chose both subsequent additions, 4-flip test-time averaging (`PREREG_NEXT.md`) and the 2/3 A1 + 1/3 A0 weighted ensemble with damped observed-row bias correction (`PREREG_NEXT6.md`), on development data (sequence-grouped K=3 folds across these same 4 sequences); keep-bar margins at 25% budget are small (`+0.003 dB` whole-image and missing-pixel over the 4-flip control, 95% 4-seq CI `[+0.002, +0.006]`, and on the 3 development stale-prior sequences at 25% the new arm drops `-0.063 dB` on `seq_gwy_xx_256` vs the 4-flip control).
-- **Hopping-mode loss to SLADS-style heuristic ERD & Hopping-25 UQ miss:** On hopping SICM, `slads_erd` (heuristic gradient + local-variance ERD, no trained regression) beats PVS on `4/4` sequences (`53.30` vs `48.93 dB` [`-4.37 dB`] at 50%; `45.21` vs `43.89 dB` [`-1.32 dB`] at 25%) and passes both coverage bars (`0.894 / 0.855` and `0.909 / 0.863`), whereas PVS misses overall coverage at Hopping 25% (`0.886 < 0.89`, steep `0.862`). Conformal UQ intervals were computed on `pvs_shipped`, not yet on the routed filler.
-- **Closed-loop & X-scanner note:** At 50% line budget, closed-loop `pvs_closedloop__ayar_paper` (using Ayar row a's reconstruction as the next frame's prior) ties open-loop `pvs_rows__ayar_paper` (`44.444` vs `44.452 dB`, `-0.008 [-0.041, +0.024]`, `2/4` seqs). At 25%, the routed headline and control arms were evaluated open-loop on `pvs_shipped` masks (closed-loop B25 routed was not run). All masks are applied **retrospectively** to completed scans: **no closed-loop scan was executed on a real X/Y piezo scanner**. Ayar et al. (2025, PMC12716206 Results 2.3, Fig. 3f) report **28.86 dB whole-image PSNR** (MSE `0.0013`, SSIM `0.8619`) between two consecutive full scans of a fixed sample.
-- **Ayar et al. (2025) Partial-CNN weights & training-footing limit (initialisation & augmentation):** `ayar2025_pcnn_paper` (row a, no flips), `ayar2025_pcnn_paper_flips` (A1, Ayar et al., 2025 network trained with the same `p=0.5` random h/v flips as `pconv_k3` and `drunet_ft` at equal steps `10,449 / 12,199 / 11,937`, `cc7c5ac`), and `ayar2025_pcnn_10recipe` (row b, no flips) are **my scratch-trained re-implementations** of Ayar et al. (2025) Partial-CNN (Fig. S2b, 3,872,769 params, trained from scratch OOF K=3, ported from `fb0f080` and `cc7c5ac`), **not** the paper's own released weights or numbers; row a and A1 reached **no validation plateau** (0 of 3 folds within ±1%, trained on row masks `<= 3` consecutive rows only with `8,203,233` no-support hole px in 2D holes) and row b used a **different stop rule** (hard 300 s wall-clock stop). **Disclosed training-footing limit:** `drunet_ft` uses pretrained `drunet_gray.pth` weights and `p=0.5` horizontal/vertical flips + `128x128` random crops (`pconv_k3` is from scratch with `p=0.5` h/v flips + `160x192` random crops); `ayar2025_pcnn_paper_flips` matches those random flips at equal steps while the no-augmentation Ayar et al. (2025) rows follow the paper recipe (no flips; random `192x288` crop only for `200x300` frames). Full per-method config tables: [spikes/1.2-epfl-inpainting/README.md](spikes/1.2-epfl-inpainting/README.md) §1 & §3.1, [pvs_hw/RESULTS.md](spikes/1.2-epfl-inpainting/pvs_hw/RESULTS.md) §0.3 & §5.3, and [side_102b/RESULTS_AYAR_FAITHFUL.md](spikes/1.2-epfl-inpainting/side_102b/RESULTS_AYAR_FAITHFUL.md) §6.
-- **B25 equal-footing uniform tie & over-budget `undersampled_4x` loss (`development`):** At 25% line budget, Routed Predict-Verify-Skip **ties** the strongest equal-time uniform arm (`uniform__ayar_10recipe` `39.410 / 40.461 dB`: `+0.444 dB` `[-0.639, +1.528]` missing / `+0.431 dB` `[-0.644, +1.506]` whole-image, `2/4` seqs); `uniform__ayar_paper` (`29.261 / 30.312 dB`) was run unrouted on 4-row uniform gaps (`31/42` gaps `L=4 > 3`) and is not an equal-wrapper baseline at B25 (routed-uniform was not run). Against the fixed `scar.py` `undersampled_4x` mask filled by the Ayar et al. (2025) Partial-CNN (`org_default__ayar_paper`, `41.441` missing / `42.690 dB` whole-image, `side_102_pvs_vs_ayar/results/org_default_per_frame.csv.gz`), the B25 routed headline **loses** by **`-1.586 dB` `[-1.893, -1.027]`** missing / **`-1.798 dB` `[-2.103, -1.241]`** whole-image (`0/4` seqs); that fixed mask uses **`56.37` line-times (`+12.7%` over `T=50.0`)** under the assumed stride-cost model (`k_y=0.01, k_s=0.05` line-times; assumed, no measured source; at `k_y=k_s=0` it uses exactly `50.0`). At B50 (`undersampled_2x`, `105.94` line-times = `+5.9%` over `T=100.0`), the routed headline beats `org_default__ayar_paper` (`39.500 / 42.511 dB`) by `+5.143 [+3.790, +6.569]` missing-pixel (`4/4` seqs).
-- **V1 → V2 redesign on the same 4 LOSO test sequences:** In V1 (`31e6d22`), PVS Line-skip 25% scored `38.751 dB` vs `uniform_rotating_fused` `39.323 dB` (`Δ = -0.571 dB`). Commit `fa4904e` redesigned `pvs.py` (budget-proportional 5% audit lines, scale-invariant surprise, severe-loss scar wake-up) and re-scored the same 4 sequences: Line-skip 25% `pvs_shipped` rose to `39.440 dB` (`Δ = +0.117 dB`, seq-CI spans 0; Line-skip 50% `42.984 → 43.242 dB`; Hopping 50% `48.973 → 48.929`; Hopping 25% `43.886 → 43.894`). On the **3 development untimestamped stale-prior sequences (153 frames, not used for tuning; scored 8 times per `BLIND_LOOKS.md`)**, `pvs_rows__ayar_paper_a1a0w_flip4_obsres_routed_bih` (`38.941` B50 / `34.059` B25) and no-flip `pvs_rows__ayar_paper_routed_bih` (`38.676` B50 / `34.087` B25) lead `3/3` sequences over `pvs_shipped` (`37.706` / `33.745`) and `pvs_rows__biharmonic` (`37.912` / `33.908`); against `uniform__ayar_paper` at `B50` (`37.605` mean), the current headline wins **`3/3` sequences** (`seq_gwy_0xx_2`: `35.158` vs `35.036`, `+0.123 dB`), whereas no-flip routed A0 leads `2/3` (losing `seq_gwy_0xx_2` at `34.942` vs `35.036`, `-0.094 dB`), and `pvs_shipped` alone trails `Rot+Fused` (`34.036`) and `SLADS-style` (`33.965`) at B25.
-- **Units, wall-clock, hop-rate anchor & crash safety:** Zenodo `24306933` (590 live-cell SICM scans) stores per-frame min-max display-stretched `uint16` (`0..65535`) / `uint8` (`0..255`) images with **no calibrated nm/µm Z-scale metadata** (steep-edge P95 error `1.95%–6.67%`; global single-pixel max `75.8%–98.2%`). Median fill latencies for the current routed headline (`57.0 ms` B50 GPU across 4 flips × 2 networks; `324.4 ms` B25 CPU biharmonic + GPU) and earlier no-flip routed A0 (`22.1 ms` B50 GPU; `416.2 ms` B25 = `391.4 ms` 1-core CPU biharmonic + `25.8 ms` GPU) were measured on a shared remote GPU server. **Leitao et al. (2021)** (*ACS Nano* 15(11):17613–17622, DOI `10.1021/acsnano.1c05202`) report `1–2.5 kHz` hopping on smaller scans; the `8.33 ms/hop` (`~120 Hz`) anchor from `500 s` Zenodo frame timestamps is an upper bound that may include idle time. Closest conformal adaptive-scan prior art: **Ye et al. (2025)** (*Optics Express* 33(6):12269, DOI `10.1364/OE.542640`). Hopping PVS and Mode 1/2 require per-pixel XY positioning (jumps up to 8 px), whereas the SICM setup of Ayar et al. (2025) skips whole lines; in SICM only fixed safe retract (`0` crashes, `255.1–260.2 s` at 50%) is crash-free (simulated adaptive retract incurs `2.3–28.7` crashes/frame).
-- **Other baseline parity, modality scope & negative result:** `pconv_k3` is my Kalman-RTS-conditioned `PConvUNetUnc` variant trained from scratch (12+3 ep), whereas `drunet_ft` initializes from pretrained DRUNet weights (900 s nominal/fold, 15 ep in 237.9/154.3/240.3 s). The shared `detect_outlier_rows_2d` gate (`kalman_rts.py:188`) was tuned on single-split Val sequences overlapping K=3 folds 0 and 2 (`gated` regime only; `ungated` ranking is unaffected). Full-590 K=3 checkpoints are stored outside git. Zenodo `24306933` contains **590 real live-cell SICM scans and 0 real STEM images** (DCT-II Bragg-POCS `37.52 dB` vs Biharmonic `34.84 dB` is a synthetic hexagonal-lattice check only). FWSP weight-editing ablation (`drunet_fwsp_k3`): 34/2,950 edits accepted, 0 improved (`-0.078 dB`).
+Adaptive row choice supplies most of the 50% gain (+1.862 dB on a single unflipped network pass before ensembling and bias correction). Frame-pooled means across all 391 frames reach 44.032 dB missing / 46.631 dB whole at 50% (57.0 ms median GPU fill per frame) and 39.178 dB missing / 40.210 dB whole at 25% (324.4 ms median). On 3 untimestamped stale-prior sequences (153 frames), the routed ensemble beats uniform skipping with the Ayar et al. (2025) network on 3 of 3 sequences at 50% time (38.941 dB vs 37.605 dB).
 
-## Verify with no packages (pure Python stdlib, < 30 s)
+Calibrated error bounds and synthetic artifact tests were run on the classical spatial filler rather than the routed ensemble. Online split-conformal calibration reaches 0.902 overall coverage and 0.892 on steep edges at 50% scan time, and 0.899 overall and 0.863 on steep edges at 25%. Under synthetic scars and line dropouts, adaptive scanning leads uniform scanning by +1.09 dB and flags 82.3% (195 of 237) of injected bumps.
+
+Full tables for all 11 line-skipping arms, learned-filler training parity, hopping mode, calibration, stress tests, and static 3-fold benchmarks are in [docs/results.md](docs/results.md).
+
+## Reproduce
+
+Runs on CPU only using standard-library Python 3 (tested on Python 3.13.11), taking 0.22 s for the headline table after cloning.
 
 ```bash
-python3 -I -O spikes/1.2-epfl-inpainting/pvs_hw/replay_pvs_hw.py
-python3 -I -O spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/routed_next6/replay_routed_next6.py
-python3 -I -O spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/routed_next/replay_routed_next.py
-python3 -I -O spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/replay_routed_a1.py
-python3 -I -O spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/replay_pvs_vs_ayar.py
-python3 -I -O spikes/1.2-epfl-inpainting/side_102b/ayar_faithful/replay_ayar_faithful.py
-python3 -I -O spikes/1.2-epfl-inpainting/drunet_fwsp_k3/replay_k3.py --replay
-python3 -I -O spikes/1.2-epfl-inpainting/k3_drunet_uq/replay_k3_drunet_uq.py
-python3 -I -O spikes/1.2-epfl-inpainting/fairness_k3_pconv/replay_fairness_k3_pconv.py
-python3 -I -O spikes/1.2-epfl-inpainting/fairness_drift_control/replay_fairness_drift.py
+git clone --branch v1.0-submission https://github.com/iamkucuk/mic3-adaptive-sicm-scan
+cd mic3-adaptive-sicm-scan
+python3 -I spikes/1.2-epfl-inpainting/print_table1.py
 ```
 
-Live CPU execution spot-checks (needs `spikes/1.2-epfl-inpainting/requirements.txt`):
+Expected output:
+
+```text
+Table 1 recomputed from per-frame logs (development, 4 sequences, 391 frames)
+Method                                                          Rows %  Missing    Whole  Routed gain [95% interval] (sequences won)
+50% scan-time budget (100.0 of 200 line-times)
+  Adaptive scanner + routed network ensemble                      45.0   44.643   47.259  reference
+  Adaptive scanner + biharmonic fill                              45.0   43.307   45.923  +1.336 dB [+1.132, +1.504] (4/4)
+  Adaptive scanner + spatial filler                               45.0   43.242   45.858  +1.401 dB [+1.172, +1.657] (4/4)
+  Uniform row skipping + Ayar et al. (2025) network               46.5   42.590   45.306  +2.053 dB [+1.714, +2.530] (4/4)
+  Uniform row skipping + biharmonic fill                          46.5   40.895   43.611  +3.749 dB [+3.208, +4.129] (4/4)
+25% scan-time budget (50.0 of 200 line-times)
+  Adaptive scanner + routed network ensemble                      21.1   39.854   40.892  reference
+  Adaptive scanner + biharmonic fill                              21.1   39.615   40.653  +0.239 dB [+0.169, +0.302] (4/4)
+  Adaptive scanner + spatial filler                               21.1   39.440   40.477  +0.415 dB [+0.095, +0.718] (3/4)
+  Uniform row skipping + Ayar et al. (2025) network (10-recipe)   21.5   39.410   40.461  +0.444 dB [-0.639, +1.528] (2/4)
+  Uniform row skipping + biharmonic fill                          21.5   38.715   39.767  +1.139 dB [+0.349, +1.929] (4/4)
+  Uniform row skipping + spatial filler                           21.5   38.057   39.109  +1.797 dB [+0.896, +2.937] (4/4)
+```
+
+### Offline log and hash verification (no packages required)
+
+Ten standard-library replay scripts verify every pinned SHA-256 hash, raw log, and reported metric on CPU in about 19 s total. Every script exits non-zero on a mismatch.
+
+| Command | What it re-checks | Runtime (CPU) |
+|---|---|---:|
+| `python3 -I -O spikes/1.2-epfl-inpainting/pvs_hw/replay_pvs_hw.py` | 78 SHA-256 pinned files, line-skipping, hopping, calibration, and static K=3 logs | 3.13 s |
+| `python3 -I -O spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/routed_next6/replay_routed_next6.py` | Headline weighted ensemble and bias-correction logs plus 6 weight hashes | 0.45 s |
+| `python3 -I -O spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/routed_next/replay_routed_next.py` | 4-flip test-time averaging logs and 3 flip-trained weight hashes | 0.43 s |
+| `python3 -I -O spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/replay_routed_a1.py` | Flip-trained vs no-flip routed comparison logs and 6 weight hashes | 0.44 s |
+| `python3 -I -O spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/replay_pvs_vs_ayar.py` | Full 11-arm line-skipping factorial and stale-prior logs | 1.63 s |
+| `python3 -I -O spikes/1.2-epfl-inpainting/side_102b/ayar_faithful/replay_ayar_faithful.py` | Scratch-trained Ayar et al. (2025) 10-recipe and paper-like static logs | 1.72 s |
+| `python3 -I -O spikes/1.2-epfl-inpainting/drunet_fwsp_k3/replay_k3.py --replay` | 3-fold DRUNet fine-tuning, weight-editing ablation, and uncertainty logs (2,950 cases) | 2.90 s |
+| `python3 -I -O spikes/1.2-epfl-inpainting/k3_drunet_uq/replay_k3_drunet_uq.py` | DRUNet calibrated uncertainty and hop-time parity checks | 4.52 s |
+| `python3 -I -O spikes/1.2-epfl-inpainting/fairness_k3_pconv/replay_fairness_k3_pconv.py` | 3-fold partial-convolution retraining logs and NaN failure checks | 3.33 s |
+| `python3 -I -O spikes/1.2-epfl-inpainting/fairness_drift_control/replay_fairness_drift.py` | Inter-pass drift and registration control for the hopping-only appendix | 0.06 s |
+
+### Live CPU spot-checks (optional)
+
+Install the pinned Python packages once (tested on Python 3.12 and 3.13):
+
 ```bash
-python3 -m venv .venv && . .venv/bin/activate && pip install -r spikes/1.2-epfl-inpainting/requirements.txt  # once; tested with Python 3.12 and 3.13
-python3 spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/routed_next/replay_routed_next.py --live  # loads committed A1 weights & re-runs 4-flip TTA + 1-pass on seq_2020_06_04 (t=0..15, B50+B25) on CPU
-python3 spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/replay_routed_a1.py --live       # loads committed A0/A1 weights & re-runs seq_2020_06_04 (t=0..15, B50+B25) on CPU
-python3 spikes/1.2-epfl-inpainting/pvs_hw/replay_pvs_hw.py --live                        # 160 live PVS/baseline frame-runs (3-stratum UQ parity)
-python3 spikes/1.2-epfl-inpainting/pvs_hw/test_round2_fixes.py                           # Round-2 regression tests (hopping budget guard, unclipped PConv, 3-stratum UQ)
-python3 spikes/1.2-epfl-inpainting/replay.py --replay                                    # 160-case equal-footing ungated+gated + synthetic STEM, ~95 s
-python3 spikes/1.2-epfl-inpainting/predict_to_omit/replay_predict_to_omit.py --replay    # hopping-only reference appendix, ~45 s
+python3 -m venv .venv && . .venv/bin/activate && pip install -r spikes/1.2-epfl-inpainting/requirements.txt
 ```
 
-### Rebuild & Headline Weights (A0 & A1)
-- **Weights location & size:** All 6 fp32 author-network fold checkpoints (`a0/ayar_faithful_paper_fold_{0,1,2}.pt` and `a1/ayar_faithful_paper_fold_{0,1,2}.pt`, `15,498,274` / `15,498,402` bytes each; **`92,990,028` bytes / `88.68 MiB` total**) are committed under `spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/{a0,a1}/` and SHA-256 pinned in [side_102_pvs_vs_ayar/WEIGHTS_SHA256SUMS](spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/WEIGHTS_SHA256SUMS) and [WEIGHTS_MANIFEST.md](spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/WEIGHTS_MANIFEST.md) (file hashes verified on disk against `routed_a1_run_meta.json` by `replay_pvs_hw.py` and `replay_routed_a1.py`; live CPU inference verified on `seq_2020_06_04` `t=0..15` by `replay_routed_a1.py --live`).
-- **Rebuild training code (ported from `side-102-aug-flips` @ `982d161` into `spikes/1.2-epfl-inpainting/side_102b/ayar_faithful/train_ayar_faithful.py`, CUDA GPU + Zenodo `24306933` + starter kit `1f534a2`):**
-```bash
-# A0 (no flips, control): --aug none (bit-identical default path; original run used --budget-s 1500)
-python3 -u spikes/1.2-epfl-inpainting/side_102b/ayar_faithful/train_ayar_faithful.py \
-  --mode paper --aug none --data-dir <ZENODO_DIR> --starter-kit <STARTER_KIT_DIR> \
-  --split-manifest spikes/1.2-epfl-inpainting/drunet_fwsp_k3/k3_split_manifest.json \
-  --weights-dir weights_a0 --log-dir logs_a0 --folds 0,1,2 \
-  --steps-per-fold 0:10449,1:12199,2:11937 --val-every 500 --seed 102
+These commands load the committed checkpoints and evaluation subsets directly on CPU without downloading external data:
 
-# A1 (per-sample h/v flips, headline): --aug flips at identical optimizer steps
-python3 -u spikes/1.2-epfl-inpainting/side_102b/ayar_faithful/train_ayar_faithful.py \
-  --mode paper --aug flips --data-dir <ZENODO_DIR> --starter-kit <STARTER_KIT_DIR> \
-  --split-manifest spikes/1.2-epfl-inpainting/drunet_fwsp_k3/k3_split_manifest.json \
-  --weights-dir weights_a1 --log-dir logs_a1 --folds 1,2,0 \
-  --steps-per-fold 0:10449,1:12199,2:11937 --val-every 500 --seed 102
+| Command | What it re-checks | Runtime (CPU) |
+|---|---|---:|
+| `python3 spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/routed_next/replay_routed_next.py --live` | Loads committed flip-trained weights and re-runs 64 frame-runs (4-flip and single-pass) on 16 frames | 62.9 s |
+| `python3 spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/replay_routed_a1.py --live` | Loads all 6 committed fold checkpoints and re-runs 64 frame-runs comparing flip-trained and no-flip arms | 38.0 s |
+| `python3 spikes/1.2-epfl-inpainting/pvs_hw/replay_pvs_hw.py --live` | Runs 160 live adaptive and baseline frame-runs with 3-group calibration parity | 49.0 s |
+| `python3 spikes/1.2-epfl-inpainting/pvs_hw/test_round2_fixes.py` | Regression tests for hopping budget overflow, unclipped partial convolution, and offline 3-group calibration | 1.4 s |
+| `python3 spikes/1.2-epfl-inpainting/replay.py --replay` | Re-runs 160 equal-footing static cases (1280 reconstructions) plus synthetic hexagonal-lattice check | 124.1 s |
+| `python3 spikes/1.2-epfl-inpainting/predict_to_omit/replay_predict_to_omit.py --replay` | Causality scrambles (100 tests) and 3-sequence live spot-checks for the hopping-only appendix | 24.6 s |
 
-# Routed A1 vs A0 evaluation (rebuilds results_routed_a1/ from committed weights):
-python3 spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/run_routed_a1.py \
-  --data-dir <ZENODO_DIR> --starter-kit <STARTER_KIT_DIR> \
-  --weights-dir-a0 spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/a0 \
-  --weights-dir-a1 spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/a1 \
-  --out-dir spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/results_routed_a1
+Optional full retraining from scratch on a CUDA GPU is documented in [docs/method.md](docs/method.md#6-optional-retraining-from-scratch).
+
+## How it works
+
+In retrospective simulation, the pipeline has three parts:
+
+1. A causal adaptive row planner reads the previous frame under an assumed single-pass line-time model to measure densely on the cell and sparsely on flat glass. It decides in 0.074 ms per line on one CPU core and reserves about 5% verification lines.
+2. A gap-width router enforces the 3-row training limit from Ayar et al. (2025). Gaps of 1 to 3 consecutive missing rows go to a 4-flip-averaged weighted ensemble (two-thirds flip-trained, one-third no-flip) of my scratch-trained re-implementation of their partial-convolution network, followed by damped observed-row bias correction. Bands of 4 or more missing rows go to biharmonic fill so the network never runs outside its training gap width (at 25% scan time, unrouted inference falls to 22.953 dB whereas routing recovers 39.854 dB). Measured pixels stay unchanged.
+3. Separately from the routed ensemble, an online split-conformal calibrator runs on a lightweight classical spatial filler. Using only the verification lines and 3 gradient strata computed from the filler's reconstruction (no ground truth), it produces per-pixel 90% error bounds.
+
+![Real live-cell frame comparing uniform row skipping with Ayar et al. (2025) against adaptive row scanning with the routed ensemble at 50% modeled scan time](spikes/1.2-epfl-inpainting/submission_pack/figures/fig2_real_sample_comparison.png)
+
+*Figure 3. Real live-cell frame (median-gain frame 9, rank 8 of 15) at 50% modeled scan time (100.0 line-times). (a) Ground truth. (b to d) Uniform row skipping with Ayar et al. (2025) (46.5% rows, 99.11 line-times; 42.12 / 44.83 dB missing / whole PSNR) and error. (e to g) Adaptive scanner and routed ensemble (47.5% rows, 99.83 line-times; 43.93 / 46.73 dB, +1.81 dB) and error (0 to 3.5% of 16-bit range). (h) 15-row scan density over cell height.*
+
+Details on the line-time model, committed weights, negative results (weight editing, 8-way dihedral rotation), and optional retraining are in [docs/method.md](docs/method.md).
+
+## Data
+
+All real-data experiments use the EPFL SICM Images Dataset ([Zenodo 24306933](https://zenodo.org/records/24306933), CC-BY-SA-4.0, 590 live-cell SICM scans, 0 real STEM images). The files are per-frame min-max stretched 16-bit and 8-bit exports without calibrated nm or um Z-scale metadata.
+
+I split the 18 sequences into 3 sequence-disjoint folds (143, 303, and 144 images) for out-of-fold network training and static benchmarks (5,900 cases across 10 corruption recipes; 2,950 cases across 5 row-skipping masks). Four timestamped sequences (391 frames: 43, 21, 270, and 57 frames) are used for the equal-time line-skipping, hopping-mode, and calibration comparisons, and 3 untimestamped sequences (153 frames) are used for stale-prior stress tests. Two compact subsets are committed under `spikes/1.2-epfl-inpainting/artifacts/` (CC-BY-SA-4.0; 2.46 MB / 32 static images and 4.42 MB / 48 adaptive frames) so live CPU spot-checks run offline. Evaluation metrics and corruption recipes follow the MIT-licensed starter kit ([KalininGroup/2026_ML_for_Microscopy](https://github.com/KalininGroup/2026_ML_for_Microscopy), commit `1f534a2`), which is referenced externally rather than vendored.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `README.md` | Overview, headline results, and CPU reproduction |
+| `SUMMARY.pdf` | 2-page technical summary |
+| `docs/results.md` | Full 22-row line-skipping table, training parity, hopping, calibration, stress tests, and static benchmarks |
+| `docs/method.md` | Planner, router, ensemble details, committed weights, negative results, and optional retraining |
+| `docs/valency-ledger.md` | Literature lookups that changed physics and design choices (query log in `docs/valency/bond-calls.md`) |
+| `BLIND_LOOKS.md` | Record of all 8 development scorings on the evaluation sequences |
+| `THIRD_PARTY.md`, `LICENSE` | Licences for original code, dataset subsets, libraries, and weights |
+| `spikes/1.2-epfl-inpainting/` | Implementation, 6 committed network checkpoints (88.68 MiB total), pinned logs, replay scripts, and sub-reports |
+
+## Limits
+
+- All reported numbers are `development` (4 timestamped sequences scored 8 times; 0 blind server looks), and the four-sequence cluster bootstrap draws from 256 ordered draws (35 distinct multisets). Flip-trained weights, 4-flip test-time averaging, and the two-thirds/one-third ensemble with bias correction were chosen on these same 4 development sequences (sequence-grouped 3-fold splits), with the no-flip control reported alongside in [docs/results.md](docs/results.md).
+- At 25% scan time, the routed ensemble ties the equal-time uniform 10-recipe Ayar et al. (2025) network (+0.444 dB, [-0.639, +1.528] dB; 2 of 4 sequences). Against the adaptive spatial filler, the frame-pooled bootstrap interval crosses zero (+0.121 dB, [-0.043, +0.764] dB) because the longest sequence (270 of 391 frames) drops by -0.067 dB. Against the starter-kit 4x fixed mask filled by the Ayar et al. (2025) network (41.441 / 42.690 dB), the routed ensemble loses by -1.586 dB ([-1.893, -1.027] dB; 0 of 4 sequences), though that mask uses 56.37 line-times (+12.7% over the 50.0 line-time cap under the assumed stride-cost model).
+- All masks are applied retrospectively to completed scans, with no closed-loop scan run on a real piezo scanner. The line-time model (0.01 line-times per skipped row plus 0.05 × log2 of the jump size for settling) is assumed without hardware measurement. Closed-loop prior feedback tied open-loop at 50% for the unrouted network (44.444 vs 44.452 dB), while 25% routed runs used open-loop adaptive masks.
+- All Ayar et al. (2025) network numbers come from my scratch-trained re-implementation (3,872,769 parameters; it reached a validation plateau on 0 of 3 folds within the 1,500 s per-fold limit), not the paper's released weights. On the static 10-recipe corruption benchmark (5,900 cases), starter biharmonic fill beats every learned model overall (35.384 dB missing / 41.306 dB whole).
+- On hopping SICM, a SLADS-style heuristic (Godaliyadda et al., 2018) beats my adaptive planner on all 4 sequences (53.30 vs 48.93 dB at 50%; 45.21 vs 43.89 dB at 25%). Conformal error bounds were computed only on the classical spatial filler, not on the routed ensemble, and miss the 0.89 overall target at 25% hopping (0.886 overall, 0.862 steep). In simulated retract-height tests, only fixed safe retract stays at 0 crashes (255.1 to 260.2 s at 50%); adaptive retract incurs 2.3 to 28.6 crashes per frame at retract weight 0.6 (up to 28.7 at 0.3).
+- Real STEM is out of scope (0 real STEM scans in Zenodo 24306933; the hexagonal-lattice test is synthetic). Six setup and early-baseline commits were made between 14 Dec 16:11 and 15 Dec 12:31 CET before the hackathon start; the adaptive scanner, routed ensemble, Ayar et al. (2025) re-implementation, and all Table 1 results were committed during the event.
+
+## Citation
+
+Prepared for Machine Learning for Microscopy Hackathon 3, challenge 1.2.
+
+```bibtex
+@software{mic3_2026_adaptivesicm,
+  author  = {{MIC Hackathon Team}},
+  title   = {Adaptive row scanning and routed fill for live-cell SICM},
+  year    = {2026},
+  url     = {https://github.com/iamkucuk/mic3-adaptive-sicm-scan},
+  version = {v1.0-submission}
+}
+
+@article{ayar2025sicm,
+  author  = {Ayar, Zahra and Penedo, Marcos and Drake, Barney and Shi, Jialin and Leitao, Samuel Mendes and Krawczuk, Igor and Miljkovic, Helena and Radenovic, Aleksandra and Ban, Jelena and Cevher, Volkan and Fantner, Georg Ernest},
+  title   = {Deep-Learning-Assisted SICM for Enhanced Real-Time Imaging of Nanoscale Biological Dynamics},
+  journal = {Small Methods},
+  volume  = {9},
+  number  = {12},
+  year    = {2025},
+  doi     = {10.1002/smtd.202501080}
+}
 ```
 
-## Judge package
-- **Routed PVS + author-network headline (4-flip 2/3 A1 + 1/3 A0 ensemble + observed-row bias correction, flip-trained A1 & no-flip A0), weights manifest & pre-registrations:** [routed_next6/RESULTS_ROUTED_NEXT6.md](spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/routed_next6/RESULTS_ROUTED_NEXT6.md) · [routed_next6/PREREG_NEXT6.md](spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/routed_next6/PREREG_NEXT6.md) · [routed_next/RESULTS_ROUTED_NEXT.md](spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/routed_next/RESULTS_ROUTED_NEXT.md) · [routed_next/PREREG_NEXT.md](spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/routed_next/PREREG_NEXT.md) · [side_102_pvs_vs_ayar/RESULTS_ROUTED_A1.md](spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/RESULTS_ROUTED_A1.md) · [WEIGHTS_MANIFEST.md](spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/WEIGHTS_MANIFEST.md) · [WEIGHTS_SHA256SUMS](spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/WEIGHTS_SHA256SUMS) · [PREREG_ROUTED_A1.md](spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/PREREG_ROUTED_A1.md) · [side_102_pvs_vs_ayar/RESULTS.md](spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/RESULTS.md) · [PREREG.md](spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/PREREG.md) · [PREREG_ROUTED.md](spikes/1.2-epfl-inpainting/side_102_pvs_vs_ayar/PREREG_ROUTED.md)
-- **Primary hardware-faithful results (auto-generated from raw `.csv.gz`):** [pvs_hw/RESULTS.md](spikes/1.2-epfl-inpainting/pvs_hw/RESULTS.md) · [pvs_hw/PREREG_V2.md](spikes/1.2-epfl-inpainting/pvs_hw/PREREG_V2.md) · [pvs_hw/pvs_hw_summary.png](spikes/1.2-epfl-inpainting/pvs_hw/pvs_hw_summary.png)
-- **Full Track 1.2 overview:** [spikes/1.2-epfl-inpainting/README.md](spikes/1.2-epfl-inpainting/README.md)
-- **2-page summary & 120s script + blurb:** [submission_pack/SUMMARY_2PAGE.md](spikes/1.2-epfl-inpainting/submission_pack/SUMMARY_2PAGE.md) · [submission_pack/VIDEO_SCRIPT_120S.md](spikes/1.2-epfl-inpainting/submission_pack/VIDEO_SCRIPT_120S.md) · [submission_pack/demo_capture_75s.mp4](spikes/1.2-epfl-inpainting/submission_pack/demo_capture_75s.mp4)
-- **Ayar et al. (2025) Partial-CNN rows (no-flip & equal-flip A1, config table & paper-like test):** [side_102b/RESULTS_AYAR_FAITHFUL.md](spikes/1.2-epfl-inpainting/side_102b/RESULTS_AYAR_FAITHFUL.md) · [side_102_aug/SHA256SUMS](spikes/1.2-epfl-inpainting/side_102_aug/SHA256SUMS)
-- **Supporting K=3 & hopping-appendix reports:** [drunet_fwsp_k3/RESULTS_K3.md](spikes/1.2-epfl-inpainting/drunet_fwsp_k3/RESULTS_K3.md) · [k3_drunet_uq/RESULTS.md](spikes/1.2-epfl-inpainting/k3_drunet_uq/RESULTS.md) · [fairness_k3_pconv/RESULTS.md](spikes/1.2-epfl-inpainting/fairness_k3_pconv/RESULTS.md) · [predict_to_omit/RESULTS.md](spikes/1.2-epfl-inpainting/predict_to_omit/RESULTS.md) · [fairness_drift_control/RESULTS.md](spikes/1.2-epfl-inpainting/fairness_drift_control/RESULTS.md)
-- **Literature that changed decisions:** [docs/valency-ledger.md](docs/valency-ledger.md) · [docs/valency/bond-calls.md](docs/valency/bond-calls.md)
+Other cited prior work:
+- Novak et al. (2009), *Nature Methods* 6:279-281, `doi:10.1038/nmeth.1306` (hopping-mode SICM and coarse-to-fine adaptive hopping).
+- Godaliyadda et al. (2018), *IEEE Trans. Comput. Imaging* 4(1):1-16, `doi:10.1109/TCI.2017.2777482` (SLADS sequential adaptive sampling).
+- Wang et al. (2018), *Rev. Sci. Instrum.* 89(11):113709, `doi:10.1063/1.5048656` (compressive sensing and low-discrepancy SICM).
+- Leitao et al. (2021), *ACS Nano* 15(11):17613-17622, `doi:10.1021/acsnano.1c05202` (time-resolved hopping SICM rates).
+- Gu et al. (2024), *Ultramicroscopy* 257:113910, `doi:10.1016/j.ultramic.2023.113910` (target-region-focused SICM).
+- Ye et al. (2025), *Optics Express* 33(6):12269, `doi:10.1364/OE.542640` (uncertainty-driven adaptive scanning microscopy).
+- Zheng et al. (2026), *Anal. Chem.* (PMID 42916373) (adaptive approach SICM).
 
-## How Valency MCP Bond helped
+## Licence
 
-During sprint development, an AI assistant signed in to Valency MCP (MCP Bond, OAuth) ran 68 literature lookups relevant to Challenge 1.2 (full record in [docs/valency/bond-calls.md](docs/valency/bond-calls.md); the method does not call Bond at run time):
+- **Code:** MIT Licence ([LICENSE](LICENSE)).
+- **Data and derived artifacts:** EPFL SICM Images Dataset ([Zenodo 24306933](https://zenodo.org/records/24306933)), committed evaluation subsets, and derived tables are distributed under CC-BY-SA-4.0.
+- **Third-party libraries, starter kit, and weights:** See [THIRD_PARTY.md](THIRD_PARTY.md).
 
-- **Ayar et al. (2025)** ([PMID 41078001](https://pubmed.ncbi.nlm.nih.gov/41078001/)) → Defined the mask-renormalized `PartialConv2d` architecture for 1D row-skipped SICM (`spikes/1.2-epfl-inpainting/pconv_model.py`, `docs/valency-ledger.md:9`) and the 1D row-skipping baseline that the 2D Predict-to-Omit method is benchmarked against at matched `N_hops` ([bond-calls.md](docs/valency/bond-calls.md), Rows 12, 16, 31).
-- **Gu et al. (2024)** ([PMID 38091869](https://pubmed.ncbi.nlm.nih.gov/38091869/)) & **Novak et al. (2009)** ([PMID 19252505](https://pubmed.ncbi.nlm.nih.gov/19252505/)) → Directly reshaped the novelty claims: because Gu et al. (2024) already proposed substrate-skipping hopping-mode SICM and Novak et al. (2009) originated coarse-to-fine adaptive hopping, I dropped substrate-skipping novelty claims and anchored my contribution on matched-budget benchmarking, causal 0-revisit online Predict-Verify-Skip, and finite-sample omission-audit conformal calibration (`docs/valency-ledger.md:10-11`; [bond-calls.md](docs/valency/bond-calls.md), Rows 43, 58, 60–61, 63).
-- **Wang et al. (2018)** ([PMID 30501305](https://pubmed.ncbi.nlm.nih.gov/30501305/)) & **Zheng et al. (2026)** ([PMID 42916373](https://pubmed.ncbi.nlm.nih.gov/42916373/)) → Motivated adding the non-adaptive `uniform_2d_grid` baseline (`spikes/1.2-epfl-inpainting/pvs_hw/pvs.py`, `spikes/1.2-epfl-inpainting/predict_to_omit/planners_2d.py`) to separate adaptive placement from 2D geometry, and motivated the hop-time physics caveat that equal `N_hops` is a lower-bound wall-clock proxy on steep membranes (`docs/valency-ledger.md:13-14`; [bond-calls.md](docs/valency/bond-calls.md), Rows 17, 45, 55, 62, 65).
-- **Ye, Han, Liu et al. (2025)** ([arXiv:2310.16102](https://arxiv.org/abs/2310.16102) / [PMID 40798069](https://pubmed.ncbi.nlm.nih.gov/40798069/)) & **Angelopoulos et al. (2022)** ([arXiv:2202.05265](https://arxiv.org/abs/2202.05265)) → Positioned the 3-group reconstruction-gradient stratified split-conformal calibration against learned uncertainty-driven adaptive acquisition (`spikes/1.2-epfl-inpainting/RESULTS.md:333`, `docs/valency-ledger.md:18`) and informed distribution-free masked conformal calibration (`spikes/1.2-epfl-inpainting/calibrate_masked.py:7-8`; [bond-calls.md](docs/valency/bond-calls.md), Rows 1, 5, 26, 32–33, 44).
-- **Wei et al. (2026)** ([arXiv:2603.14850](https://arxiv.org/abs/2603.14850)) → Literature lookup. Bond's record gives the title as BrushNet low-rank adaptation for scanning probe microscopy image restoration; `spikes/1.2-epfl-inpainting/RESULTS.md:322` lists it as an unbenchmarked generative-diffusion method with no uncertainty calibration or scan planning, and `spikes/1.2-epfl-inpainting/valency_notes.md:30` gives the same title ([bond-calls.md](docs/valency/bond-calls.md), Rows 6, 14, 19).
+## Acknowledgements
 
-## Data and licences
-EPFL live-cell SICM images, Zenodo `24306933` (CC-BY-SA-4.0); committed data subsets and derived tables carry the same licence. Original code: MIT ([LICENSE](LICENSE)). Third-party components and weights: [THIRD_PARTY.md](THIRD_PARTY.md).
+Thanks to EPFL for publishing the live-cell SICM dataset on Zenodo and to the Kalinin Group for the Challenge 1.2 starter kit and evaluation script. Literature searches during development used Valency MCP Bond (68 offline lookups, not called at run time), which shaped the baselines and hopping-time physics checks; the full record is in [docs/valency-ledger.md](docs/valency-ledger.md) and [docs/valency/bond-calls.md](docs/valency/bond-calls.md).

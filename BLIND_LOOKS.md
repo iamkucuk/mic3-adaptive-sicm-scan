@@ -63,10 +63,10 @@ Per WORKER_CONTRACT v1 Rule 4, every scoring of a held-out split, K=3 out-of-fol
 ## 5. Post-Audit Replay-Only Commits (0 New Held-Out Scorings)
 
 - `17eb03e` (2026-12-17): `valency-ledger.md` update only — **0** new scorings.
-- `abe3d3c` (2026-12-17, closing M1b / M6c / M6e): replay script raw-log independence, `DRAFT — NOT YET DUAL-GATED` headers, and creation of this `BLIND_LOOKS.md` — **0** new scorings; headline numbers byte-identical to `17eb03e`.
+- `abe3d3c` (2026-12-17): replay script raw-log independence, draft-status headers, and creation of this `BLIND_LOOKS.md` — **0** new scorings; headline numbers byte-identical to `17eb03e`.
 - `cb5b308` (2026-12-17): Ayar et al. (2025) citation wording fix across judge docs — **0** new scorings.
 - `pvs-hw-102-ayar-rows` (`325987b` / `7ff6833`, 2026-12-17): ported committed raw per-case logs of the two Ayar et al. (2025) Partial-CNN team re-implementation rows from `fb0f080`, added host-advised whole-image PSNR (`full_PSNR`) read from existing raw logs, and closed Tier 1 M6c/M6e — **0** new scorings on that branch.
-- `pvs-hw-102-routed` (`f579091`, `194a24b`, `abbe4c6`, `6de489e`, `da30cdb`, `4e029da`, `4226dd6`, 2026-12-17): ported committed raw logs, code, and pre-registrations from `side-102-pvs-vs-ayar` (`025362f`), `side-102-aug-flips` (`cc7c5ac`), `side-102-routed-a1` (`372c961`), and `side-102-aug-rot8` (`4970ba9`), and added training-footing / `DRAFT` disclosures — **0** new training or scoring runs executed on `pvs-hw-102-routed` (all underlying side-branch scorings are recorded in §7 and §8 below).
+- `pvs-hw-102-routed` (`f579091`, `194a24b`, `abbe4c6`, `6de489e`, `da30cdb`, `4e029da`, `4226dd6`, 2026-12-17): ported committed raw logs, code, and pre-registrations from `side-102-pvs-vs-ayar` (`025362f`), `side-102-aug-flips` (`cc7c5ac`), `side-102-routed-a1` (`372c961`), and `side-102-aug-rot8` (`4970ba9`), and added training-footing and draft-status disclosures — **0** new training or scoring runs executed on `pvs-hw-102-routed` (all underlying side-branch scorings are recorded in §7 and §8 below).
 
 ## 6. Ported Organizer-Paper Re-Implementation Rows (`side_102b/ayar_faithful/`, from `fb0f080`)
 
