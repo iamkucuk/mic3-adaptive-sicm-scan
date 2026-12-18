@@ -66,6 +66,13 @@ I made 68 literature lookups with Valency MCP Bond (a literature-search tool) du
 - **Godaliyadda et al. (2018)** (SLADS dynamic sampling): led me to add an equal-time SLADS-style heuristic baseline (gradient plus local variance, no trained regression) and a 2D Matern-3/2 Gaussian-process (Kriging) baseline to the scan-time benchmark.
 - **Leitao et al. (2021)** (time-resolved hopping SICM at 1 to 2.5 kHz hopping rates): led me to treat the 8.33 ms per hop (about 120 Hz) inferred from the 500 s Zenodo frame timestamps as an upper bound that may include idle time between frames.
 
+**Worked example** (lookup 12 of 68):
+
+1. **Search:** "deep learning inpainting of line-skipped scanning ion conductance microscopy images for faster live-cell imaging".
+2. **Paper returned (first result):** Ayar et al. (2025), *Deep-Learning-Assisted SICM for Enhanced Real-Time Imaging of Nanoscale Biological Dynamics*, Small Methods.
+3. **What I changed:** I re-implemented its partial-convolution network from scratch (trained on gaps of at most 3 rows) and made uniform row skipping filled by that network my main baseline at the same scan-time budget. The paper lists per-frame adaptive skipping as open work.
+4. **What it produced:** at 50% scan time, my adaptive scanner and routed ensemble reach 44.643 dB missing-pixel PSNR against 42.590 dB for this baseline, a gain of +2.053 dB (95% interval [+1.714, +2.530] dB; 4 of 4 sequences).
+
 Each paper and the decision it changed: [docs/valency-ledger.md](docs/valency-ledger.md). All 68 lookups with time, tool, query and returned papers: [docs/valency/bond-calls.md](docs/valency/bond-calls.md).
 
 ## Reproduce

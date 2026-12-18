@@ -1921,6 +1921,35 @@ def verify_judge_facing_docs(loso_info: dict, k3_info: dict, routed_info: dict) 
             _check(("tie" in r[4]) == (float(m.group(7)) <= 0.0 <= float(m.group(8))), f"README.md Table 1 row {r[0]!r}: tie label does not match the interval")
         recomputed_tokens.update(g for g in m.groups()[1:] if g)
         n_asserts += 6
+    # Root README Bond "Worked example": the quoted search, its lookup number and the first paper returned must match a
+    # row of docs/valency/bond-calls.md; the change must match the docs/valency-ledger.md row; the result line is rebuilt
+    # from the print_table1.py rows checked above (headline vs uniform rows + Ayar et al. (2025) network at 50%).
+    we = re.search(r"\n\*\*Worked example\*\* \(lookup (\d+) of (\d+)\):\n\n1\. \*\*Search:\*\* \"([^\"\n]+)\"\.\n"
+                   r"2\. \*\*Paper returned \(first result\):\*\* ([^\n]+)\n3\. \*\*What I changed:\*\* ([^\n]+)\n"
+                   r"4\. \*\*What it produced:\*\* ([^\n]+)\n", root_readme)
+    _check(we is not None, "README.md Worked example block not found")
+    bond_text = (REPO / "docs" / "valency" / "bond-calls.md").read_text(encoding="utf-8")
+    ledger_text = (REPO / "docs" / "valency-ledger.md").read_text(encoding="utf-8")
+    we_row = re.search(r"(?m)^\| " + re.escape(we.group(1)) + r" \| [^|]+ \| `semantic_search_papers` \| " + re.escape(we.group(3))
+                       + r" \| \[41078001\]\(https://pubmed\.ncbi\.nlm\.nih\.gov/41078001/\) \u2014 ([^<|]+?)\. \((\d{4})\)<br>", bond_text)
+    _check(we_row is not None, f"bond-calls.md has no lookup {we.group(1)} with query {we.group(3)!r} whose first result is PMID 41078001")
+    we_n_bond = len(re.findall(r"(?m)^\| \d+ \| 2026-", bond_text))
+    _check(we.group(2) == str(we_n_bond), f"Worked example says {we.group(2)} lookups, call log has {we_n_bond}")
+    _check(we.group(4) == f"Ayar et al. ({we_row.group(2)}), *{we_row.group(1)}*, Small Methods.", f"Worked example paper line {we.group(4)!r} differs from the call log")
+    _check(re.search(r"\*\*Ayar et al\. \(" + we_row.group(2) + r"\)\*\*[^\n]*Small Methods[^\n]*PMID 41078001\) \| Defined the mask-renormalized partial-convolution "
+                     r"architecture and 3-row maximum training gap[^\n]*defines the 1D row-skipping baseline for matched-budget comparisons\.", ledger_text) is not None,
+           "docs/valency-ledger.md Ayar et al. row no longer records the baseline and the 3-row training gap")
+    _check(we.group(5) == ("I re-implemented its partial-convolution network from scratch (trained on gaps of at most 3 rows) and made uniform row "
+                           "skipping filled by that network my main baseline at the same scan-time budget. The paper lists per-frame adaptive skipping as open work."),
+           f"Worked example change line differs: {we.group(5)!r}")
+    we_head, we_base = pt1_rows[0], pt1_rows[3]
+    _check(we_head.group(1).strip() == "Adaptive scanner + routed network ensemble" and we_base.group(1).strip() == "Uniform row skipping + Ayar et al. (2025) network",
+           "print_table1.py row order changed")
+    we_res = (f"at 50% scan time, my adaptive scanner and routed ensemble reach {we_head.group(3)} dB missing-pixel PSNR against {we_base.group(3)} dB "
+              f"for this baseline, a gain of {we_base.group(6)} dB (95% interval [{we_base.group(7)}, {we_base.group(8)}] dB; {we_base.group(9)} of 4 sequences).")
+    _check(we.group(6) == we_res, f"Worked example result line differs from raw logs; expected {we_res!r}")
+    n_asserts += 6
+
     # Further README values, recomputed here from the same raw logs
     org_b25_rs = org_ba[("B25", "org_default__ayar_paper")]
     seq_long = "seq_2020_06_09_11"
