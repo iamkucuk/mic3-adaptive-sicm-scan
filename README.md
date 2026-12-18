@@ -63,8 +63,8 @@ I made 68 literature lookups with Valency MCP Bond (a literature-search tool) du
 
 - **Ayar et al. (2025)** (partial-convolution SICM inpainting): set the main baseline, uniform row skipping filled by a partial-convolution network trained on gaps of at most 3 rows, compared at matched scan-time budgets. The paper names per-frame adaptive skipping as open work.
 - **Wang et al. (2018)** (compressive-sensing SICM): led me to add a non-adaptive uniform 2D grid baseline, which separates the gain from adaptive placement from the gain of 2D sampling geometry alone.
-- **Godaliyadda et al. (2018)** (SLADS dynamic sampling): led me to add an equal-time SLADS-style heuristic baseline (gradient plus local variance, no trained regression) and a 2D Matern-3/2 Gaussian-process (Kriging) baseline to the scan-time benchmark.
-- **Leitao et al. (2021)** (time-resolved hopping SICM at 1 to 2.5 kHz hopping rates): led me to treat the 8.33 ms per hop (about 120 Hz) inferred from the 500 s Zenodo frame timestamps as an upper bound that may include idle time between frames.
+- **Novak et al. (2009)** (hopping-mode SICM): established the hopping-mode physics (Z approach and retract scale with local slope and backstep height). I credit it as the origin of two-pass scout-and-zoom hopping and position my work around single-pass equal-time scanning.
+- **Zheng et al. (2026)** (adaptive-approach SICM): approach time depends on local surface slope, so I state that equal hop count is only a lower-bound proxy for wall-clock speedup on steep membranes.
 
 **Worked example** (lookup 12 of 68):
 

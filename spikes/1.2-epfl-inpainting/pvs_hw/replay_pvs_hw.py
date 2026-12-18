@@ -2010,12 +2010,38 @@ def verify_judge_facing_docs(loso_info: dict, k3_info: dict, routed_info: dict) 
     n_bond = len(re.findall(r"(?m)^\| \d+ \| 2026-", bond_log))
     _check(f"- **Calls recorded:** {n_bond} (" in bond_log, f"bond-calls.md header count differs from its {n_bond} table rows")
     for bond_tok in (f"I made {n_bond} literature lookups with Valency MCP Bond", f"All {n_bond} lookups with time, tool, query and returned papers",
-                     f"via Valency MCP Bond, {n_bond} offline lookups"):
+                     f"returned by a Valency MCP Bond lookup during development ({n_bond} offline lookups"):
         _check(bond_tok in root_readme or bond_tok in (REPO / "docs" / "valency-ledger.md").read_text(encoding="utf-8"),
                f"Bond lookup count {n_bond} not stated as {bond_tok!r}")
         n_asserts += 1
     bond_counts = re.findall(r"\b(\d+) (?:offline |literature )?lookups\b", root_readme + (REPO / "docs" / "valency-ledger.md").read_text(encoding="utf-8"))
     _check(len(bond_counts) == 4 and set(bond_counts) == {str(n_bond)}, f"Bond lookup counts {bond_counts} in README.md / valency-ledger.md differ from the {n_bond} logged calls")
+
+    # Bond attribution: every paper the README Bond section or the Bond table of docs/valency-ledger.md credits to Bond
+    # must be a PubMed ID that a result row of docs/valency/bond-calls.md returned, with the same year. Papers found
+    # outside Bond belong under the ledger's "Other literature (not from Bond)" heading and must not be named in the section.
+    ledger_all = (REPO / "docs" / "valency-ledger.md").read_text(encoding="utf-8")
+    other_hd = "\n## Other literature (not from Bond)\n"
+    _check(ledger_all.count(other_hd) == 1, "docs/valency-ledger.md: 'Other literature (not from Bond)' heading missing")
+    ledger_bond, ledger_other = ledger_all.split(other_hd)
+    bond_returned = {(m.group(1), m.group(2)) for m in re.finditer(r"\[(\d+)\]\(https://pubmed\.ncbi\.nlm\.nih\.gov/\1/\) \u2014 [^<|]*?\((\d{4})\)", bond_log)}
+    bond_credit: dict = {}
+    for row in re.findall(r"(?m)^\| 2026-[^\n]+$", ledger_bond):
+        cm = re.search(r"\*\*([A-Z][A-Za-z\-]+)[ ,][^*]*?\((\d{4})\)\*\*", row)
+        pm = re.search(r"\(PMID (\d+)\)", row)
+        _check(cm is not None and pm is not None, f"ledger Bond row without a first author, year and PMID: {row[:120]!r}")
+        _check((pm.group(1), cm.group(2)) in bond_returned, f"ledger credits {cm.group(1)} ({cm.group(2)}) PMID {pm.group(1)} to Bond, but no bond-calls.md result row returned it")
+        bond_credit[(cm.group(1), cm.group(2))] = pm.group(1)
+        n_asserts += 1
+    _check(len(bond_credit) >= 3, f"only {len(bond_credit)} Bond-credited ledger rows found")
+    other_names = {(m.group(1), m.group(2)) for m in re.finditer(r"\*\*([A-Z][A-Za-z\-]+)[ ,][^*]*?\((\d{4})\)\*\*", ledger_other)}
+    bond_sec = re.search(r"\n## How Valency MCP \(Bond\) shaped this work\n(.*?)\n## ", root_readme, re.S)
+    _check(bond_sec is not None, "README.md Bond section not found")
+    sec_names = set(re.findall(r"\b([A-Z][A-Za-z\-]+) et al\. \((\d{4})\)", bond_sec.group(1)))
+    _check(len(sec_names) >= 3, f"README.md Bond section names only {sorted(sec_names)}")
+    for nm in sorted(sec_names):
+        _check(nm in bond_credit and nm not in other_names, f"README.md Bond section names {nm[0]} et al. ({nm[1]}), which no Bond lookup in bond-calls.md returned")
+        n_asserts += 1
 
     # Root README number scan: a token check only proves a number occurs somewhere, so a one-digit edit to a
     # repeated number would pass. Every 3-decimal number in the root README must therefore equal (up to sign)
