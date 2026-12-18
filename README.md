@@ -11,6 +11,12 @@ Scanning ion conductance microscopy (SICM) maps live cell membranes without phys
 
 At 50% modeled scan time (391 development frames, 4 live-cell sequences), my adaptive row scanner and routed ensemble reach 44.643 dB missing-pixel PSNR (47.259 dB whole-image), beating equal-time uniform skipping with my scratch-trained Ayar et al. (2025) network by +2.053 dB (95% interval [+1.714, +2.530] dB; 4 of 4 sequences). At 25% scan time, it reaches 39.854 dB missing-pixel PSNR (40.892 dB whole-image), beating uniform biharmonic fill by +1.139 dB (4 of 4 sequences) while tying the equal-time uniform 10-recipe Ayar et al. (2025) network (+0.444 dB, [-0.639, +1.528] dB; 2 of 4 sequences).
 
+**Beyond accuracy** (all `development`):
+
+- **No network needed to beat the network baseline:** at 50% scan time, my adaptive scanner with biharmonic fill alone (no neural network) reaches 43.307 dB missing-pixel PSNR, against 42.590 dB for uniform row skipping with my scratch-trained Ayar et al. (2025) network (+0.717 dB; higher on 4 of 4 sequences and on 255 of 391 frames). Both use the same 391 frames, the same scan-time cap and the same scorer, and the adaptive scanner measures fewer rows (45.0% vs 46.5%). Its worst single frame is lower (23.62 vs 26.68 dB).
+- **Never over the time cap:** at 50% scan time the adaptive scanner uses on average 95.10 of 100 line-times (maximum 99.87; 0 of 391 frames over the cap), against 99.11 for uniform row skipping; at 25% it uses 47.67 against 49.27 of 50 line-times (maximum 50.00; 0 of 391 frames over). Line-times come from the assumed scan-time model.
+- **Fast line decisions:** the row planner chooses each next line in 0.074 ms (median over 39 frames of each frame's median decision time, on one CPU core).
+
 ![Overview of adaptive row scanning, gap-width routing, and spatial-filler error bounds compared with Ayar et al. (2025)](spikes/1.2-epfl-inpainting/submission_pack/figures/fig1_system_diagram.png)
 
 *Figure 1. Method overview on live-cell frame 12 (prior: frame 11). (a) Adaptive row planning focuses lines on the cell; gaps of 1 to 3 rows route to the flip-averaged network ensemble and bands of 4 or more rows route to biharmonic fill (25% mask shown; 50% scans have 0.00% wide bands). Calibration on a separate classical spatial filler yields per-pixel 90% error bounds from verification lines. (b) Baseline Ayar et al. (2025) applies one unrouted network to a fixed mask without adaptation or error bounds.*
@@ -50,6 +56,17 @@ Adaptive row choice supplies most of the 50% gain (+1.862 dB on a single unflipp
 Calibrated error bounds and synthetic artifact tests were run on the classical spatial filler rather than the routed ensemble. Online split-conformal calibration reaches 0.902 overall coverage and 0.892 on steep edges at 50% scan time, and 0.899 overall and 0.863 on steep edges at 25%. Under synthetic scars and line dropouts, adaptive scanning leads uniform scanning by +1.09 dB and flags 82.3% (195 of 237) of injected bumps.
 
 Full tables for all 11 line-skipping arms, learned-filler training parity, hopping mode, calibration, stress tests, and static 3-fold benchmarks are in [docs/results.md](docs/results.md).
+
+## How Valency MCP (Bond) shaped this work
+
+I made 68 literature lookups with Valency MCP Bond (a literature-search tool) during development; the submitted method does not call Bond at run time.
+
+- **Ayar et al. (2025)** (partial-convolution SICM inpainting): set the main baseline, uniform row skipping filled by a partial-convolution network trained on gaps of at most 3 rows, compared at matched scan-time budgets. The paper names per-frame adaptive skipping as open work.
+- **Wang et al. (2018)** (compressive-sensing SICM): led me to add a non-adaptive uniform 2D grid baseline, which separates the gain from adaptive placement from the gain of 2D sampling geometry alone.
+- **Godaliyadda et al. (2018)** (SLADS dynamic sampling): led me to add an equal-time SLADS-style heuristic baseline (gradient plus local variance, no trained regression) and a 2D Matern-3/2 Gaussian-process (Kriging) baseline to the scan-time benchmark.
+- **Leitao et al. (2021)** (time-resolved hopping SICM at 1 to 2.5 kHz hopping rates): led me to treat the 8.33 ms per hop (about 120 Hz) inferred from the 500 s Zenodo frame timestamps as an upper bound that may include idle time between frames.
+
+Each paper and the decision it changed: [docs/valency-ledger.md](docs/valency-ledger.md). All 68 lookups with time, tool, query and returned papers: [docs/valency/bond-calls.md](docs/valency/bond-calls.md).
 
 ## Reproduce
 

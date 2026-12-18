@@ -2,9 +2,9 @@
 
 - **Calls recorded:** 68 (58 assigned directly to Challenge 1.2; 10 calls filed as unclear or under the weight-space side study (WSP) in the call log, kept because a returned paper is cited in this tree (`spikes/1.2-epfl-inpainting/`); excludes Challenges 3.8 and 3.12 and unrelated lookups; 1 call returned `REQUEST_TIMEOUT`).
 - **Date span (UTC):** `2026-12-14 21:41:06Z` to `2026-12-17 13:02:51Z`.
-- **How calls were made:** Made through an AI assistant signed in to Valency MCP (MCP Bond, `https://mcp.valency.io/`) via OAuth during sprint development.
+- **How calls were made:** Made through an AI assistant signed in to Valency MCP (MCP Bond, `https://mcp.valency.io/`) via OAuth during development.
 - **Runtime usage:** **None.** The submitted method does not call Valency MCP Bond at run time.
-- **Design decisions & full citations:** See [`docs/valency-ledger.md`](../valency-ledger.md) and the `How Valency MCP Bond helped` section of [`README.md`](../../README.md).
+- **Design decisions & full citations:** See [`docs/valency-ledger.md`](../valency-ledger.md) and the `How Valency MCP (Bond) shaped this work` section of [`README.md`](../../README.md).
 
 | # | Time (UTC) | Tool | Short query | Top papers returned (Bond URL) |
 |---:|---|---|---|---|

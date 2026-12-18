@@ -1936,6 +1936,58 @@ def verify_judge_facing_docs(loso_info: dict, k3_info: dict, routed_info: dict) 
         f"{mean_fin([hb25[k] - pb25[k] for k in hb25]):+.3f}",
     })
 
+    # Root README "Beyond accuracy" bullets: each bullet is rebuilt here from the raw per-frame logs and must
+    # appear verbatim in the README, so a changed digit anywhere in a bullet fails.
+    def _ba_m4(btag: str, arm: str, col: str) -> list[float]:
+        return [mean_fin([parse_float(x[col]) for x in fac_ba[(btag, arm)] if x["sequence"] == s]) for s in SCORED_SEQS]
+    bih_arm, uni_arm = "pvs_rows__biharmonic", "uniform__ayar_paper"
+    bih_m4, uni_m4 = _ba_m4("B50", bih_arm, "PSNR"), _ba_m4("B50", uni_arm, "PSNR")
+    bih_fr = {(x["sequence"], x["frame_index"]): parse_float(x["PSNR"]) for x in fac_ba[("B50", bih_arm)]}
+    uni_fr = {(x["sequence"], x["frame_index"]): parse_float(x["PSNR"]) for x in fac_ba[("B50", uni_arm)]}
+    _check(len(bih_fr) == 391 and bih_fr.keys() == uni_fr.keys(), "Beyond-accuracy frames do not pair (expected 391)")
+    rows_pct = {a: 100.0 * (1.0 - mean_fin([parse_float(x["missing_fraction"]) for x in fac_ba[("B50", a)]])) for a in (bih_arm, uni_arm)}
+    ba_b1 = (f"- **No network needed to beat the network baseline:** at 50% scan time, my adaptive scanner with biharmonic fill alone "
+             f"(no neural network) reaches {mean_fin(bih_m4):.3f} dB missing-pixel PSNR, against {mean_fin(uni_m4):.3f} dB for uniform row "
+             f"skipping with my scratch-trained Ayar et al. (2025) network ({mean_fin(bih_m4) - mean_fin(uni_m4):+.3f} dB; higher on "
+             f"{sum(a > b for a, b in zip(bih_m4, uni_m4))} of {len(SCORED_SEQS)} sequences and on "
+             f"{sum(bih_fr[k] > uni_fr[k] for k in bih_fr)} of {len(bih_fr)} frames). Both use the same {len(bih_fr)} frames, the same "
+             f"scan-time cap and the same scorer, and the adaptive scanner measures fewer rows ({rows_pct[bih_arm]:.1f}% vs "
+             f"{rows_pct[uni_arm]:.1f}%). Its worst single frame is lower ({min(bih_fr.values()):.2f} vs {min(uni_fr.values()):.2f} dB).")
+    tm: dict = {}
+    for btag in ("B50", "B25"):
+        for arm in (HEADLINE_ARM, bih_arm, "pvs_shipped", uni_arm):
+            rs = fac_ba[(btag, arm)]
+            _check(len(rs) == 391, f"{btag} {arm}: {len(rs)} frames, expected 391")
+            tt = [parse_float(x["time_total"]) for x in rs]
+            tm[(btag, arm)] = (mean_fin(tt), max(tt), sum(v > parse_float(x["time_budget"]) for v, x in zip(tt, rs)), parse_float(rs[0]["time_budget"]))
+        _check(tm[(btag, HEADLINE_ARM)] == tm[(btag, bih_arm)] == tm[(btag, "pvs_shipped")], f"{btag}: adaptive arms differ in scan time")
+    h50, u50, h25, u25 = tm[("B50", HEADLINE_ARM)], tm[("B50", uni_arm)], tm[("B25", HEADLINE_ARM)], tm[("B25", uni_arm)]
+    ba_b2 = (f"- **Never over the time cap:** at 50% scan time the adaptive scanner uses on average {h50[0]:.2f} of {h50[3]:.0f} line-times "
+             f"(maximum {h50[1]:.2f}; {h50[2]} of 391 frames over the cap), against {u50[0]:.2f} for uniform row skipping; at 25% it uses "
+             f"{h25[0]:.2f} against {u25[0]:.2f} of {h25[3]:.0f} line-times (maximum {h25[1]:.2f}; {h25[2]} of 391 frames over). "
+             f"Line-times come from the assumed scan-time model.")
+    _check(h50[3] == u50[3] == 100.0 and h25[3] == u25[3] == 50.0 and u50[2] == u25[2] == 0, "Beyond-accuracy time caps or uniform overshoots changed")
+    k7_raster = [x for x in read_gz_rows(RES / "tierb_k7_latency_per_frame.csv.gz") if x["kind"] == "raster"]
+    _check(len(k7_raster) > 0 and {x["decision_unit"] for x in k7_raster} == {"ms/line"}, "raster latency rows missing or not in ms/line")
+    ba_b3 = (f"- **Fast line decisions:** the row planner chooses each next line in {median_fin([parse_float(x['dec_med']) for x in k7_raster]):.3f} ms "
+             f"(median over {len(k7_raster)} frames of each frame's median decision time, on one CPU core).")
+    for ba_b in (ba_b1, ba_b2, ba_b3):
+        _check(("\n" + ba_b + "\n") in root_readme, f"README.md Beyond-accuracy bullet differs from raw logs; expected:\n{ba_b}")
+        recomputed_tokens.add(ba_b)
+        n_asserts += 1
+
+    # Root README Bond section: the lookup count must equal the rows of the call log docs/valency/bond-calls.md.
+    bond_log = (REPO / "docs" / "valency" / "bond-calls.md").read_text(encoding="utf-8")
+    n_bond = len(re.findall(r"(?m)^\| \d+ \| 2026-", bond_log))
+    _check(f"- **Calls recorded:** {n_bond} (" in bond_log, f"bond-calls.md header count differs from its {n_bond} table rows")
+    for bond_tok in (f"I made {n_bond} literature lookups with Valency MCP Bond", f"All {n_bond} lookups with time, tool, query and returned papers",
+                     f"via Valency MCP Bond, {n_bond} offline lookups"):
+        _check(bond_tok in root_readme or bond_tok in (REPO / "docs" / "valency-ledger.md").read_text(encoding="utf-8"),
+               f"Bond lookup count {n_bond} not stated as {bond_tok!r}")
+        n_asserts += 1
+    bond_counts = re.findall(r"\b(\d+) (?:offline |literature )?lookups\b", root_readme + (REPO / "docs" / "valency-ledger.md").read_text(encoding="utf-8"))
+    _check(len(bond_counts) == 4 and set(bond_counts) == {str(n_bond)}, f"Bond lookup counts {bond_counts} in README.md / valency-ledger.md differ from the {n_bond} logged calls")
+
     # Root README number scan: a token check only proves a number occurs somewhere, so a one-digit edit to a
     # repeated number would pass. Every 3-decimal number in the root README must therefore equal (up to sign)
     # a number inside a token recomputed above from raw logs; numbers with another source are listed here.
